@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Build outputs (CI uploads these as artifacts)
+ontology/release/*
+!ontology/release/.gitkeep
+tools/robot.jar
+
+# Raw data is fetched by scripts, not committed.
+data/sources/*/raw/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+# Protégé backups
+*.owl~
+*.ttl~
+
+# dbt + DuckDB warehouse (rebuilt by `make transform`)
+data/*.duckdb
+data/*.duckdb.wal
+data/transform/target/
+data/transform/logs/
+data/transform/dbt_packages/
+data/transform/.user.yml
+data/dist/
+data/graph/
+
+# marimo session caches
+__marimo__/
