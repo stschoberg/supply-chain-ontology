@@ -1,0 +1,39 @@
+# Fuel shipped from a tank was part of that tank's fuel.
+#
+# Ours. Part of at some time, with no time: the 400,000 gal of PB-7790 and the 79,603 gal left in
+# T1 are both parts of the one node for T1's fuel.
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?fuel obo:BFO_0000176 ?tankFuel .              # continuant part of at some time
+}
+WHERE {
+  ?shipment a fuel_records:Shipment ;
+            fuel_records:batchOrCargo ?any ;
+            fuel_records:shipFromTank ?tank ;
+            fuel_records:shipDate ?shipDate .
+  BIND (IRI(CONCAT(STR(?shipment), "/fuel")) AS ?fuel)
+  # The tank's fuel on shipDate: its starting fuel, or what the latest injection by then made (rule 03).
+  OPTIONAL {
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId ;
+               fuel_records:injectionDate ?injected .
+    FILTER (?injected <= ?shipDate)
+    FILTER NOT EXISTS {
+      ?later a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injectionDate ?laterInjected .
+      FILTER (?laterInjected <= ?shipDate && ?laterInjected > ?injected)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?injectionId), CONCAT("/", ENCODE_FOR_URI(?injectionId)), ""))) AS ?tankFuel)
+}

@@ -1,0 +1,59 @@
+# The DFSP stores fuel that DLA Energy, the inventory manager, owns. Under the Defense Working
+# Capital Fund this is a service to DLA Energy:
+#
+# - Each tank's fuel takes part in a storage process (SCRO), with the DFSP as its agent.
+# - The storage processes at a DFSP are parts of a logistics service (SCRO). SCRO defines a logistics
+#   service with a storage process as part to be a storage service.
+# - The DFSP has a logistics service provider role (SCRO), realized in that service, and is its
+#   agent. SCRO defines that to be a storage service provider role.
+# - DLA Energy has a customer role (Core), realized in the service, and owns the fuel in the tanks
+#   (SCRO). The fuel stays DLA Energy's until it is sold (rule 16).
+#
+# Aligned, ours: the SCRO reading had the storage stand in for custody. Storage service and storage
+# service provider role are defined, so they are not asserted; the reasoner infers them. The role
+# requires its bearer to be a business organization, so the reasoner also concludes the DFSP is
+# one, as a DWCF activity is run like one. Owned by is still not indexed by time.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?storage a iof:StorageProcess ;
+           obo:BFO_0000057 ?fuel .               # has participant
+  ?fuel iof:ownedBy ?manager .
+  ?dfsp iof:agentIn ?storage , ?service ;
+        iof:hasRole ?providerRole .
+  ?service a iof:LogisticsService ;
+           rdfs:label ?serviceLabel ;
+           obo:BFO_0000117 ?storage ;            # has occurrent part
+           obo:BFO_0000057 ?manager .            # has participant
+  ?providerRole a iof:LogisticsServiceProviderRole ;
+                obo:BFO_0000054 ?service .       # has realization
+  ?manager iof:hasRole ?customerRole .
+  ?customerRole a iof:CustomerRole ;
+                obo:BFO_0000054 ?service .       # has realization
+}
+WHERE {
+  ?tank a fuel_records:Tank ;
+        fuel_records:dfsp ?dfsp .
+  ?dfsp fuel_records:code ?code .
+  ?manager a fuel_records:Activity ;
+           fuel_records:kind "inventory manager" .
+  {
+    BIND ("" AS ?suffix)                         # the tank's starting fuel
+  } UNION {
+    ?injection a fuel_records:AdditiveInjection ;  # new fuel from each injection
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId .
+    BIND (CONCAT("/", ENCODE_FOR_URI(?injectionId)) AS ?suffix)
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", ?suffix)) AS ?fuel)
+  BIND (IRI(CONCAT(STR(?tank), "/fuel/storage")) AS ?storage)
+  BIND (IRI(CONCAT(STR(?dfsp), "/storage-service")) AS ?service)
+  BIND (IRI(CONCAT(STR(?dfsp), "/storage-provider-role")) AS ?providerRole)
+  BIND (IRI(CONCAT(STR(?manager), "/storage-customer-role")) AS ?customerRole)
+  BIND (CONCAT("storage of DLA Energy's fuel at ", ?code) AS ?serviceLabel)
+}

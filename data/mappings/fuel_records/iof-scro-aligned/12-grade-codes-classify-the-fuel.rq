@@ -1,0 +1,67 @@
+# A grade code (JAA, JP5, JP8) is an information content entity that classifies (Core) what it is
+# recorded for:
+#
+# - a tank's starting fuel, by the tank's starting grade, unless a regrade or downgrade later
+#   redesignates that fuel;
+# - new fuel made by an additive injection, by the grade the additization records (rules 03, 11);
+# - for a regrade or downgrade, the material state before the change by the old grade and the state
+#   after by the new (rule 13);
+# - shipped fuel and sold fuel, by their grade.
+#
+# Aligned: no fuel is classified by two grades. The baseline classified a regraded tank's one fuel
+# node by both its grades, with no time.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?grade a iof:InformationContentEntity ;
+         rdfs:label ?code ;
+         iof:hasTextValue ?code ;
+         iof:classifies ?fuel .
+}
+WHERE {
+  {
+    ?tank a fuel_records:Tank ; fuel_records:gradeAtStart ?code .
+    FILTER NOT EXISTS {
+      ?redesignation a fuel_records:GradeChange ;
+                     fuel_records:tank ?tank ;
+                     fuel_records:kind ?kind .
+      FILTER (?kind IN ("regrade", "downgrade"))
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel")) AS ?fuel)
+  } UNION {
+    ?change a fuel_records:GradeChange ;
+            fuel_records:kind "additization" ;
+            fuel_records:tank ?tank ;
+            fuel_records:changeDate ?date ;
+            fuel_records:gradeTo ?code .
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injectionDate ?date ;
+               fuel_records:injection ?injectionId .
+    BIND (IRI(CONCAT(STR(?tank), "/fuel/", ENCODE_FOR_URI(?injectionId))) AS ?fuel)
+  } UNION {
+    ?change a fuel_records:GradeChange ;
+            fuel_records:kind ?kind ;
+            fuel_records:gradeFrom ?code .
+    FILTER (?kind IN ("regrade", "downgrade"))
+    BIND (IRI(CONCAT(STR(?change), "/change/before")) AS ?fuel)
+  } UNION {
+    ?change a fuel_records:GradeChange ;
+            fuel_records:kind ?kind ;
+            fuel_records:gradeTo ?code .
+    FILTER (?kind IN ("regrade", "downgrade"))
+    BIND (IRI(CONCAT(STR(?change), "/change/after")) AS ?fuel)
+  } UNION {
+    ?shipment a fuel_records:Shipment ; fuel_records:grade ?code ; fuel_records:batchOrCargo ?any .
+    BIND (IRI(CONCAT(STR(?shipment), "/fuel")) AS ?fuel)
+  } UNION {
+    ?sale a fuel_records:Sale ; fuel_records:grade ?code .
+    BIND (IRI(CONCAT(STR(?sale), "/fuel")) AS ?fuel)
+  }
+  BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/grade/", ENCODE_FOR_URI(?code))) AS ?grade)
+}

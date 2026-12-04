@@ -1,0 +1,56 @@
+# A tank is an object (BFO) with a function (BFO) to contain material: a material containment
+# capability (Core), which Core then defines as a material containment function. The space inside
+# the tank is a site (BFO), located in the tank, and the tank's fuel is located in that site.
+#
+# The fuel in a tank is a material entity (BFO) with an industrial inventory role (SCRO). It stays
+# the same fuel while it gains and loses parts (receipts, shipments, samples, sales), but an
+# additive injection makes new fuel (ADR-0002, proposed): the fuel before goes into the injection
+# and new fuel comes out (rule 11). So a tank holds its starting fuel, `tank/{dfsp}/{tank}/fuel`,
+# and then one new fuel per injection, `tank/{dfsp}/{tank}/fuel/{injection}`.
+#
+# Aligned, ours: the interior site, and portions bounded by injections. Container is not asserted:
+# Core defines it, and its definition also needs a designed function, which no record supplies.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?tank a obo:BFO_0000030 ;                      # object
+        rdfs:label ?tankLabel ;
+        iof:hasFunction ?containment .
+  ?containment a obo:BFO_0000034 ,               # function
+                 iof:MaterialContainmentCapability .
+  ?interior a obo:BFO_0000029 ;                  # site
+            rdfs:label ?interiorLabel ;
+            obo:BFO_0000171 ?tank .              # located in
+  ?fuel a obo:BFO_0000040 ;                      # material entity
+        rdfs:label ?fuelLabel ;
+        obo:BFO_0000171 ?interior ;              # located in
+        iof:hasRole ?role .
+  ?role a iof:IndustrialInventoryRole .
+}
+WHERE {
+  ?tank a fuel_records:Tank ;
+        fuel_records:tankNumber ?number ;
+        fuel_records:dfsp/fuel_records:code ?dfsp .
+  {
+    BIND ("" AS ?suffix)                         # the tank's starting fuel
+    BIND ("" AS ?after)
+  } UNION {
+    ?injection a fuel_records:AdditiveInjection ;  # new fuel from each injection
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId .
+    BIND (CONCAT("/", ENCODE_FOR_URI(?injectionId)) AS ?suffix)
+    BIND (CONCAT(" after ", ?injectionId) AS ?after)
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", ?suffix)) AS ?fuel)
+  BIND (CONCAT("fuel in tank ", ?number, " at ", ?dfsp, ?after) AS ?fuelLabel)
+  BIND (IRI(CONCAT(STR(?fuel), "/inventory-role")) AS ?role)
+  BIND (IRI(CONCAT(STR(?tank), "/containment-function")) AS ?containment)
+  BIND (IRI(CONCAT(STR(?tank), "/interior")) AS ?interior)
+  BIND (CONCAT("tank ", ?number, " at ", ?dfsp) AS ?tankLabel)
+  BIND (CONCAT("interior of tank ", ?number, " at ", ?dfsp) AS ?interiorLabel)
+}

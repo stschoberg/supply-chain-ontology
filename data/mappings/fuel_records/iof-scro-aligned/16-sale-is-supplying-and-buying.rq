@@ -1,0 +1,84 @@
+# A sale is a point-of-sale transaction, like a gas station's: the customer buys DLA Energy's fuel at
+# the DFSP. It is two business processes, one for each side:
+#
+# - DLA Energy's supplying business process (Core). DLA Energy, which owns the fuel until the sale
+#   (rule 04), has a supplier role realized in it. The DFSP is also an agent in it, issuing the fuel
+#   on DLA Energy's behalf, at the DFSP's site (rule 21).
+# - The customer's buying business process (Core). The customer has a buyer role realized in it,
+#   and a customer role (Core).
+#
+# The fuel sold participates in both and has a material product role (Core). It is part of the
+# tank's fuel and owned by the customer (SCRO). The sale record describes both processes.
+#
+# Aligned: the SCRO reading used SCRO's selling business process, whose label is "offering for
+# sale business process": an offer, not a sale that happened. It also had the DFSP, not the owner,
+# as the seller. Supplier, buyer, customer, and material product are defined by these roles, so the
+# reasoner infers them.
+#
+# Owned by is still not indexed by time, and its range is a business organization or a person, so a
+# reasoner concludes the customer unit is a business organization.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?sale a iof:DescriptiveInformationContentEntity ;
+        iof:describes ?supplying , ?buying .
+  ?supplying a iof:SupplyingBusinessProcess ;
+             obo:BFO_0000057 ?fuel .             # has participant
+  ?buying a iof:BuyingBusinessProcess ;
+          obo:BFO_0000057 ?fuel .                # has participant
+  ?dfsp iof:agentIn ?supplying ;
+        iof:actsOnBehalfOfAtSomeTime ?manager .
+  ?manager iof:agentIn ?supplying ;
+           iof:hasRole ?supplierRole .
+  ?supplierRole a iof:SupplierRole ;
+                obo:BFO_0000054 ?supplying .     # has realization
+  ?customer iof:agentIn ?buying ;
+            iof:hasRole ?buyerRole , ?customerRole .
+  ?buyerRole a iof:BuyerRole ;
+             obo:BFO_0000054 ?buying .           # has realization
+  ?customerRole a iof:CustomerRole .
+  ?fuel a obo:BFO_0000040 ;                      # material entity
+        rdfs:label ?label ;
+        obo:BFO_0000176 ?tankFuel ;              # continuant part of
+        iof:hasRole ?productRole ;
+        iof:ownedBy ?customer .
+  ?productRole a iof:MaterialProductRole .
+}
+WHERE {
+  ?sale a fuel_records:Sale ;
+        fuel_records:sale ?id ;
+        fuel_records:dfsp ?dfsp ;
+        fuel_records:customer ?customer ;
+        fuel_records:tank ?tank ;
+        fuel_records:saleDate ?saleDate .
+  ?manager a fuel_records:Activity ;
+           fuel_records:kind "inventory manager" .
+  BIND (IRI(CONCAT(STR(?sale), "/supplying")) AS ?supplying)
+  BIND (IRI(CONCAT(STR(?sale), "/buying")) AS ?buying)
+  BIND (IRI(CONCAT(STR(?sale), "/fuel")) AS ?fuel)
+  BIND (IRI(CONCAT(STR(?fuel), "/product-role")) AS ?productRole)
+  BIND (IRI(CONCAT(STR(?manager), "/supplier-role")) AS ?supplierRole)
+  BIND (IRI(CONCAT(STR(?customer), "/buyer-role")) AS ?buyerRole)
+  BIND (IRI(CONCAT(STR(?customer), "/customer-role")) AS ?customerRole)
+  BIND (CONCAT("fuel sold on ", ?id) AS ?label)
+  # The tank's fuel on saleDate: its starting fuel, or what the latest injection by then made (rule 03).
+  OPTIONAL {
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId ;
+               fuel_records:injectionDate ?injected .
+    FILTER (?injected <= ?saleDate)
+    FILTER NOT EXISTS {
+      ?later a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injectionDate ?laterInjected .
+      FILTER (?laterInjected <= ?saleDate && ?laterInjected > ?injected)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?injectionId), CONCAT("/", ENCODE_FOR_URI(?injectionId)), ""))) AS ?tankFuel)
+}
