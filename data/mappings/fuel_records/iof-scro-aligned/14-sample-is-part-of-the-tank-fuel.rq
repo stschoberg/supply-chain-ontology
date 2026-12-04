@@ -1,0 +1,50 @@
+# A sample is a material entity (BFO), designated by its sample number (Core), that was part of the
+# fuel in the tank it was drawn from. The sample log entry describes it.
+#
+# SCRO has no sample, and no relation for what a sample represents; the gallons it represents are
+# not mapped.
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?record a iof:DescriptiveInformationContentEntity ;
+          iof:describes ?sample .
+  ?sample a obo:BFO_0000040 ;                    # material entity
+          rdfs:label ?label ;
+          obo:BFO_0000176 ?tankFuel .            # continuant part of at some time
+  ?number a iof:Identifier ;
+          iof:designates ?sample ;
+          iof:hasTextValue ?sampleNumber .
+}
+WHERE {
+  ?record a fuel_records:Sample ;
+          fuel_records:sampleNumber ?sampleNumber ;
+          fuel_records:location ?tank ;
+          fuel_records:sampleDate ?sampleDate .
+  ?tank a fuel_records:Tank .
+  BIND (IRI(CONCAT(STR(?record), "/material")) AS ?sample)
+  BIND (IRI(CONCAT(STR(?record), "/number")) AS ?number)
+  # The tank's fuel on sampleDate: its starting fuel, or what the latest injection by then made (rule 03).
+  OPTIONAL {
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId ;
+               fuel_records:injectionDate ?injected .
+    FILTER (?injected <= ?sampleDate)
+    FILTER NOT EXISTS {
+      ?later a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injectionDate ?laterInjected .
+      FILTER (?laterInjected <= ?sampleDate && ?laterInjected > ?injected)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?injectionId), CONCAT("/", ENCODE_FOR_URI(?injectionId)), ""))) AS ?tankFuel)
+  BIND (CONCAT("sample ", ?sampleNumber) AS ?label)
+}

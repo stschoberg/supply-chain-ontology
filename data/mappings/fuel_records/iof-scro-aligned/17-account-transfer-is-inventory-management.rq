@@ -1,0 +1,61 @@
+# A DD Form 2920 transfer is an inventory management process (SCRO) in which each tank's fuel
+# participates, with both officers as agents. Each row of the form describes it.
+#
+# SCRO has no accountability, and agent in does not say who hands over and who takes over.
+#
+# Aligned: the handover has as parts (BFO) the outgoing officer's loss of their appointment and the
+# incoming officer's gain of theirs (rule 20), where the appointment ends or starts on the transfer
+# date. That says who hands over and who takes over, in Core's terms.
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?row a iof:DescriptiveInformationContentEntity ;
+       iof:describes ?handover .
+  ?handover a iof:InventoryManagementProcess ;
+            rdfs:label ?label ;
+            obo:BFO_0000057 ?tankFuel .          # has participant at some time
+  ?outgoing iof:agentIn ?handover .
+  ?incoming iof:agentIn ?handover .
+  ?handover obo:BFO_0000117 ?loss , ?gain .      # has occurrent part
+}
+WHERE {
+  ?row a fuel_records:AccountTransferEntry ;
+       fuel_records:transfer ?id ;
+       fuel_records:tank ?tank ;
+       fuel_records:outgoing ?outgoing ;
+       fuel_records:incoming ?incoming ;
+       fuel_records:transferDate ?transferDate .
+  BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/account-transfer/", ENCODE_FOR_URI(?id))) AS ?handover)
+  OPTIONAL {
+    ?outgoing fuel_records:endDate ?transferDate .
+    BIND (IRI(CONCAT(STR(?outgoing), "/appointment/loss")) AS ?loss)
+  }
+  OPTIONAL {
+    ?incoming fuel_records:startDate ?transferDate .
+    BIND (IRI(CONCAT(STR(?incoming), "/appointment/gain")) AS ?gain)
+  }
+  # The tank's fuel on transferDate: its starting fuel, or what the latest injection by then made (rule 03).
+  OPTIONAL {
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId ;
+               fuel_records:injectionDate ?injected .
+    FILTER (?injected <= ?transferDate)
+    FILTER NOT EXISTS {
+      ?later a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injectionDate ?laterInjected .
+      FILTER (?laterInjected <= ?transferDate && ?laterInjected > ?injected)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?injectionId), CONCAT("/", ENCODE_FOR_URI(?injectionId)), ""))) AS ?tankFuel)
+  BIND (CONCAT("account transfer ", ?id) AS ?label)
+}

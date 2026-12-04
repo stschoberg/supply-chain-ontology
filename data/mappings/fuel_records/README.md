@@ -56,5 +56,10 @@ Two steps, as for the other sources ([ADR-0005](../../../docs/adr/0005-two-layer
    decision per rule, each marked as SCRO's or ours. Output: [iof-scro/lifted.ttl](iof-scro/lifted.ttl). What
    the mapping shows (no lot is ever inferred; parthood has no time; a regrade and a downgrade come out the same)
    is in the [SCRO reading](iof-scro/README.md).
+3. **Into IOF Core and SCRO, aligned:** the rules in [iof-scro-aligned/](iof-scro-aligned/README.md) read the same
+   records with the same terms, with BFO and SCRO design-pattern fixes applied where those terms allow: new fuel
+   after an injection, material states for a regrade or downgrade, lots asserted
+   ([ADR-0007](../../../docs/adr/0007-asserting-lots-in-the-aligned-scro-reading.md)), and DLA Energy's fuel stored
+   and sold at the DFSP. Output: [iof-scro-aligned/lifted.ttl](iof-scro-aligned/lifted.ttl).
 
-`make lift-examples` rebuilds both.
+`make lift-examples` rebuilds all three.

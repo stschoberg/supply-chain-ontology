@@ -1,0 +1,54 @@
+# Injecting an additive is a manufacturing process (SCRO): input material transformed or modified.
+# Its inputs are the tank's fuel before the injection and the additive, a material entity (BFO) of
+# its own; its output is new fuel (Core), which is what is in the tank afterwards (rule 03). The
+# injection record describes the process.
+#
+# Aligned, ours: the baseline had the tank's fuel as both input and output, which says nothing
+# happened. Here the fuel before (Jet A) and after (JP-8) are different fuel, as the grade change
+# that goes with the injection records (rule 13). The new fuel is not asserted to be a material
+# artifact: Core's manufacturing process only says it has some such output.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?record a iof:DescriptiveInformationContentEntity ;
+          iof:describes ?injecting .
+  ?injecting a iof:ManufacturingProcess ;
+             rdfs:label ?label ;
+             iof:hasInput ?before , ?additive ;
+             iof:hasOutput ?after .
+  ?additive a obo:BFO_0000040 ;                  # material entity
+            rdfs:label ?additiveLabel .
+}
+WHERE {
+  ?record a fuel_records:AdditiveInjection ;
+          fuel_records:injection ?id ;
+          fuel_records:tank ?tank ;
+          fuel_records:additive ?additiveName ;
+          fuel_records:additiveGallons ?gallons ;
+          fuel_records:injectionDate ?date .
+  # The fuel before: what the latest earlier injection made, or the tank's starting fuel.
+  OPTIONAL {
+    ?earlier a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injection ?earlierId ;
+             fuel_records:injectionDate ?earlierDate .
+    FILTER (?earlierDate < ?date)
+    FILTER NOT EXISTS {
+      ?between a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injectionDate ?betweenDate .
+      FILTER (?betweenDate < ?date && ?betweenDate > ?earlierDate)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?earlierId), CONCAT("/", ENCODE_FOR_URI(?earlierId)), ""))) AS ?before)
+  BIND (IRI(CONCAT(STR(?tank), "/fuel/", ENCODE_FOR_URI(?id))) AS ?after)
+  BIND (IRI(CONCAT(STR(?record), "/injecting")) AS ?injecting)
+  BIND (IRI(CONCAT(STR(?record), "/additive")) AS ?additive)
+  BIND (CONCAT("injection ", ?id) AS ?label)
+  BIND (CONCAT(STR(?gallons), " gal of ", ?additiveName, " injected on ", ?id) AS ?additiveLabel)
+}

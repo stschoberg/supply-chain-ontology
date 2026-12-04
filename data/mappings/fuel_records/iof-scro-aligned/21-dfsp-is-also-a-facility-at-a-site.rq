@@ -1,0 +1,54 @@
+# The records use one activity code for three things BFO keeps apart: the organization that runs a
+# DFSP, the storage facility (SCRO), and the geospatial site (SCRO) the facility is located in. The
+# facility is available to the organization, as in the DLMS rules. Each tank is part of its DFSP's
+# facility and located in its site, and the site is the site of what happens there: storing,
+# receiving, supplying, injecting additive, and redesignating the fuel.
+#
+# Aligned, ours: the baseline reading had only the organization. The site has no identifier of its
+# own: the activity code designates the organization (rule 01), and the records give no other.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?facility a iof:StorageFacility ;
+            rdfs:label ?facilityLabel ;
+            obo:BFO_0000171 ?site ;              # located in
+            iof:isAvailableToAtSomeTime ?dfsp .
+  ?site a iof:GeospatialSite ;
+        rdfs:label ?siteLabel ;
+        iof:isSiteOf ?process .
+  ?tank obo:BFO_0000171 ?site ;                  # located in
+        obo:BFO_0000176 ?facility .              # continuant part of
+}
+WHERE {
+  ?dfsp a fuel_records:Activity ;
+        fuel_records:kind "dfsp" ;
+        fuel_records:name ?name .
+  BIND (IRI(CONCAT(STR(?dfsp), "/facility")) AS ?facility)
+  BIND (IRI(CONCAT(STR(?dfsp), "/site")) AS ?site)
+  BIND (CONCAT(?name, " storage facility") AS ?facilityLabel)
+  BIND (CONCAT(?name, " site") AS ?siteLabel)
+  OPTIONAL {
+    {
+      ?tank a fuel_records:Tank ; fuel_records:dfsp ?dfsp .
+      BIND (IRI(CONCAT(STR(?tank), "/fuel/storage")) AS ?process)
+    } UNION {
+      ?record a fuel_records:Receipt ; fuel_records:dfsp ?dfsp .
+      BIND (IRI(CONCAT(STR(?record), "/receiving")) AS ?process)
+    } UNION {
+      ?record a fuel_records:Sale ; fuel_records:dfsp ?dfsp .
+      BIND (IRI(CONCAT(STR(?record), "/supplying")) AS ?process)
+    } UNION {
+      ?record a fuel_records:AdditiveInjection ; fuel_records:dfsp ?dfsp .
+      BIND (IRI(CONCAT(STR(?record), "/injecting")) AS ?process)
+    } UNION {
+      ?record a fuel_records:GradeChange ; fuel_records:dfsp ?dfsp ; fuel_records:kind ?kind .
+      FILTER (?kind != "additization")
+      BIND (IRI(CONCAT(STR(?record), "/change")) AS ?process)
+    }
+  }
+}

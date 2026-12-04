@@ -1,0 +1,26 @@
+# A DFSP, the refinery, the laboratory, DLA Energy, and the customer unit are organizations (Core),
+# each designated by its activity code: an identifier (Core) that designates an organization, which
+# Core defines as an organization identifier, so the reasoner can say so.
+#
+# Aligned: the code becomes an identifier node. Core's organization is defined as designated by some
+# organization identifier; the baseline reading left the code as a plain string on the record.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?activity a iof:Organization ;
+            rdfs:label ?name .
+  ?identifier a iof:Identifier ;
+              iof:designates ?activity ;
+              iof:hasTextValue ?code .
+}
+WHERE {
+  ?activity a fuel_records:Activity ;
+            fuel_records:name ?name ;
+            fuel_records:code ?code .
+  BIND (IRI(CONCAT(STR(?activity), "/code")) AS ?identifier)
+}

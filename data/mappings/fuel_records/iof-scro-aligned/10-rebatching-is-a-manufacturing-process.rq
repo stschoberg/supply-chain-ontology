@@ -1,0 +1,52 @@
+# A certificate of analysis that re-batches fuel from earlier batches is read as a manufacturing
+# process (SCRO) with the earlier lots as input and the new lot as output (Core). The new lot is in
+# the tank its certificate's sample was drawn from.
+#
+# Ours, pushed by SCRO: a lot role must be held by something that took part in a manufacturing
+# process, and SCRO has no blending, commingling, or re-batching process. Nothing happened to the
+# fuel on 19 February; the certificate was issued.
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?rebatching a iof:ManufacturingProcess ;
+              rdfs:label ?label ;
+              iof:hasInput ?source ;
+              iof:hasOutput ?lot .
+  ?lot obo:BFO_0000176 ?tankFuel .               # continuant part of at some time
+}
+WHERE {
+  ?row a fuel_records:CertificateSource ;
+       fuel_records:certificate ?certificate ;
+       fuel_records:sourceBatch ?from .
+  ?certificate fuel_records:batchNumber ?batch ;
+               fuel_records:sample ?sample .
+  ?sample fuel_records:location ?tank ;
+          fuel_records:sampleDate ?sampleDate .
+  BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/lot/", ENCODE_FOR_URI(?batch))) AS ?lot)
+  BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/lot/", ENCODE_FOR_URI(?from))) AS ?source)
+  BIND (IRI(CONCAT(STR(?lot), "/rebatching")) AS ?rebatching)
+  # The tank's fuel on sampleDate: its starting fuel, or what the latest injection by then made (rule 03).
+  OPTIONAL {
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId ;
+               fuel_records:injectionDate ?injected .
+    FILTER (?injected <= ?sampleDate)
+    FILTER NOT EXISTS {
+      ?later a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injectionDate ?laterInjected .
+      FILTER (?laterInjected <= ?sampleDate && ?laterInjected > ?injected)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?injectionId), CONCAT("/", ENCODE_FOR_URI(?injectionId)), ""))) AS ?tankFuel)
+  BIND (CONCAT("re-batching into ", ?batch) AS ?label)
+}
