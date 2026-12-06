@@ -15,6 +15,7 @@ decided the mapping or we had to, because SCRO leaves the choice open.
 | 6–7 | T2's JP-5 is regraded to JP-8; T4's JP-5 fails a test and is downgraded to JP-8. | Both: a **change** the tank's fuel takes part in, classified by **both grades**. The two come out identical. Only the sample that passed can say so. |
 | 8 | The responsible officer hands over the account. | Each officer has a role, gained and lost on a date, **acting for the DFSP**. Nothing ties them to the fuel. |
 | 9 | Fuel from T3 is sold to a unit. | The sold fuel is part of T3's fuel and **owned by** the unit, with no date. No owner is recorded before the sale. |
+| 10 | A batch from a second refinery, in South Korea, arrives by tanker and goes into T3, on top of CA-55. | Another shipment, part of its refinery lot and, after receipt, of **"the fuel in T3"**. CA-55 and the Korean fuel are parts of the same node, so nothing says when T3 began to hold fuel from two countries. |
 
 Throughout, "the fuel in T1" is **one node for the whole two months**: there is nothing to say when its contents
 change.
@@ -23,10 +24,10 @@ change.
 
 1. **SCRO never recognizes a lot.** SCRO defines a *lot* as something designated by a *lot identifier*, and a *lot
    identifier* as something that designates a *lot*. Each needs the other first, so a reasoner concludes neither:
-   the three batches only ever come out as "traceable resource units". *Shipment*, defined by its role alone, is
+   the four batches only ever come out as "traceable resource units". *Shipment*, defined by its role alone, is
    inferred. SCRO's own written definition of lot has only the role; the circle is in the OWL. Confirmed with
    HermiT (OWL 2 DL) as well as OWL 2 RL: [lifted.ttl](lifted.ttl) opened in ROBOT with
-   `research/reference/iof-scro/catalog-v001.xml`, reasoned with HermiT, infers all three shipments and no lot.
+   `research/reference/iof-scro/catalog-v001.xml`, reasoned with HermiT, infers all four shipments and no lot.
 2. **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned
    all hold only "at some time". So one node stands for T1's fuel from February to March, and the 400,000 gal
    shipped out and the 79,603 gal left behind are both parts of it. Only processes have dates. This comes from

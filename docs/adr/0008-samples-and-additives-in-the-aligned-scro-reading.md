@@ -35,5 +35,5 @@ the reading asserts roles, not defined classes, and the reasoner should place ea
 - Under OWL 2 RL, every material entity in the aligned reading is in a defined class: sample, material component,
   industrial inventory, shipment, material product, or lot. The aligned reading's tests check this.
 - `sco:Sample` is the first SCO class used by a reading. A graph of the aligned reading needs the SCO editors' file
-  as well as IOF, as `fuel-scro-aligned.ttl` and the tests have.
+  as well as IOF: its lifted.ttl imports SCO, and the tests reason with both.
 - Tanks are still only BFO objects, for the reason in ADR-0007.

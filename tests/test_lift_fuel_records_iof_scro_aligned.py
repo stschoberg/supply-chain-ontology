@@ -6,7 +6,7 @@ from pyoxigraph import RdfFormat, Store
 from rdflib import OWL, RDF, RDFS, Graph, Namespace
 from rdflib.compare import to_isomorphic
 
-from data import lift, protege
+from data import lift
 from sco import graph, iof_stack
 from sco.namespaces import DATA, IOF, OBO, SCO
 
@@ -410,45 +410,19 @@ def test_the_fuel_sold_is_three_sevenths_korean(lifted):
     }
 
 
-# ------------------------------------------------------------- The Protégé file (data/protege.py)
-
-PROTEGE_HEADER = READING / "fuel-scro-aligned.header.ttl"
+# ---------------------------------------------------------------- Opening it in an OWL tool
 
 
-@pytest.fixture(scope="module")
-def protege_file():
-    return Graph().parse(protege.output(PROTEGE_HEADER))
-
-
-def test_the_protege_file_is_up_to_date(protege_file):
-    rebuilt = Graph().parse(
-        data=protege.build(PROTEGE_HEADER).serialize(format="turtle"), format="turtle"
-    )
-    assert to_isomorphic(rebuilt) == to_isomorphic(protege_file), (
-        "run `make lift-examples` and commit"
-    )
-
-
-def test_the_protege_file_declares_everything_it_uses(protege_file, lifted):
-    kinds = (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
-    for prop in {
-        p for p in protege_file.predicates() if str(p).startswith((str(IOF), str(OBO), str(SCO)))
-    }:
-        assert any((prop, RDF.type, k) in protege_file for k in kinds), prop
-    for node in individuals(lifted):
-        assert (node, RDF.type, OWL.NamedIndividual) in protege_file, node
-    # The SCO terms the data uses travel with it, and so does sample, which rests on one of them.
-    for term in (SCO.Volume, SCO.gallon, SCO.netBasis, SCO.drawnFrom, SCO.SampleRole, SCO.Sample):
-        assert protege_file.value(term, RDFS.label), term
-
-
-def test_the_catalog_resolves_the_import_to_the_pinned_release():
-    import xml.etree.ElementTree as ET
-
-    entries = {
-        e.get("name"): e.get("uri") for e in ET.parse(READING / "catalog-v001.xml").getroot()
+def test_lifted_imports_scro_and_the_sco_terms_it_uses(lifted):
+    # lift.declared makes lifted.ttl an ontology of its own; it uses sample and volume, so it
+    # imports SCO as well as SCRO, and research/reference/iof-scro/catalog-v001.xml resolves both.
+    imported = {str(o) for o in lifted.objects(None, OWL.imports)}
+    assert imported == {
+        "https://spec.industrialontologies.org/ontology/202603/supplychain/SupplyChain/",
+        "https://w3id.org/sco/sco.owl",
     }
-    imported = {str(o) for o in Graph().parse(PROTEGE_HEADER).objects(None, OWL.imports)}
-    assert imported <= set(entries)
-    for uri in entries.values():
-        assert (READING / uri).resolve().is_file(), uri
+    # Sample itself is defined, so the data never names it; the role it rests on is declared.
+    for term in (SCO.SampleRole, SCO.drawnFrom):
+        assert any((term, RDF.type, kind) in lifted for kind in (OWL.Class, OWL.ObjectProperty)), (
+            term
+        )
