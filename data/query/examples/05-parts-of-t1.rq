@@ -1,0 +1,22 @@
+# What has been part of the fuel in tank T1, and when?
+# Parthood holds only "at some time", so a mapping can say what was ever part of T1's fuel but not
+# when: both refinery deliveries and the 400,000 gal shipped out are parts of one node. There is no
+# date to put in a column.
+
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?graph ?whole ?part
+WHERE {
+  GRAPH ?g {
+    ?p obo:BFO_0000176 ?w .  # continuant part of at some time
+    ?p rdfs:label ?partLabel .
+    ?w rdfs:label ?wholeLabel .
+    ?g rdfs:label ?name .
+  }
+  FILTER (STRSTARTS(STR(?w), "https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1/fuel"))
+  BIND (STR(?name) AS ?graph)
+  BIND (STR(?wholeLabel) AS ?whole)
+  BIND (STR(?partLabel) AS ?part)
+}
+ORDER BY ?graph ?whole ?part

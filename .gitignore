@@ -38,3 +38,6 @@ __marimo__/
 # Local working files (not part of the repo)
 /Draft ontology/
 /IOF_SCRO_Multi_Commodity_Competency_Questions_MD_Card.md
+
+# Assembled static site (built by the Pages workflow)
+site/

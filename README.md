@@ -96,7 +96,7 @@ through a published BFO-based supply chain stack (IOF Core and its Supply Chain 
 own ontology, to instance data. Each result is recorded as a finding that says which layer caused it: BFO, IOF, or
 us.
 
-- **Read the analysis:** [How BFO shapes IOF Core and SCRO](https://stschoberg.github.io/supply-chain-ontology/),
+- **Read the analysis:** [How BFO shapes IOF Core and SCRO](https://stschoberg.github.io/supply-chain-ontology/notebook/),
   rebuilt from `research/notebooks/` on every push to `main`.
 - **Method, findings, and plan:** [research/README.md](research/README.md).
 

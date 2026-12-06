@@ -1,0 +1,19 @@
+# What does the data say about the fuel in tank T1?
+# Everything about one node, in every graph that mentions it. Change the IRI to look at another.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?graph ?property ?value
+WHERE {
+  VALUES ?node { <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1/fuel> }
+  GRAPH ?g {
+    ?node ?p ?v .
+    ?g rdfs:label ?name .
+  }
+  OPTIONAL { ?p rdfs:label ?pLabel }
+  OPTIONAL { ?v rdfs:label ?vLabel }
+  BIND (STR(?name) AS ?graph)
+  BIND (COALESCE(STR(?pLabel), STR(?p)) AS ?property)
+  BIND (COALESCE(STR(?vLabel), STR(?v)) AS ?value)
+}
+ORDER BY ?graph ?property ?value

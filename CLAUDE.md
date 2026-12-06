@@ -19,6 +19,8 @@ BFO 2020–aligned supply chain ontology. See README.md for layout and workflow.
 - `dlms_synth__*` tables are a generated source: `make transform` derives them from the awards, in
   `data/transform/models/dlms_synth/`. Everything in them is invented. They are published, so every table's
   description must start with "Synthetic" and every row must have `synthetic = true`.
+- `make query-page`: assemble the data explorer (SPARQL over the fuel study, in the browser) in `site/`. Its examples
+  are `data/query/examples/*.rq` and each reading's `cq/CQ-NNN.rq`.
 - `make data-docs`: regenerate `data/DICTIONARY.md` after editing a published dbt model's YAML. Commit the output.
 
 ## Rules
