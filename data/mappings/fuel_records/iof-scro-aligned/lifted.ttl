@@ -70,7 +70,8 @@ iof:ownedBy a owl:ObjectProperty .
 iof:satisfiesRequirement a owl:ObjectProperty .
 
 <https://w3id.org/sco/data/study/fuel_records/iof-scro-aligned> a owl:Ontology ;
-    owl:imports <https://spec.industrialontologies.org/ontology/202603/supplychain/SupplyChain/> .
+    owl:imports <https://spec.industrialontologies.org/ontology/202603/supplychain/SupplyChain/>,
+        sco:sco.owl .
 
 <https://w3id.org/sco/data/synthetic/fuel/account-transfer/AT-001/T1> a owl:NamedIndividual,
         iof:DescriptiveInformationContentEntity ;
@@ -514,6 +515,14 @@ iof:satisfiesRequirement a owl:ObjectProperty .
     rdfs:label "flash point measurement of sample S-2026-0062" ;
     obo:BFO_0000057 <https://w3id.org/sco/data/synthetic/fuel/sample/S-2026-0062/material> ;
     iof:hasSpecifiedOutput <https://w3id.org/sco/data/synthetic/fuel/test-result/S-2026-0062/flash%20point> .
+
+sco:drawnFrom a owl:ObjectProperty .
+
+sco:hasUnit a owl:ObjectProperty .
+
+sco:onBasis a owl:ObjectProperty .
+
+sco:represents a owl:ObjectProperty .
 
 iof:BusinessProcess a owl:Class .
 
@@ -1893,6 +1902,10 @@ iof:StorageProcess a owl:Class .
 
 iof:TransportProcess a owl:Class .
 
+sco:SampleRole a owl:Class .
+
+sco:VolumetricCapacity a owl:Class .
+
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZA0001> a owl:NamedIndividual,
         iof:Organization ;
     rdfs:label "Fuel Support Point Alpha" ;
@@ -2186,6 +2199,8 @@ iof:MaterialProductRole a owl:Class .
 obo:BFO_0000019 a owl:Class .
 
 iof:MeasurementProcess a owl:Class .
+
+sco:Volume a owl:Class .
 
 obo:BFO_0000008 a owl:Class .
 

@@ -55,13 +55,10 @@ fuel went into, in date order, down to the fuel sold. Neither query needs a reas
 
 ## Opening it in Protégé
 
-Open [fuel-scro-aligned.ttl](fuel-scro-aligned.ttl) from this directory. It is lifted.ttl as one OWL ontology: a
-header that imports SCRO 202603, the SCO terms the data uses (copied from `ontology/src/sco-edit.ttl`), and a
-declaration of every class, property, and individual, so Protégé shows each property in bold where it is used.
-[catalog-v001.xml](catalog-v001.xml) resolves the import, and SCRO's own imports, to the pinned release in
-`research/reference/iof-scro/`, with no network. `make lift-examples` rebuilds the file with lifted.ttl
-(`data/protege.py`), and a test fails if it is stale. Edit the metadata (version, abstract, citation) in
-[fuel-scro-aligned.header.ttl](fuel-scro-aligned.header.ttl), never in the generated file.
+Open [lifted.ttl](lifted.ttl). Like every reading's, it is an OWL ontology of its own: it imports SCRO 202603 and,
+because it uses sample and volume, SCO, and it declares every class, property, and individual, so Protégé shows
+each property in bold where it is used. Use `research/reference/iof-scro/catalog-v001.xml`, which resolves both
+imports, and theirs, with no network.
 
 ## How much came from where
 
