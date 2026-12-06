@@ -6,8 +6,8 @@ import csv
 import pytest
 from rdflib import OWL, RDFS, Graph, Literal, URIRef
 
+from data import explorer as build
 from data import lift
-from data.query import build
 from sco import iof_stack
 
 # rdflib's SPARQL engine still calls its own deprecated Dataset methods on every quad it reads.

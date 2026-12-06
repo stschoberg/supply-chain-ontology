@@ -7,7 +7,7 @@ from data import lift
 from sco.namespaces import DATA, FUEL_RECORDS
 
 SOURCE = "fuel_records"
-DIR = lift.MAPPINGS_DIR / SOURCE
+DIR = lift.source_dir(SOURCE)
 TABLES = lift.STUDY_ROW_CLASSES[SOURCE]
 
 

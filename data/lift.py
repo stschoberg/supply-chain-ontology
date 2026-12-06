@@ -75,7 +75,9 @@ SOURCE_LABELS = {
 }
 # Sources generated from other sources, whose graphs theirs point into.
 DERIVED_FROM = {"dlms_synth": ["usaspending"]}
-# Study sources: hand-written tables in data/mappings/<source>/tables/, never released (ADR-0006).
+# Study sources: hand-written tables in a study's records/, never released (ADR-0006). Each lives in
+# its study's folder: records/ (tables, mappings, schema, source.nt) and readings/.
+STUDY_DIRS = {"fuel_records": graph.ROOT / "studies" / "fuel"}
 STUDY_ROW_CLASSES = {
     "fuel_records": {
         "activities": FUEL_RECORDS.Activity,
@@ -245,11 +247,21 @@ def lift_models(source_graphs: dict[str, Path], out: Path, version: str = "unrel
     return paths
 
 
+def records_dir(source: str) -> Path:
+    """A study source's records: its tables, their mappings, its schema, and its source.nt."""
+    return STUDY_DIRS[source] / "records"
+
+
+def source_dir(source: str) -> Path:
+    """Where a source's table mappings and schema are: a study's records/, or data/mappings/."""
+    return records_dir(source) if source in STUDY_DIRS else MAPPINGS_DIR / source
+
+
 def lift_study(source: str) -> list[str]:
     """Layer 1 for a study source: its hand-written tables in its own terms, as sorted N-Triples."""
-    tables = MAPPINGS_DIR / source / "tables"
+    tables = records_dir(source) / "tables"
     row_classes = STUDY_ROW_CLASSES[source]
-    triples = run_mappings([MAPPINGS_DIR / source / f"{t}.yml" for t in row_classes], tables)
+    triples = run_mappings([records_dir(source) / f"{t}.yml" for t in row_classes], tables)
     for table, row_class in row_classes.items():
         check_rows(table, row_class, triples, tables)
     return triples
@@ -325,7 +337,7 @@ def records(g: Graph) -> Graph:
 
 def build_reading(source: str, reading: Path) -> Graph:
     """A study source's reading (ADR-0006): its rules run over the source's committed source.nt."""
-    built = graph.construct(Graph().parse(MAPPINGS_DIR / source / "source.nt"), reading)
+    built = graph.construct(Graph().parse(records_dir(source) / "source.nt"), reading)
     return declared(built, DATA[f"study/{source}/{reading.name}"])
 
 
@@ -337,8 +349,8 @@ def build_example(source: str, model: str) -> Graph:
 
 
 def readings(source: str) -> list[Path]:
-    """A study source's readings: each directory of SPARQL rules beside its tables (ADR-0006)."""
-    return sorted({rule.parent for rule in (MAPPINGS_DIR / source).glob("*/*.rq")})
+    """A study source's readings: each directory of SPARQL rules in its readings/ (ADR-0006)."""
+    return sorted({rule.parent for rule in (STUDY_DIRS[source] / "readings").glob("*/*.rq")})
 
 
 def write_turtle(g: Graph, path: Path) -> None:
@@ -351,7 +363,7 @@ def write_turtle(g: Graph, path: Path) -> None:
 def build_examples() -> None:
     """Rewrite each study source's source.nt and readings, and each mapping's example/lifted.ttl."""
     for source in sorted(STUDY_ROW_CLASSES):
-        path = MAPPINGS_DIR / source / "source.nt"
+        path = records_dir(source) / "source.nt"
         path.write_text("\n".join(lift_study(source)) + "\n")
         print(f"  {path.relative_to(graph.ROOT)}: {path.read_text().count(chr(10)):,} triples")
         for reading in readings(source):

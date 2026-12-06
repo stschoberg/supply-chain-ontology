@@ -1,4 +1,4 @@
-"""Check the hand-written fuel records in data/mappings/fuel_records/tables/ agree with each other.
+"""Check the hand-written fuel records in studies/fuel/records/tables/ agree with each other.
 
 The records are invented, so nothing else checks them: these tests stand in for the consistency a
 real system of record would enforce.
@@ -11,7 +11,7 @@ import pytest
 
 from sco import graph
 
-TABLES_DIR = graph.ROOT / "data" / "mappings" / "fuel_records" / "tables"
+TABLES_DIR = graph.ROOT / "studies" / "fuel" / "records" / "tables"
 TABLES = sorted(TABLES_DIR.glob("*.csv"))
 # (table, column) -> (table, column) it refers to.
 FOREIGN_KEYS = {

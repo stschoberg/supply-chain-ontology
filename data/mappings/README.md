@@ -1,6 +1,6 @@
 # Mappings
 
-Turn published tables into instance data (RDF), in two layers ([ADR-0005](../../docs/adr/0005-two-layer-lifting.md)).
+Turn published tables into instance data (RDF), in two layers ([ADR-0005](../../decisions/0005-two-layer-lifting.md)).
 
 ```
 release tables ──► layer 1: a graph per source, in its terms ──► layer 2: a graph per model
@@ -37,8 +37,8 @@ written in Protégé or ROBOT (with `research/reference/iof-scro/catalog-v001.xm
 | [`usaspending/`](usaspending/) | `usaspending.nt.gz`: awards and entities | `usas:` |
 | [`dlms_synth/`](dlms_synth/) | `dlms_synth.nt.gz`: **synthetic** logistics records, one class per kind of DLMS transaction | `dlms_synth:` |
 
-[`fuel_records/`](fuel_records/README.md) is a study source: hand-written tables, never released
-([ADR-0006](../../docs/adr/0006-readings-of-the-study-records.md)).
+[`fuel_records/`](../../studies/fuel/README.md) is a study source: hand-written tables, never released
+([ADR-0006](../../decisions/0006-readings-of-the-study-records.md)).
 
 A synthetic source's nodes live under `https://w3id.org/sco/data/synthetic/`, so no invented statement is ever
 about a real node. Its records link out to the real awards they were generated for, which is how the two graphs
@@ -92,7 +92,7 @@ The rules:
 ### One graph per model
 
 A model graph holds every source that has rules for that model, with the same node identifiers as the source
-graphs, and asserted facts only ([ADR-0005](../../docs/adr/0005-two-layer-lifting.md)).
+graphs, and asserted facts only ([ADR-0005](../../decisions/0005-two-layer-lifting.md)).
 
 Models are listed in `MODELS` in [`lift.py`](../lift.py), each with its ontology file. An experimental model's
 graph is written as `<model>.experimental.nt.gz`, and the release notes say its mapping is incomplete and will

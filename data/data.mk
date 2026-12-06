@@ -30,7 +30,7 @@ lift-schemas: ## Regenerate data/schemas/ after a model's ontology changes (take
 	uv run python -m data.lift --schemas
 
 query-page: ## Assemble the data explorer (SPARQL over the fuel study, in the browser) in site/
-	uv run python -m data.query.build
+	uv run python -m data.explorer
 
 data-docs: ## Regenerate data/DICTIONARY.md from the published models' YAML
 	uv run python -m data.dictionary

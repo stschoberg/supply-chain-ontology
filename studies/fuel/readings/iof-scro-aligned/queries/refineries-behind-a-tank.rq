@@ -1,0 +1,37 @@
+# Which refineries, in which countries, contributed fuel to a tank?
+#
+# For each fuel the tank has held, follows where its material came from, back to refinery lots, and
+# from each lot to the refinery that produced it and the country its site is in. A step back is either
+# "drawn from" (a shipment, sample, or sale portion taken out of a lot or a tank's fuel) or "an input
+# of the process that made it" (a receipt, which mixes a shipment into the fuel already in the tank,
+# or an injection). Both say which way material moved; part of alone does not. The path takes any
+# number of steps.
+#
+# "Contributed" means some of the lot's material went into the fuel, not that all of it came from
+# there. How much each contributed is share-of-a-mixing.rq, from the gallons (rule 23). With a
+# reasoner, the same answer is materialized as sco:containsMaterialFrom (sco-edit.ttl); this query
+# needs none.
+# Runs on studies/fuel/readings/iof-scro-aligned/lifted.ttl as asserted.
+
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sco:  <https://w3id.org/sco/>
+
+SELECT DISTINCT ?fuel ?lot ?refinery ?region ?country
+WHERE {
+  VALUES ?tankName { "tank T3 at ZB0002" }
+  ?tank rdfs:label ?tankName .
+  ?target obo:BFO_0000171/obo:BFO_0000171 ?tank ;          # in the tank's interior, in the tank
+          rdfs:label ?fuel .
+  ?target (sco:drawnFrom|^iof:hasOutput/iof:hasInput)+ ?lotNode .
+  ?lotNode a iof:Lot ; rdfs:label ?lot .
+  ?production a iof:ManufacturingProcess ; iof:hasOutput ?lotNode .
+  ?refineryNode iof:agentIn ?production ; rdfs:label ?refinery .
+  ?refinerySite iof:isSiteOf ?production .
+  OPTIONAL {
+    ?refinerySite obo:BFO_0000171 ?regionNode .
+    ?regionNode rdfs:label ?region ; obo:BFO_0000171/rdfs:label ?country .
+  }
+}
+ORDER BY ?fuel ?country ?lot

@@ -18,7 +18,7 @@ else
 ROBOT := java -jar $(ROBOT_JAR)
 endif
 
-ONT        := ontology
+ONT        := ontologies/sco
 EDIT       := $(ONT)/src/sco-edit.ttl
 CATALOG    := $(ONT)/catalog-v001.xml
 RELEASE    := $(ONT)/release
@@ -82,7 +82,7 @@ report: $(COMPONENTS) | $(ROBOT_JAR) ## Ontology quality report (labels, definit
 		remove --base-iri "$(BASE_IRI)/" --axioms external --preserve-structure false \
 		report --profile $(ONT)/report-profile.txt --fail-on ERROR --output $(RELEASE)/report.tsv
 
-release: $(COMPONENTS) | $(ROBOT_JAR) ## Build release artifacts in ontology/release/
+release: $(COMPONENTS) | $(ROBOT_JAR) ## Build release artifacts in ontologies/sco/release/
 	mkdir -p $(RELEASE)
 	$(ROBOT) merge --catalog $(CATALOG) --input $(EDIT) \
 		reason --reasoner HermiT --equivalent-classes-allowed asserted-only \

@@ -6,7 +6,7 @@
     <uri name="https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/" uri="AnnotationVocabulary.rdf"/>
     <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo.owl" uri="bfo.rdf"/>
     <!-- SCO, which a reading that uses SCO terms also imports, and SCO's own imports. -->
-    <uri name="https://w3id.org/sco/sco.owl" uri="../../../ontology/src/sco-edit.ttl"/>
-    <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl" uri="../../../ontology/imports/bfo-core.owl"/>
-    <uri name="https://w3id.org/sco/components/product-types.owl" uri="../../../ontology/components/product-types.owl"/>
+    <uri name="https://w3id.org/sco/sco.owl" uri="../../../ontologies/sco/src/sco-edit.ttl"/>
+    <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl" uri="../../../ontologies/sco/imports/bfo-core.owl"/>
+    <uri name="https://w3id.org/sco/components/product-types.owl" uri="../../../ontologies/sco/components/product-types.owl"/>
 </catalog>
