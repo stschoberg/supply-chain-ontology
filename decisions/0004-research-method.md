@@ -19,7 +19,7 @@ stack for the same domain, which gives a second case.
 
 ## Decision
 
-Option 2, as written up in [studies/iof-layers/README.md](../studies/iof-layers/README.md): findings in `findings/`, each
+Option 2, as written up in [studies/bfo-in-scro/README.md](../studies/bfo-in-scro/README.md): findings in `findings/`, each
 with a prediction written before looking, an attribution (BFO-forced, IOF-chosen, SCRO-specific, or SCO-chosen), and
 the kind of axiom it rests on. A pinned IOF release is committed under `ontologies/external/iof/`.
 

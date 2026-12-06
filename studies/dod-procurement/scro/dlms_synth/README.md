@@ -1,6 +1,6 @@
 # dlms_synth → IOF Core + SCRO
 
-Layer 2 of [ADR-0005](../../../../../decisions/0005-two-layer-lifting.md): rules that take the **synthetic** DoD
+Layer 2 of [ADR-0005](../../../../decisions/0005-two-layer-lifting.md): rules that take the **synthetic** DoD
 logistics records from their own terms (`dlms_synth:`, layer 1) into the IOF supply chain stack. Their output goes
 into the same model graph as the [USAspending rules](../usaspending/README.md),
 `iof-scro.experimental.nt.gz`, which is therefore part real and part synthetic. Every statement these rules make is

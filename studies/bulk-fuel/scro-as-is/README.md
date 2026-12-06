@@ -1,6 +1,6 @@
-# The fuel records in SCRO
+# The fuel records in SCRO, as is
 
-What IOF Core and its Supply Chain Reference Ontology (SCRO) make of the [fuel records](../../README.md). Twenty
+What IOF Core and its Supply Chain Reference Ontology (SCRO) make of the [fuel records](../README.md). Twenty
 SPARQL rules map the records into IOF terms; [lifted.ttl](lifted.ttl) is the result. Each rule says whether SCRO
 decided the mapping or we had to, because SCRO leaves the choice open.
 
@@ -40,7 +40,7 @@ change.
 5. **Accountability attaches to the DFSP, as in the manual.** Dated role changes find the right officer on each
    day, but only as someone acting for the DFSP. SCRO has nothing for custody or accountability.
 
-[`test_lift_fuel_records_iof_scro.py`](../../../../tests/test_lift_fuel_records_iof_scro.py) checks findings 1–3
+[`test_lift_fuel_records_iof_scro.py`](../../../tests/test_lift_fuel_records_iof_scro.py) checks findings 1–3
 against the output.
 
 ## How the mapping works

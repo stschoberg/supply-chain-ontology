@@ -15,7 +15,7 @@ The two layers of ADR-0005. Each graph is written as a pair:
    Morph-KGC. The schema is that directory's `schema.ttl`. This layer is data: what was recorded.
 2. Model graphs, one per model in MODELS: every source's graph mapped into that model's terms by
    the SPARQL CONSTRUCT rules of a study's reading, such as
-   studies/procurement/readings/iof-scro/<source>/.
+   studies/dod-procurement/scro/<source>/.
    This layer is a study: what an ontology makes of the data. The schema is the model's own
    ontology. A model graph says things about the same nodes as the source graphs, so the two can
    be loaded together. An experimental model's graph is named `<model>.experimental.nt.gz`.
@@ -79,8 +79,8 @@ SOURCE_LABELS = {
 # Sources generated from other sources, whose graphs theirs point into.
 DERIVED_FROM = {"dlms_synth": ["usaspending"]}
 # Study sources: hand-written tables in data/sources/<source>/tables/, never released (ADR-0006).
-# Each is read by the readings of one study, in its readings/.
-STUDY_READINGS = {"fuel_records": graph.ROOT / "studies" / "fuel" / "readings"}
+# Each is read by one study: each folder of rules in its study folder (ADR-0006's readings).
+STUDY_READINGS = {"fuel_records": graph.ROOT / "studies" / "bulk-fuel"}
 STUDY_ROW_CLASSES = {
     "fuel_records": {
         "activities": FUEL_RECORDS.Activity,
@@ -106,8 +106,8 @@ MODELS = {
     "iof-scro": {
         "label": "Every source in the terms of IOF Core and its Supply Chain Reference Ontology",
         "schema": graph.EXTERNAL_DIR / "iof" / "build" / "iof-reasoned.ttl",
-        # The procurement study's reading, one directory of rules per source it covers.
-        "rules": graph.ROOT / "studies" / "procurement" / "readings" / "iof-scro",
+        # The DoD procurement study's rules into SCRO, one folder per source it covers.
+        "rules": graph.ROOT / "studies" / "dod-procurement" / "scro",
         "experimental": True,
     },
 }
@@ -351,7 +351,7 @@ def build_example(source: str, model: str) -> Graph:
 
 
 def readings(source: str) -> list[Path]:
-    """A study source's readings: each directory of SPARQL rules in its readings/ (ADR-0006)."""
+    """A study source's readings (ADR-0006): each folder of SPARQL rules in its study's folder."""
     return sorted({rule.parent for rule in STUDY_READINGS[source].glob("*/*.rq")})
 
 

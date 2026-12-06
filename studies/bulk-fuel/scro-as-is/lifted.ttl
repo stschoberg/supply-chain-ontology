@@ -44,7 +44,7 @@ iof:ownedBy a owl:ObjectProperty .
 
 iof:satisfiesRequirement a owl:ObjectProperty .
 
-<https://w3id.org/sco/data/study/fuel_records/iof-scro> a owl:Ontology ;
+<https://w3id.org/sco/data/study/fuel_records/scro-as-is> a owl:Ontology ;
     owl:imports <https://spec.industrialontologies.org/ontology/202603/supplychain/SupplyChain/> .
 
 <https://w3id.org/sco/data/synthetic/fuel/account-transfer/AT-001/T1> a owl:NamedIndividual,

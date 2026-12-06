@@ -57,7 +57,7 @@ capability inference in a proof-of-concept tool (pp. 10-12). No data set is desc
 ## Relevance to our project
 - **Prior answer to our research question.** This is the published claim that BFO is adequate for supply chains,
   made by the people who built the stack we study. Our findings test it, and it explicitly asks for further testing.
-- **[F-001](../../studies/iof-layers/findings/F-001.md):** the 2019 draft named the *process* a shipment ("Act of
+- **[F-001](../../studies/bfo-in-scro/findings/F-001.md):** the 2019 draft named the *process* a shipment ("Act of
   Shipment"); the release we pinned uses "shipment" for the goods and "transport process" for the moving. SCRO
   changed what "shipment" names. Worth asking Ameri why.
 - **F-002:** the role axioms are time-indexed only in first-order logic, not in OWL; the same gap F-002 describes.

@@ -73,12 +73,12 @@ NAMES = {
         "The records, as written",
         "The invented DoD fuel records: one class per table, one property per column.",
     ),
-    "iof-scro": (
+    "scro-as-is": (
         "In SCRO, as is",
         "The records mapped into IOF Core and SCRO using only what SCRO gives, plus what a "
         "reasoner infers. Where SCRO leaves a choice open, the simplest choice.",
     ),
-    "iof-scro-aligned": (
+    "scro-with-fixes": (
         "In SCRO, with modeling fixes",
         "The same records and terms, with BFO and SCRO design patterns applied where they help: "
         "lots asserted, new fuel after an injection, states for a regrade.",

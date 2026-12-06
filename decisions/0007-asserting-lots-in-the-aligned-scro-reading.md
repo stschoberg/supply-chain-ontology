@@ -11,7 +11,7 @@ defines, the reasoner decides, and what it fails to infer is a finding. The SCRO
 is the result. SCRO defines a *lot* as something designated by a *lot identifier*, and a *lot identifier* as an
 identifier that designates a *lot*. Neither definition can fire first, so no batch is ever inferred to be a lot.
 
-The aligned reading (`studies/fuel/readings/iof-scro-aligned/`) applies BFO and SCRO design-pattern fixes to
+The aligned reading (`studies/bulk-fuel/scro-with-fixes/`) applies BFO and SCRO design-pattern fixes to
 the SCRO reading, to show what the records look like once SCRO's gaps are worked around. A lot that never becomes a
 lot leaves lot traceability, which is what SCRO's lot is for, out of the aligned graph.
 

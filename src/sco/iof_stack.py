@@ -2,8 +2,8 @@
 
 The release is a stack: BFO → IOF Core → SCRO. This module only loads and shapes ROBOT's outputs
 into tidy DataFrames. It does no reasoning of its own, and it answers no research question:
-filters, comparisons, and interpretation belong in the IOF layers study (studies/iof-layers/). What
-each build output is, and which ROBOT command makes it, is in its README.
+filters, comparisons, and interpretation belong in the BFO in SCRO study (studies/bfo-in-scro/).
+What each build output is, and which ROBOT command makes it, is in its README.
 """
 
 from __future__ import annotations

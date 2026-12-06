@@ -66,6 +66,6 @@ def test_each_competency_question_gives_the_recorded_answer_on_its_graph(reading
 
 def test_the_lot_example_shows_shipments_but_no_lot_in_scro_as_is(dataset):
     (example,) = [e for e in EXAMPLES if e["id"] == "04-shipments-and-lots"]
-    as_is = build.NAMES["iof-scro"][0]
+    as_is = build.NAMES["scro-as-is"][0]
     classes = {cls for graph, cls, _ in rows(dataset, example["query"]) if graph == as_is}
     assert classes == {"shipment", "traceable resource unit"}

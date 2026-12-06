@@ -1,4 +1,4 @@
-# The procurement study
+# DoD procurement
 
 **Do real DoD procurement records fit SCRO?** USAspending.gov publishes the Defense Department's contract awards,
 which say who agreed to supply what. We read the awards for bearings (FY2023–25) into IOF Core and the Supply Chain
@@ -7,8 +7,8 @@ award in the shape of the DoD's own transaction standard (DLMS): shipment notice
 
 | | |
 |---|---|
-| [readings/iof-scro/usaspending/](readings/iof-scro/usaspending/README.md) | The awards in SCRO: parties, identifiers, amounts, and what had no home |
-| [readings/iof-scro/dlms_synth/](readings/iof-scro/dlms_synth/README.md) | The **synthetic** logistics records in SCRO: shipments, transport, receiving, places, and what SCRO lacks |
+| [scro/usaspending/](scro/usaspending/README.md) | The awards in SCRO: parties, identifiers, amounts, and what had no home |
+| [scro/dlms_synth/](scro/dlms_synth/README.md) | The **synthetic** logistics records in SCRO: shipments, transport, receiving, places, and what SCRO lacks |
 | [data/sources/](../../data/sources/README.md) | The records themselves, in their own terms ([USAspending](../../data/sources/usaspending/README.md), [DLMS, synthetic](../../data/sources/dlms_synth/README.md)) |
 | [data/](../../data/README.md) | The public data releases: the tables, and the graphs of both layers |
 

@@ -1,4 +1,4 @@
-# The IOF layers study
+# BFO in SCRO
 
 **How does BFO shape IOF Core and SCRO, layer by layer?** The Industrial Ontologies Foundry builds its Supply Chain
 Reference Ontology (SCRO) on IOF Core, which is built on BFO 2020. This study traces BFO's influence down through
@@ -6,7 +6,7 @@ those layers, and through our own ontology, to instance data, and attributes eac
 it: BFO, IOF, SCRO, or us. Behind it is the project's question: within the supply chain domain, what do BFO's
 specific categorial commitments buy, or cost, relative to non-BFO approaches?
 
-**Read the analysis:** the notebook, [stack-structure.py](stack-structure.py), is published at
+**Read the analysis:** the notebook, [notebook.py](notebook.py), is published at
 <https://stschoberg.github.io/supply-chain-ontology/notebook/>. This README is the method. The findings it produces
 are in [findings/](findings/), and the pinned IOF release it reads is in
 [ontologies/external/iof/](../../ontologies/external/iof/README.md).
@@ -136,7 +136,7 @@ ontologies/external/iof/*.rdf   the pinned release
    ▼
 sco.iof_stack.load()       the build outputs as DataFrames, plus `ancestors` from SPARQL over the reasoned stack
    ▼
-studies/iof-layers/*.py        the analysis: filters, comparisons, interpretation
+studies/bfo-in-scro/*.py        the analysis: filters, comparisons, interpretation
 ```
 
 **Layer** comes from IOF itself. Every IOF term has an `rdfs:isDefinedBy` tag naming Core or SCRO; `robot export`
@@ -151,7 +151,7 @@ enforces. The notebooks describe what the ontologies do; they do not yet show wh
 ## Workflow
 
 1. Pick a principle in scope, and write its prediction in the table above if it isn't there.
-2. Explore in a notebook in this folder: `uv run marimo edit studies/iof-layers/<name>.py`. `make test` runs
+2. Explore in a notebook in this folder: `uv run marimo edit studies/bfo-in-scro/<name>.py`. `make test` runs
    each notebook top to bottom.
 3. Record each result as `findings/F-NNN.md`, copied from [findings/_template.md](findings/_template.md). Link the notebook section that
    backs it.
