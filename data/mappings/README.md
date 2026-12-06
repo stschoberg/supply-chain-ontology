@@ -28,7 +28,7 @@ Everything about one source is in its directory. Mappings are [YARRRML](https://
 Each `lifted.ttl`, and each study reading's, is an OWL ontology of its own: it imports the model's ontology and
 declares every class, property, and individual it uses. Without the declarations an OWL parser reads the
 properties as annotations, and a reasoner such as HermiT infers nothing through them. With them, the file opens as
-written in Protégé or ROBOT (with `research/reference/iof-scro/catalog-v001.xml` to resolve the import offline).
+written in Protégé or ROBOT (with `ontologies/external/iof/catalog-v001.xml` to resolve the import offline).
 
 ## Layer 1: the source in its own terms
 

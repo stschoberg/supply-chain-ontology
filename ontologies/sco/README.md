@@ -9,7 +9,7 @@ published IOF stack the studies examine. The fuel study also uses a few of its t
 | [src/sco-edit.ttl](src/sco-edit.ttl) | **The ontology (TBox).** Edit this in Protégé or a text editor. |
 | [src/templates/](src/templates/) | Spreadsheet-maintained classes ([ROBOT templates](https://robot.obolibrary.org/template)). Run `make components` after editing. |
 | [components/](components/) | OWL generated from the templates. Committed so Python tooling works without Java. |
-| [imports/](imports/) | BFO 2020 core. |
+| [../external/bfo/](../external/bfo/) | BFO 2020 core, which SCO imports, pinned with the other external ontologies. |
 | [catalog-v001.xml](catalog-v001.xml) | Maps import IRIs to local files, for Protégé and ROBOT. |
 | [competency-questions/](competency-questions/) | `CQ-NNN.md` (the question and why it matters) and `CQ-NNN.rq` (the SPARQL that answers it). |
 | [scenarios/](scenarios/) | Hand-written instance data (ABox), one folder per scenario, with each CQ's expected results. |

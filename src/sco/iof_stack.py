@@ -2,8 +2,8 @@
 
 The release is a stack: BFO → IOF Core → SCRO. This module only loads and shapes ROBOT's outputs
 into tidy DataFrames. It does no reasoning of its own, and it answers no research question:
-filters, comparisons, and interpretation belong in the notebooks under research/notebooks/. What
-each build output is, and which ROBOT command makes it, is in research/README.md.
+filters, comparisons, and interpretation belong in the IOF layers study (studies/iof-layers/). What
+each build output is, and which ROBOT command makes it, is in its README.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from rdflib import Graph
 
 from sco import graph
 
-IOF_DIR = graph.ROOT / "research" / "reference" / "iof-scro"
+IOF_DIR = graph.EXTERNAL_DIR / "iof"
 BUILD = IOF_DIR / "build"
 
 LAYER_FILES = {"BFO": "bfo.rdf", "CORE": "Core.rdf", "SCRO": "SupplyChain.rdf"}
@@ -109,7 +109,7 @@ def nearest_bfo_category(ancestors: pd.DataFrame) -> pd.Series:
 
 
 def load() -> Stack:
-    """Read everything under research/reference/iof-scro/build/ (no network, no Java)."""
+    """Read everything under ontologies/external/iof/build/ (no network, no Java)."""
     classes = _read_export("classes.tsv")
     properties = _read_export("properties.tsv")
     measures = pd.concat(map(_read_measure, LAYERS), ignore_index=True)

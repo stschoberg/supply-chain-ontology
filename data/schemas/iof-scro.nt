@@ -1,4 +1,4 @@
-# sha256 of research/reference/iof-scro/build/iof-reasoned.ttl: 8d4bab08431d3abe2d6732a9fc23dbaab9b2e26c1c283ae0aef453623afd60fa
+# sha256 of ontologies/external/iof/build/iof-reasoned.ttl: 8d4bab08431d3abe2d6732a9fc23dbaab9b2e26c1c283ae0aef453623afd60fa
 <http://purl.obolibrary.org/obo/BFO_0000001> <http://purl.org/dc/elements/1.1/identifier> "001-BFO" .
 <http://purl.obolibrary.org/obo/BFO_0000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <http://purl.obolibrary.org/obo/BFO_0000001> <http://www.w3.org/2000/01/rdf-schema#label> "entity"@en .

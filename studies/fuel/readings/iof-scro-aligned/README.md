@@ -57,7 +57,7 @@ fuel went into, in date order, down to the fuel sold. Neither query needs a reas
 
 Open [lifted.ttl](lifted.ttl). Like every reading's, it is an OWL ontology of its own: it imports SCRO 202603 and,
 because it uses sample and volume, SCO, and it declares every class, property, and individual, so Protégé shows
-each property in bold where it is used. Use `research/reference/iof-scro/catalog-v001.xml`, which resolves both
+each property in bold where it is used. Use `ontologies/external/iof/catalog-v001.xml`, which resolves both
 imports, and theirs, with no network.
 
 ## How much came from where

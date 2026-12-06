@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 # SCO, our own ontology, with the competency questions, scenarios, and shapes that test it.
 ONTOLOGY_DIR = ROOT / "ontologies" / "sco"
 EDIT_FILE = ONTOLOGY_DIR / "src" / "sco-edit.ttl"
-IMPORTS_DIR = ONTOLOGY_DIR / "imports"
+# The external ontologies the studies use, pinned and never edited: BFO, and IOF Core with SCRO.
+EXTERNAL_DIR = ROOT / "ontologies" / "external"
+BFO_CORE = EXTERNAL_DIR / "bfo" / "bfo-core.owl"
 COMPONENTS_DIR = ONTOLOGY_DIR / "components"
 CQ_DIR = ONTOLOGY_DIR / "competency-questions"
 SCENARIOS_DIR = ONTOLOGY_DIR / "scenarios"
@@ -26,14 +28,14 @@ SHAPES_DIR = ONTOLOGY_DIR / "shapes"
 
 
 def load_tbox() -> Graph:
-    """The SCO editors' file merged with its components and imports (no network access).
+    """The SCO editors' file merged with its components and its BFO import (no network access).
 
     Components are generated from ROBOT templates (`make components`) and committed, so
     Python tooling works without Java.
     """
     g = Graph()
     g.parse(EDIT_FILE)
-    for imp in sorted([*COMPONENTS_DIR.glob("*.owl"), *IMPORTS_DIR.glob("*.owl")]):
+    for imp in [*sorted(COMPONENTS_DIR.glob("*.owl")), BFO_CORE]:
         g.parse(imp)
     return g
 

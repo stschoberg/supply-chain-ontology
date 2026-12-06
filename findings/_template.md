@@ -1,13 +1,13 @@
 ---
 id: F-NNN                    # filename = F-NNN.md
 title: TITLE                 # the claim, in one line
-principle: PRINCIPLE         # a row of "Principles in scope" in research/README.md
+principle: PRINCIPLE         # a row of "Principles in scope" in studies/iof-layers/README.md
 attribution: bfo-forced      # bfo-forced | iof-chosen | scro-specific | sco-chosen
 enforcement: owl             # owl | fol-annotation | prose
 verdict: clarifies           # clarifies | costs | mixed
 predicted: YYYY-MM-DD        # when the prediction was written, before looking
 found: YYYY-MM-DD
-evidence: []                 # notebook sections or files, e.g. notebooks/iof-layering.ipynb#shipment
+evidence: []                 # notebook sections or files, from the repo root, e.g. studies/iof-layers/stack-structure.py#shipment
 informs: []                  # CQ-NNN, ADR-NNNN
 ---
 

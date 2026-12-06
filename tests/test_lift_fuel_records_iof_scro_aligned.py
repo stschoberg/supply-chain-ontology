@@ -415,7 +415,7 @@ def test_the_fuel_sold_is_three_sevenths_korean(lifted):
 
 def test_lifted_imports_scro_and_the_sco_terms_it_uses(lifted):
     # lift.declared makes lifted.ttl an ontology of its own; it uses sample and volume, so it
-    # imports SCO as well as SCRO, and research/reference/iof-scro/catalog-v001.xml resolves both.
+    # imports SCO as well as SCRO, and ontologies/external/iof/catalog-v001.xml resolves both.
     imported = {str(o) for o in lifted.objects(None, OWL.imports)}
     assert imported == {
         "https://spec.industrialontologies.org/ontology/202603/supplychain/SupplyChain/",

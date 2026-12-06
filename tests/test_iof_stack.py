@@ -1,4 +1,4 @@
-"""Check the IOF tables against the committed build in research/reference/iof-scro/build/."""
+"""Check the IOF tables against the committed build in ontologies/external/iof/build/."""
 
 import pytest
 
