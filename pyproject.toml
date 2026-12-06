@@ -44,4 +44,4 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 # marimo notebooks: markdown cells are prose, and a cell's last bare expression is its output.
-"research/notebooks/*.py" = ["E501", "B018"]
+"studies/iof-layers/*.py" = ["E501", "B018"]

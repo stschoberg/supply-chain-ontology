@@ -28,6 +28,6 @@ _TBD._
 
 ## Consequences
 
-- Add the chosen ontology to `ontologies/sco/imports/` and `catalog-v001.xml`. Prefer `robot extract` modules over full
+- Add the chosen ontology to `ontologies/external/bfo/` and `catalog-v001.xml`. Prefer `robot extract` modules over full
   imports if the full ontology is slow in Protégé.
 - Re-parent `sco:Organization`, `sco:Product`, etc. under mid-level classes, or replace them with direct reuse.

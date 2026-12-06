@@ -11,9 +11,8 @@ import yaml
 
 from sco import graph
 
-RESEARCH_DIR = graph.ROOT / "research"
-FINDINGS = sorted((RESEARCH_DIR / "findings").glob("F-*.md"))
-NOTEBOOKS = sorted((RESEARCH_DIR / "notebooks").glob("*.py"))
+FINDINGS = sorted((graph.ROOT / "findings").glob("F-*.md"))
+NOTEBOOKS = sorted((graph.ROOT / "studies" / "iof-layers").glob("*.py"))
 ADR_DIR = graph.ROOT / "decisions"
 
 ALLOWED = {
@@ -77,9 +76,9 @@ def test_finding_frontmatter_is_complete(finding):
 def test_finding_evidence_resolves(finding):
     for ref in frontmatter(finding)["evidence"]:
         target, _, anchor = ref.partition("#")
-        path = RESEARCH_DIR / target
-        assert path.exists(), f"evidence {ref!r}: no file research/{target}"
-        if anchor and path.parent.name == "notebooks":
+        path = graph.ROOT / target
+        assert path.exists(), f"evidence {ref!r}: no file {target}"
+        if anchor and path in NOTEBOOKS:
             assert anchor in notebook_anchors(path), f"evidence {ref!r}: no such notebook heading"
 
 

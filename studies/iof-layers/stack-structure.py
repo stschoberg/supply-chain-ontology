@@ -12,14 +12,14 @@ def _(mo):
     > **Draft.** A working analysis for PHI 598. The interpretation has not been reviewed and may change.
 
     Traces BFO's influence down the pinned IOF stack (IOF `Release_202603`): BFO 2020 → IOF Core → SCRO. The
-    method, and what counts as a finding, is in [research/README.md](../README.md).
+    method, and what counts as a finding, is in [the study's README](README.md).
 
-    Everything here is read from `research/reference/iof-scro/build/`, which `make research-build` derives from
+    Everything here is read from `ontologies/external/iof/build/`, which `make research-build` derives from
     the pinned release with [ROBOT](https://robot.obolibrary.org): the stack classified by the HermiT reasoner,
     class and property tables, and metrics. This notebook only
     queries those outputs, with pandas and SPARQL.
 
-    Run it with `uv run marimo edit research/notebooks/stack-structure.py`.
+    Run it with `uv run marimo edit studies/iof-layers/stack-structure.py`.
     """)
     return
 
@@ -1002,7 +1002,7 @@ def _(mo):
     ## Two principles, tested
 
     The sections above describe the stack. The next two each test one BFO principle from
-    [research/README.md](../README.md) against it, starting from a prediction written before looking. They
+    [the study's README](README.md) against it, starting from a prediction written before looking. They
     are the evidence for findings F-001 and F-002.
     """)
     return
@@ -1088,7 +1088,7 @@ def _(graph, iof_stack, pd, stack):
         ]
         .merge(
             iof_stack.sparql(
-                iof_stack.load_graph(graph.IMPORTS_DIR / "bfo-core.owl"),
+                iof_stack.load_graph(graph.BFO_CORE),
                 "SELECT ?IRI ?ours WHERE { ?IRI a owl:ObjectProperty ; rdfs:label ?ours }",
             ),
             on="IRI",

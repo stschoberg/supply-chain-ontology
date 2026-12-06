@@ -93,16 +93,16 @@ release: $(COMPONENTS) | $(ROBOT_JAR) ## Build release artifacts in ontologies/s
 	@echo "Release artifacts in $(RELEASE)/"
 
 refresh-imports: ## Re-download BFO 2020 core
-	curl -fsSL -o $(ONT)/imports/bfo-core.owl http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl
+	curl -fsSL -o ontologies/external/bfo/bfo-core.owl http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl
 
 # ---------------------------------------------------------------- Research
 
-# The IOF release that research/ studies. Findings cite it, so bump it on purpose.
+# The IOF release the studies use. Findings cite it, so bump it on purpose.
 IOF_RELEASE := Release_202603
-IOF_DIR     := research/reference/iof-scro
+IOF_DIR     := ontologies/external/iof
 IOF_RAW     := https://raw.githubusercontent.com/iofoundry/ontology/$(IOF_RELEASE)
 
-refresh-iof: ## Re-download the pinned IOF Core + SCRO release into research/reference/
+refresh-iof: ## Re-download the pinned IOF Core + SCRO release into ontologies/external/iof/
 	curl -fsSL -o $(IOF_DIR)/SupplyChain.rdf $(IOF_RAW)/supplychain/SupplyChain.rdf
 	curl -fsSL -o $(IOF_DIR)/Core.rdf $(IOF_RAW)/core/Core.rdf
 	curl -fsSL -o $(IOF_DIR)/AnnotationVocabulary.rdf $(IOF_RAW)/core/meta/AnnotationVocabulary.rdf

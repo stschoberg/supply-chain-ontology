@@ -13,7 +13,7 @@ Sam Schoberg · **[Explore the data in your browser](https://stschoberg.github.i
 | Study | Question | Where |
 |---|---|---|
 | **Fuel** | Can a BFO-based ontology trace bulk stuff that is mixed, re-batched, and regraded? The article's case study. | [studies/fuel/](studies/fuel/README.md) |
-| **IOF layers** | How does BFO shape IOF Core and SCRO, layer by layer? | [research/](research/README.md), [the notebook](https://stschoberg.github.io/supply-chain-ontology/notebook/) |
+| **IOF layers** | How does BFO shape IOF Core and SCRO, layer by layer? | [studies/iof-layers/](studies/iof-layers/README.md), [the notebook](https://stschoberg.github.io/supply-chain-ontology/notebook/) |
 | **Procurement** | Do real DoD contract awards, and synthetic logistics records for them, fit SCRO? | [data/](data/README.md) |
 
 They share an ontology of our own, **[SCO](ontologies/sco/README.md)**: a BFO 2020–aligned baseline with its own
@@ -26,7 +26,7 @@ competency questions, scenario, and shapes.
 - **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned all
   hold only "at some time", so one node stands for a tank's fuel for two months. This comes from BFO 2020's OWL
   release, whose parthood is not indexed by time. [The SCRO reading](studies/fuel/readings/iof-scro/README.md#findings),
-  [F-002](research/findings/F-002.md).
+  [F-002](findings/F-002.md).
 - **SCRO never recognizes a lot.** Lot and lot identifier are each defined through the other, so no reasoner can
   conclude either; the batches only ever come out as "traceable resource units". Confirmed with HermiT (OWL 2 DL).
   [The SCRO reading](studies/fuel/readings/iof-scro/README.md#findings).
@@ -38,10 +38,10 @@ competency questions, scenario, and shapes.
 
 | | |
 |---|---|
-| [studies/fuel/](studies/fuel/README.md) | The fuel study: the records, both readings of them, and their findings |
-| [ontologies/sco/](ontologies/sco/README.md) | Our ontology and its test bench |
+| [findings/](findings/) | Findings that cut across the studies, each citing its evidence |
+| [studies/](studies/) | The [fuel](studies/fuel/README.md) and [IOF layers](studies/iof-layers/README.md) studies, each answering its question from its own folder |
+| [ontologies/](ontologies/) | [SCO](ontologies/sco/README.md), our ontology and its test bench, and the [pinned external ontologies](ontologies/external/) (BFO, IOF Core, SCRO) |
 | [explorer/](explorer/) | The page that runs SPARQL over the fuel study in the browser, [published here](https://stschoberg.github.io/supply-chain-ontology/) |
-| [research/](research/README.md) | The IOF layers study: the pinned IOF release, the notebook, and the findings |
 | [data/](data/README.md) | The procurement study's pipeline and its public data releases, and the code that lifts tables into RDF |
 | [literature/](literature/README.md) | Notes on the papers we read, and the Zotero bibliography |
 | [decisions/](decisions/) | The modeling decisions we made, and why |
@@ -74,5 +74,6 @@ make help         # every target
 - **Data releases:** `make fetch-usaspending`, `make transform`, and `make dist` build a release of the procurement
   tables and graphs. How to use the data: [data/README.md](data/README.md). Publishing and adding a source:
   [data/ENGINEERING.md](data/ENGINEERING.md). Lifting tables into RDF: [data/mappings/](data/mappings/README.md).
-- **The IOF layers study:** method and findings in [research/README.md](research/README.md); the notebook is rebuilt
-  and published on every push to `main`.
+- **The IOF layers study:** its method is in [its README](studies/iof-layers/README.md); the notebook is rebuilt and
+  published on every push to `main`. `make refresh-iof` and `make research-build` update the pinned IOF release in
+  [ontologies/external/iof/](ontologies/external/iof/README.md) and the tables derived from it.

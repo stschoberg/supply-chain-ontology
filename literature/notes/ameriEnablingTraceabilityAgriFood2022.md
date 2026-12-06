@@ -63,7 +63,7 @@ by browsing it or by generated SPARQL (pp. 14-16).
   transfer events". Starting points for our traceability CQs.
 - **Precedent for synthetic data** under a real-data gap, as with our `dlms_synth` source.
 - **ADR-0002:** load roles bounded by events, and time only through events, are worked examples of representing
-  change; compare with SCRO's shipment role ([F-001](../../research/findings/F-001.md)) and F-002.
+  change; compare with SCRO's shipment role ([F-001](../../findings/F-001.md)) and F-002.
 - **ADR-0001:** a working instance of the "both" option: BFO and SCRO as the base, with CCO patterns borrowed.
 - **Fungible goods.** Mixed grain has no identity to trace, much as stock issued from a shelf in our DoD records
   has none (see the `dlms_synth` mapping README). The TRU role is their answer.

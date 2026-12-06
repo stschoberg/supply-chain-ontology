@@ -9,7 +9,8 @@ on:
   push:
     branches: [main]
     paths:
-      - research/**
+      - studies/iof-layers/**
+      - ontologies/external/**
       - explorer/**
       - data/explorer.py
       - data/lift.py
@@ -22,7 +23,8 @@ on:
       - .github/workflows/pages.yml
   pull_request:
     paths:
-      - research/**
+      - studies/iof-layers/**
+      - ontologies/external/**
       - explorer/**
       - data/explorer.py
       - data/lift.py
@@ -53,7 +55,7 @@ jobs:
       - name: Run the notebook and export it as HTML
         run: |
           mkdir -p site/notebook
-          uv run marimo export html research/notebooks/stack-structure.py --output site/notebook/index.html
+          uv run marimo export html studies/iof-layers/stack-structure.py --output site/notebook/index.html
       - name: Build the query page over the fuel study
         run: make query-page
       - uses: actions/upload-pages-artifact@v5.0.0

@@ -11,7 +11,7 @@ USAS = Namespace("https://w3id.org/sco/source/usaspending/")
 DLMS_SYNTH = Namespace("https://w3id.org/sco/source/dlms_synth/")
 # The hand-written fuel records (ADR-0006). Instances live under DATA["synthetic/fuel/"].
 FUEL_RECORDS = Namespace("https://w3id.org/sco/source/fuel_records/")
-# IOF Core and SCRO share one namespace; the pinned release is in research/reference/iof-scro/.
+# IOF Core and SCRO share one namespace; the pinned release is in ontologies/external/iof/.
 IOF = Namespace("https://spec.industrialontologies.org/ontology/construct/")
 
 # Prefixes for graphs we write.

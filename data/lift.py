@@ -102,7 +102,7 @@ STUDY_ROW_CLASSES = {
 MODELS = {
     "iof-scro": {
         "label": "Every source in the terms of IOF Core and its Supply Chain Reference Ontology",
-        "schema": graph.ROOT / "research" / "reference" / "iof-scro" / "build" / "iof-reasoned.ttl",
+        "schema": graph.EXTERNAL_DIR / "iof" / "build" / "iof-reasoned.ttl",
         "experimental": True,
     },
 }

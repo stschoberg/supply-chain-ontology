@@ -229,7 +229,7 @@ results from it without saying so. The mapping rules are in the repo's
 
 `iof-scro.schema.ttl` is BFO 2020 (CC BY 4.0), IOF Core, and the IOF Supply Chain Reference
 Ontology (MIT, Open Applications Group), merged and classified from
-[IOF's release](https://github.com/{REPO}/tree/{sha}/research/reference/iof-scro).
+[IOF's release](https://github.com/{REPO}/tree/{sha}/ontologies/external/iof).
 
 ## Data dictionary
 
