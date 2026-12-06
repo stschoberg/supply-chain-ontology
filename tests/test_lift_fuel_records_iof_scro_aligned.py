@@ -6,17 +6,16 @@ from pyoxigraph import RdfFormat, Store
 from rdflib import OWL, RDF, RDFS, Graph, Namespace
 from rdflib.compare import to_isomorphic
 
-from data import lift
-from sco import graph, iof_stack
+from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, IOF, OBO, SCO
 
-READING = lift.STUDY_DIRS["fuel_records"] / "readings" / "iof-scro-aligned"
+READING = lift.STUDY_READINGS["fuel_records"] / "iof-scro-aligned"
 FUEL = Namespace(DATA["synthetic/fuel/"])
 
 
 @pytest.fixture(scope="module")
 def source():
-    return Graph().parse(lift.records_dir("fuel_records") / "source.nt")
+    return Graph().parse(lift.source_dir("fuel_records") / "source.nt")
 
 
 @pytest.fixture(scope="module")

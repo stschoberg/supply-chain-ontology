@@ -1,11 +1,11 @@
 """Render the data dictionary of the published tables from the dbt project's YAML.
 
 Usage:
-  uv run python -m data.dictionary            # rewrite data/DICTIONARY.md (make data-docs)
-  uv run python -m data.dictionary --check    # fail if it's out of date (the test suite runs this)
+  uv run python -m sco.dictionary            # rewrite data/DICTIONARY.md (make data-docs)
+  uv run python -m sco.dictionary --check    # fail if it's out of date (the test suite runs this)
 
 Table and column descriptions are written once, in the YAML next to each published dbt model. This
-module renders them for people (DICTIONARY.md and each release's notes); `data.release` also embeds
+module renders them for people (DICTIONARY.md and each release's notes); `sco.release` also embeds
 them in the Parquet files and the DuckDB catalog.
 """
 

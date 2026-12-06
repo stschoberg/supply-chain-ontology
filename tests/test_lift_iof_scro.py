@@ -4,11 +4,10 @@ import pytest
 from rdflib import RDF, Graph
 from rdflib.compare import to_isomorphic
 
-from data import lift
-from sco import graph, iof_stack
+from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, IOF
 
-TARGET = lift.MAPPINGS_DIR / "usaspending" / "iof-scro"
+TARGET = lift.rules("usaspending", "iof-scro")
 
 
 @pytest.fixture(scope="module")

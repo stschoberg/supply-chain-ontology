@@ -12,7 +12,7 @@ def _(mo):
     > **Draft.** A working analysis for PHI 598. The interpretation has not been reviewed and may change.
 
     Traces BFO's influence down the pinned IOF stack (IOF `Release_202603`): BFO 2020 → IOF Core → SCRO. The
-    method, and what counts as a finding, is in [the study's README](README.md).
+    method, and what counts as a finding, is in [the study's README](https://github.com/stschoberg/supply-chain-ontology/blob/main/studies/iof-layers/README.md).
 
     Everything here is read from `ontologies/external/iof/build/`, which `make research-build` derives from
     the pinned release with [ROBOT](https://robot.obolibrary.org): the stack classified by the HermiT reasoner,
@@ -1002,7 +1002,7 @@ def _(mo):
     ## Two principles, tested
 
     The sections above describe the stack. The next two each test one BFO principle from
-    [the study's README](README.md) against it, starting from a prediction written before looking. They
+    [the study's README](https://github.com/stschoberg/supply-chain-ontology/blob/main/studies/iof-layers/README.md) against it, starting from a prediction written before looking. They
     are the evidence for findings F-001 and F-002.
     """)
     return
@@ -1045,7 +1045,7 @@ def _(mo):
     traceable resource unit, which no axiom states. It follows from the two classes' definitions and the fact
     that a shipment role is a traceable resource unit role.
 
-    **What this shows:** see [F-001](../findings/F-001.md).
+    **What this shows:** see [F-001](https://github.com/stschoberg/supply-chain-ontology/blob/main/studies/iof-layers/findings/F-001.md).
     """)
     return
 
@@ -1185,7 +1185,7 @@ def _(mo):
       of what) can only say "at some time". Processes can be ordered against each other, and tied to a
       temporal region that has a date.
 
-    **What this shows:** see [F-002](../findings/F-002.md).
+    **What this shows:** see [F-002](https://github.com/stschoberg/supply-chain-ontology/blob/main/studies/iof-layers/findings/F-002.md).
     """)
     return
 

@@ -10,9 +10,8 @@ import pytest
 from rdflib import OWL, RDF, RDFS, Graph
 from rdflib.namespace import SKOS
 
-from data import release
-from data.lift import PROV
-from sco import graph
+from sco import graph, release
+from sco.lift import PROV
 from sco.namespaces import DATA, IOF, USAS
 
 DLMS_SYNTH = [

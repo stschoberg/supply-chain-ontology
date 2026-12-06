@@ -3,7 +3,7 @@
 import pytest
 from rdflib import RDF, Graph, Literal, URIRef
 
-from data import lift
+from sco import lift
 from sco.namespaces import DATA, FUEL_RECORDS
 
 SOURCE = "fuel_records"

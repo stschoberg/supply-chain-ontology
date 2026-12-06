@@ -29,7 +29,7 @@ jobs:
       - name: Build release (dbt data tests gate publishing)
         run: make dist
       - name: Publish
-        run: uv run python -m data.release publish
+        run: uv run python -m sco.release publish
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -1,9 +1,9 @@
 """Build a versioned data release in data/dist/.
 
 Usage:
-  uv run python -m data.release build [--tag data-YYYY-MM-DD]   # default: today's date, .2, .3, ...
-  uv run python -m data.release publish        # normally run by .github/workflows/data-release.yml
-  uv run python -m data.release catalog --base-url URL
+  uv run python -m sco.release build [--tag data-YYYY-MM-DD]   # default: today's date, .2, .3, ...
+  uv run python -m sco.release publish        # normally run by .github/workflows/data-release.yml
+  uv run python -m sco.release catalog --base-url URL
 
 A release contains:
   <model>.parquet      one file per published dbt model (tag:published); the data product. Table and
@@ -11,7 +11,7 @@ A release contains:
   <model>.csv          the same rows as CSV, for spreadsheets and tools without Parquet support
   catalog.duckdb       views over those Parquet files, so `attach` gives named, commented tables;
                        holds no data
-  <name>.schema.ttl    for each RDF graph (data.lift): its classes and properties, no rows
+  <name>.schema.ttl    for each RDF graph (sco.lift): its classes and properties, no rows
   <name>.nt.gz         and the graph itself: that schema plus all the instance data. There is one
                        graph per source, in the source's own terms, and one per model the sources
                        are mapped into, e.g. iof-scro (`.experimental` while unsettled)
@@ -39,8 +39,7 @@ from pathlib import Path
 
 import duckdb
 
-from data import dictionary, lift
-from sco import fetching, graph
+from sco import dictionary, fetching, graph, lift
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "stschoberg/supply-chain-ontology")
 LATEST_TAG = "data-latest"
@@ -225,7 +224,7 @@ graph holds every source mapped into it, so it mixes real and synthetic statemen
 sources is synthetic; the invented ones are those about nodes under `…/data/synthetic/`. An
 `experimental` model's mapping is incomplete and will change between releases, so don't cite
 results from it without saying so. The mapping rules are in the repo's
-[mappings](https://github.com/{REPO}/tree/{sha}/data/mappings).
+[mappings](https://github.com/{REPO}/tree/{sha}/data/sources).
 
 `iof-scro.schema.ttl` is BFO 2020 (CC BY 4.0), IOF Core, and the IOF Supply Chain Reference
 Ontology (MIT, Open Applications Group), merged and classified from

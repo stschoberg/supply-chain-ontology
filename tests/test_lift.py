@@ -9,14 +9,13 @@ import yaml
 from rdflib import OWL, RDF, RDFS, XSD, Graph, Literal
 from rdflib.namespace import SKOS
 
-from data import lift, release
-from sco import graph
+from sco import graph, lift, release
 from sco.namespaces import DATA, DLMS_SYNTH, IOF, PREFIXES, USAS
 
 FIXTURE_SNAPSHOT = graph.ROOT / "tests" / "fixtures" / "usaspending"
 ROW_CLASSES = {**lift.ROW_CLASSES, **lift.STUDY_ROW_CLASSES}
 SOURCES = sorted(ROW_CLASSES)
-# Each table mapping, and its source (a study's are in its records/, not a folder named for it).
+# Each table mapping, and the source it belongs to.
 SOURCE_OF = {m: source for source in SOURCES for m in lift.source_dir(source).glob("*.yml")}
 MAPPINGS = sorted(SOURCE_OF)
 

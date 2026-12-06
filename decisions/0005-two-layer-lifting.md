@@ -7,7 +7,7 @@
 ## Context
 
 The data releases are tables. To test the ontology against them, their rows have to become instance data (RDF).
-`data/mappings/` was reserved for this, with the method left open (Python, SPARQL CONSTRUCT, or RML).
+`data/sources/` was reserved for this, with the method left open (Python, SPARQL CONSTRUCT, or RML).
 
 The tables don't say what the ontology's classes need. A USAspending award is a commitment to buy a kind of part,
 but `sco:SupplyProcess` and `sco:Product` are about deliveries and particular items. A mapping straight from rows to
@@ -29,7 +29,7 @@ they are hard to review and hard to attribute to BFO, a mid-level ontology, or u
 Option 2.
 
 **Layer 1: the source in its own terms.** Each source gets a schema under `https://w3id.org/sco/source/<source>/`
-(`usas:` for USAspending) and a declarative mapping (YARRRML, run by Morph-KGC) in `data/mappings/<source>/`.
+(`usas:` for USAspending) and a declarative mapping (YARRRML, run by Morph-KGC) in `data/sources/<source>/`.
 
 - **Entities are decided in dbt, not in the mapping.** Something is an entity when it has its own published table
   with a key: `stg_usaspending__awards` (one row per award) and `entities` (one row per UEI, recipients and
@@ -42,7 +42,7 @@ Option 2.
 - Source schemas are not part of the SCO TBox and make no BFO claims.
 
 **Layer 2: the lift into a model.** SPARQL CONSTRUCT rules from the layer 1 graph into one model's terms, in
-`data/mappings/<source>/<target>/`. Each rule is one modeling decision. The first target is IOF Core + SCRO
+`data/sources/<source>/<target>/`. Each rule is one modeling decision. The first target is IOF Core + SCRO
 (`iof-scro/`), for the comparison in [ADR-0004](0004-research-method.md). The target for our own ontology (`sco/`)
 is not built yet; its rules are recorded in ADRs where they aren't obvious.
 

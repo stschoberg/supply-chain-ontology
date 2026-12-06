@@ -26,8 +26,8 @@ Keet's Stuff Ontology, and a pattern of our own) to compare what each makes of t
 
 Option 2.
 
-- **A reading** is a directory `data/mappings/<study source>/<ontology>/` holding SPARQL CONSTRUCT rules, as for a
-  model. `data.lift.readings()` finds them; nothing registers them, and nothing in `MODELS` can reach them.
+- **A reading** is a directory `data/sources/<study source>/<ontology>/` holding SPARQL CONSTRUCT rules, as for a
+  model. `sco.lift.readings()` finds them; nothing registers them, and nothing in `MODELS` can reach them.
 - **Its output** is `lifted.ttl` in that directory, rebuilt by `make lift-examples` and committed, so a review
   shows what each rule change does.
 - **Its competency questions** are in `cq/` in that directory, one query per question in that ontology's terms,

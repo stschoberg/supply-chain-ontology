@@ -6,7 +6,7 @@ import zipfile
 
 import pytest
 
-from data.sources.usaspending import fetch
+from sco import fetch_usaspending as fetch
 
 
 def test_psc_path_accepts_groups_and_classes():
