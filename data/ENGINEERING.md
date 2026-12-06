@@ -41,6 +41,7 @@ data/
   lift.py                   # runs the mappings over a release's tables (make lift)
   mappings/<source>/        # tables → RDF in the source's terms, then into a model's (see its README)
   schemas/<model>.nt        # each model's ontology with stable node names, for packaging (make lift-schemas)
+  query/                    # the data explorer: SPARQL over the fuel study, in the browser (make query-page)
   graph/                    # lift output (gitignored)
 ```
 

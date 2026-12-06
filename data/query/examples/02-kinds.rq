@@ -1,0 +1,22 @@
+# What kinds of things are in the records, and how many of each?
+# Every class from the records or from IOF that something belongs to, asserted or inferred, with how
+# many things in each graph. BFO's own classes are left out: everything inherits them. A good place
+# to start writing your own query.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?graph ?class (COUNT(DISTINCT ?node) AS ?nodes)
+WHERE {
+  GRAPH ?g {
+    ?node a ?type .
+    ?g rdfs:label ?name .
+  }
+  FILTER (STRSTARTS(STR(?node), "https://w3id.org/sco/data/synthetic/"))
+  FILTER (?type != owl:NamedIndividual && !STRSTARTS(STR(?type), "http://purl.obolibrary.org/obo/BFO_"))
+  OPTIONAL { ?type rdfs:label ?typeLabel }
+  BIND (STR(?name) AS ?graph)
+  BIND (COALESCE(STR(?typeLabel), STR(?type)) AS ?class)
+}
+GROUP BY ?graph ?class
+ORDER BY ?graph DESC(?nodes)

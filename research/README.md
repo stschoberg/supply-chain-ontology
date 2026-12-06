@@ -3,7 +3,7 @@
 How we answer the project question: within the supply chain domain, what do BFO's specific categorial
 commitments buy, or cost, relative to non-BFO approaches?
 
-**Read the analysis:** the notebook is published at <https://stschoberg.github.io/supply-chain-ontology/>.
+**Read the analysis:** the notebook is published at <https://stschoberg.github.io/supply-chain-ontology/notebook/>.
 
 This folder holds the method (this file), the plan ([PLAN.md](PLAN.md)), findings (`findings/`), the notebooks
 that back them (`notebooks/`), and the pinned external ontologies (`reference/`).
