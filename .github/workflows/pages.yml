@@ -9,10 +9,10 @@ on:
   push:
     branches: [main]
     paths:
-      - studies/iof-layers/**
+      - studies/bfo-in-scro/**
       - ontologies/external/**
       - explorer/**
-      - studies/fuel/**
+      - studies/bulk-fuel/**
       - data/sources/fuel_records/**
       - src/sco/**
       - ontologies/sco/imports/**
@@ -22,10 +22,10 @@ on:
       - .github/workflows/pages.yml
   pull_request:
     paths:
-      - studies/iof-layers/**
+      - studies/bfo-in-scro/**
       - ontologies/external/**
       - explorer/**
-      - studies/fuel/**
+      - studies/bulk-fuel/**
       - data/sources/fuel_records/**
       - src/sco/**
       - ontologies/sco/imports/**
@@ -53,7 +53,7 @@ jobs:
       - name: Run the notebook and export it as HTML
         run: |
           mkdir -p site/notebook
-          uv run marimo export html studies/iof-layers/stack-structure.py --output site/notebook/index.html
+          uv run marimo export html studies/bfo-in-scro/notebook.py --output site/notebook/index.html
       - name: Build the query page over the fuel study
         run: make query-page
       - uses: actions/upload-pages-artifact@v5.0.0

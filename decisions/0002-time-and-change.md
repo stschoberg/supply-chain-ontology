@@ -26,7 +26,7 @@ from February to March, and a regraded tank's fuel is classified by both its gra
 ## Decision
 
 _Draft, proposed for acceptance; not yet decided._ Tried in the aligned SCRO reading
-(`studies/fuel/readings/iof-scro-aligned/`). It refines option 2:
+(`studies/bulk-fuel/scro-with-fixes/`). It refines option 2:
 
 - **Processes carry the dates.** Processes occur on dated temporal regions, as in both SCRO readings.
 - **New material, new entity.** When a process changes what a portion of stuff is made of, its output is a new

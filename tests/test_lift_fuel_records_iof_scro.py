@@ -9,7 +9,7 @@ from rdflib.compare import to_isomorphic
 from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, FUEL_RECORDS, IOF, OBO
 
-READING = lift.STUDY_READINGS["fuel_records"] / "iof-scro"
+READING = lift.STUDY_READINGS["fuel_records"] / "scro-as-is"
 FUEL = Namespace(DATA["synthetic/fuel/"])
 CQS = sorted((READING / "cq").glob("CQ-*.rq"))
 

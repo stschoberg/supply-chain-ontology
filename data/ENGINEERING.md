@@ -28,22 +28,22 @@ data/
   data.mk                   # make targets, included by the root Makefile (run from the repo root)
   sources/<source>/
     README.md               # license, cadence, access, columns we use, gaps, quirks
-    fetch.py                # uv run python -m sco.fetch_<source>
+    schema.ttl, <table>.yml # layer 1: the source in its own terms (see sources/README.md)
     raw/<snapshot-date>/    # downloaded files, untouched, + .manifest.json (gitignored)
-  sources/dlms_synth/       # a generated source: invented DoD logistics records for real awards (README only;
-                            # dbt derives it from the awards, in transform/models/dlms_synth/)
+  sources/dlms_synth/       # a generated source: invented DoD logistics records for real awards
+                            # (dbt derives it from the awards, in transform/models/dlms_synth/)
+  sources/fuel_records/     # hand-written records for the bulk fuel study, never released
   transform/                # dbt project (see its README)
-  dictionary.py             # renders the published tables' descriptions
   examples/explore.ipynb    # Colab notebook for consumers; tests run it against a fixture release
-  release.py                # packages published models as a release (make dist)
+  schemas/<model>.nt        # each model's ontology with stable node names, for packaging (make lift-schemas)
   warehouse.duckdb          # dbt output (gitignored)
   dist/                     # release output (gitignored)
-  lift.py                   # runs the mappings over a release's tables (make lift)
-  mappings/<source>/        # tables → RDF in the source's terms, then into a model's (see its README)
-  schemas/<model>.nt        # each model's ontology with stable node names, for packaging (make lift-schemas)
-  query/                    # the data explorer: SPARQL over the fuel study, in the browser (make query-page)
   graph/                    # lift output (gitignored)
 ```
+
+The code is in `src/sco/`: `fetch_usaspending.py` (make fetch-usaspending), `lift.py` (make lift), `release.py`
+(make dist), and `dictionary.py` (make data-docs). Layer 2, the rules into a model's terms, is a study's: the
+data release's `iof-scro` model is built from [the DoD procurement study](../studies/dod-procurement/README.md)'s rules.
 
 ## The published interface
 

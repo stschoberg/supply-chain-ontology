@@ -54,7 +54,7 @@ custody change event, all custodians of a load, and the interval during which a 
   that is gained and lost in events, and the chain of custody of a load falls out of a query.
 - **Cost, time:** the ontology cannot say that custody actually changed. With BFO's "at some time" relations, nothing
   distinguishes the custodian before from the one after; the authors would need interval relations BFO's OWL
-  release does not have. This is the [F-002](../../studies/iof-layers/findings/F-002.md) gap in a working use case.
+  release does not have. This is the [F-002](../../studies/bfo-in-scro/findings/F-002.md) gap in a working use case.
 - **Cost, identity:** re-identification and blending are left primitive or out of scope because change of identity is
   not formalized. BFO offers no ready account of when a load stops being the same load.
 - **Outside OWL:** the Datalog rules carry part of the meaning (which event starts and ends which role). Whether that

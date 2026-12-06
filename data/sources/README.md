@@ -6,8 +6,8 @@ Each source's records, and how they become RDF in their own terms. Tables become
 
 - **Layer 1 is data:** what was recorded, in the source's own terms. It lives here, one directory per source.
 - **Layer 2 is a study:** what an ontology makes of the records. Its rules are a study's reading, in
-  `studies/<study>/readings/<model>/`, such as the [procurement study](../../studies/procurement/README.md)'s reading
-  into SCRO and the [fuel study](../../studies/fuel/README.md)'s two.
+  `studies/<study>/<model>/`, such as the [procurement study](../../studies/dod-procurement/README.md)'s reading
+  into SCRO and the [fuel study](../../studies/bulk-fuel/README.md)'s two.
 
 ```
 release tables ──► layer 1: a graph per source, in its terms ──► layer 2: a graph per model
@@ -27,7 +27,7 @@ data/sources/<source>/
   README.md          where the source comes from, and what it can't tell you
   schema.ttl         layer 1: the source's terms
   <table>.yml        layer 1: one mapping per published table
-studies/<study>/readings/<model>/<source>/
+studies/<study>/<model>/<source>/
   NN-*.rq            layer 2: rules into one model's terms
   example/           source.nt (a few real rows) and lifted.ttl (what the rules make of them)
 ```
@@ -45,7 +45,7 @@ written in Protégé or ROBOT (with `ontologies/external/iof/catalog-v001.xml` t
 | [`dlms_synth/`](dlms_synth/) | `dlms_synth.nt.gz`: **synthetic** logistics records, one class per kind of DLMS transaction | `dlms_synth:` |
 
 [`fuel_records/`](fuel_records/) is a study source: hand-written tables, with their `source.nt`, invented for the
-[fuel study](../../studies/fuel/README.md) and never released ([ADR-0006](../../decisions/0006-readings-of-the-study-records.md)).
+[fuel study](../../studies/bulk-fuel/README.md) and never released ([ADR-0006](../../decisions/0006-readings-of-the-study-records.md)).
 
 A synthetic source's nodes live under `https://w3id.org/sco/data/synthetic/`, so no invented statement is ever
 about a real node. Its records link out to the real awards they were generated for, which is how the two graphs
@@ -81,8 +81,8 @@ rules is a study's reading; a model in a data release is built from the reading 
 
 | Target | Model | Status |
 |---|---|---|
-| [`procurement/readings/iof-scro/usaspending/`](../../studies/procurement/readings/iof-scro/usaspending/README.md) | IOF Core + SCRO, the published BFO-based stack | First trial: parties, identifiers, amount |
-| [`procurement/readings/iof-scro/dlms_synth/`](../../studies/procurement/readings/iof-scro/dlms_synth/README.md) | The same model graph, from the **synthetic** source | Shipments, transport, receiving, places |
+| [`procurement/scro/usaspending/`](../../studies/dod-procurement/scro/usaspending/README.md) | IOF Core + SCRO, the published BFO-based stack | First trial: parties, identifiers, amount |
+| [`procurement/scro/dlms_synth/`](../../studies/dod-procurement/scro/dlms_synth/README.md) | The same model graph, from the **synthetic** source | Shipments, transport, receiving, places |
 | a reading into SCO | Our own ontology | Not started |
 
 The rules:

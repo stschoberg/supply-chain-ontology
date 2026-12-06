@@ -87,7 +87,7 @@ tables.
 ## Not done yet
 
 - Rules into IOF Core + SCRO for the records that aren't mapped yet (acceptance, discrepancies, requisitions,
-  issues), and any rules into SCO. See [the mapping](../../../studies/procurement/readings/iof-scro/dlms_synth/README.md).
+  issues), and any rules into SCO. See [the mapping](../../../studies/dod-procurement/scro/dlms_synth/README.md).
 - An items table that both sources refer to. The records name an item by NSN, or by product class when the award
   has no NSN, and nothing yet says those are the same item across tables.
 - Contract line items beyond one per award, and direct delivery to a unit instead of a depot.

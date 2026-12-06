@@ -69,7 +69,7 @@ iof:ownedBy a owl:ObjectProperty .
 
 iof:satisfiesRequirement a owl:ObjectProperty .
 
-<https://w3id.org/sco/data/study/fuel_records/iof-scro-aligned> a owl:Ontology ;
+<https://w3id.org/sco/data/study/fuel_records/scro-with-fixes> a owl:Ontology ;
     owl:imports <https://spec.industrialontologies.org/ontology/202603/supplychain/SupplyChain/>,
         sco:sco.owl .
 

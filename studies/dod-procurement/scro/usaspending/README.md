@@ -1,10 +1,10 @@
 # USAspending → IOF Core + SCRO
 
-Layer 2 of [ADR-0005](../../../../../decisions/0005-two-layer-lifting.md) for one target: rules that take awards
+Layer 2 of [ADR-0005](../../../../decisions/0005-two-layer-lifting.md) for one target: rules that take awards
 from USAspending's own terms (`usas:`, layer 1) into the IOF supply chain stack pinned in
-[ontologies/external/iof/](../../../../../ontologies/external/iof/). This is the IOF model for the comparison
-in [the research method](../../../../iof-layers/README.md), not our own ontology, and it doesn't decide
-[ADR-0001](../../../../../decisions/0001-mid-level-ontology.md).
+[ontologies/external/iof/](../../../../ontologies/external/iof/). This is the IOF model for the comparison
+in [the research method](../../../bfo-in-scro/README.md), not our own ontology, and it doesn't decide
+[ADR-0001](../../../../decisions/0001-mid-level-ontology.md).
 
 It is a first trial. Product codes, competition data, and dates are not mapped yet (see below). Each data release
 includes the resulting graph as `iof-scro.experimental.nt.gz`, named that way because the rules will change.

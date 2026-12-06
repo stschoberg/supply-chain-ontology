@@ -1,17 +1,17 @@
-# The fuel records in SCRO, aligned
+# The fuel records in SCRO, with modeling fixes
 
-The [SCRO reading](../iof-scro/README.md) with BFO and SCRO design-pattern fixes applied. It reads the same
-[fuel records](../../README.md) with the same IOF Core and SCRO terms. Where the SCRO reading takes what SCRO gives
+[SCRO, as is](../scro-as-is/README.md), with BFO and SCRO design-pattern fixes applied. It maps the same
+[fuel records](../README.md) with the same IOF Core and SCRO terms. Where the as-is mapping takes what SCRO gives
 and records what is missing, this one fixes what can be fixed with those terms. [lifted.ttl](lifted.ttl) is the
-result. The SCRO reading, its findings, and its tests are unchanged; compare the two.
+result. The as-is mapping, its findings, and its tests are unchanged; compare the two.
 
 ## What changes
 
-| Problem in the SCRO reading | Fix here | Rules |
+| Problem in SCRO, as is | Fix here | Rules |
 |---|---|---|
-| One fuel node per tank for all time, classified by both grades after a change | New fuel where the fuel physically changed: an injection makes new fuel, and so does a receipt into a tank that already holds fuel, which mixes the two. The receiving takes the shipment and the fuel already there as inputs and puts out the tank's fuel after the receipt. Material states where only the designation changed: a regrade or downgrade has a pre and post state, and the grades classify those. A record dated after an injection is about the new fuel. ([ADR-0002](../../../../decisions/0002-time-and-change.md), proposed) | 03, 08–14, 16, 17 |
+| One fuel node per tank for all time, classified by both grades after a change | New fuel where the fuel physically changed: an injection makes new fuel, and so does a receipt into a tank that already holds fuel, which mixes the two. The receiving takes the shipment and the fuel already there as inputs and puts out the tank's fuel after the receipt. Material states where only the designation changed: a regrade or downgrade has a pre and post state, and the grades classify those. A record dated after an injection is about the new fuel. ([ADR-0002](../../../decisions/0002-time-and-change.md), proposed) | 03, 08–14, 16, 17 |
 | Regrade, downgrade, and additization read alike | By kind. Additization is the injection (manufacturing). A regrade is a business process that redesignates the fuel. A downgrade is a change (Core). | 11, 13 |
-| A lot is never recognized (finding 1) | Lot and lot identifier asserted, the one exception to asserting no defined class ([ADR-0007](../../../../decisions/0007-asserting-lots-in-the-aligned-scro-reading.md)) | 05 |
+| A lot is never recognized (finding 1) | Lot and lot identifier asserted, the one exception to asserting no defined class ([ADR-0007](../../../decisions/0007-asserting-lots-in-the-aligned-scro-reading.md)) | 05 |
 | Activity code left as a string | An identifier that designates the organization; Core makes that an organization identifier | 01 |
 | A DFSP is only an organization | Also a storage facility (SCRO) located in a geospatial site (SCRO), available to the organization, as in the DLMS rules. Tanks are part of the facility and located in the site. The site is the site of the DFSP's processes. | 21 |
 | A tank is a bare object, with the fuel located in the tank | The tank has a containment function. Its interior is a site (BFO), located in the tank, and the fuel is located in the interior. | 03 |
@@ -22,10 +22,10 @@ result. The SCRO reading, its findings, and its tests are unchanged; compare the
 | A test result describes the sample, as text | Core's measurement pattern: about the sample, describes a quality the sample bears, with a value expression as part (a number where there is one) | 15 |
 | A sale is an "offering for sale", with the DFSP as seller | A point-of-sale transaction: DLA Energy's supplying business process, in which the DFSP issues the fuel on DLA Energy's behalf, and the customer's buying business process. Supplier, buyer, and customer roles; the fuel sold has a material product role. | 16, 18 |
 | An injection's input and output are the same fuel | The fuel before and the additive go in, new fuel comes out | 11 |
-| Samples, the additive, and the tanks' fuel are only material entities, even after reasoning | Roles that defined classes rest on: a sample role (SCO's own class; IOF and SCRO have no sample), a material component role for the additive, and a material product role for the tanks' fuel. The reasoner infers sample, material component, and material product and industrial inventory ([ADR-0008](../../../../decisions/0008-samples-and-additives-in-the-aligned-scro-reading.md)). | 03, 11, 14 |
+| Samples, the additive, and the tanks' fuel are only material entities, even after reasoning | Roles that defined classes rest on: a sample role (SCO's own class; IOF and SCRO have no sample), a material component role for the additive, and a material product role for the tanks' fuel. The reasoner infers sample, material component, and material product and industrial inventory ([ADR-0008](../../../decisions/0008-samples-and-additives-in-the-aligned-scro-reading.md)). | 03, 11, 14 |
 | The refinery is connected to nothing | Each refinery batch is the output of a production process (SCRO's lot role already requires one), with the refinery as agent, at its site. Each shipment is prepared (SCRO's shipment role already requires that) at a site with a ship-from location role, and received at a site with a ship-to location role. Each refinery's site is located in a site for its region, located in one for its country (IOF and SCRO have no country). [queries/trace-refinery-to-dfsp.rq](queries/trace-refinery-to-dfsp.rq) traces each batch from its refinery to every DFSP tank it reached; [queries/refineries-behind-a-tank.rq](queries/refineries-behind-a-tank.rq) works back from a tank to the refineries and countries its fuel came from. | 18, 21, 22 |
 | Part of can't say which way fuel moved, so nothing could be inferred about where a portion came from | `sco:drawnFrom` for portions taken out of something (shipments, samples, sale portions), and `sco:containsMaterialFrom`: transitive, with "an output contains material from its inputs" as a property chain and drawn from below it. A reasoner infers, for example, that the fuel sold on SA-001 contains material from the South Korean lot, and that sample S-2026-0057, drawn before that lot arrived, does not. | 07, 08, 09, 14, 16 |
-| No gallons: the data could say which lots were behind a portion but not how much | Each portion of fuel bears a volume, a BFO quality, and each tank a volumetric capacity, a BFO disposition (SCO's own classes; IOF and SCRO have neither). Every figure on a record is an IOF value expression of one of them, part of the record, in gallons (`sco:gallon`, matched to QUDT), on a net or gross basis. Barrels are computed from `sco:gallonsPerUnit`. A sample represents the fuel it was drawn from. ([ADR-0009](../../../../decisions/0009-volumes-and-units.md)) | 03, 06, 11, 14, 16, 23 |
+| No gallons: the data could say which lots were behind a portion but not how much | Each portion of fuel bears a volume, a BFO quality, and each tank a volumetric capacity, a BFO disposition (SCO's own classes; IOF and SCRO have neither). Every figure on a record is an IOF value expression of one of them, part of the record, in gallons (`sco:gallon`, matched to QUDT), on a net or gross basis. Barrels are computed from `sco:gallonsPerUnit`. A sample represents the fuel it was drawn from. ([ADR-0009](../../../decisions/0009-volumes-and-units.md)) | 03, 06, 11, 14, 16, 23 |
 | Most nodes have no label, and two officers' appointments share one | Every node gets a label, and no two are the same | all |
 
 ## Choices that differ from the assessment
@@ -70,7 +70,7 @@ It assumes the tank was well mixed, and it is one mixing deep: the fuel already 
 way of T1, and the query lists both without splitting its share. It needs `ontologies/sco/src/sco-edit.ttl` loaded for the
 barrel.
 
-The SCRO reading's CQ-003 still answers only RB-101 and RB-102 for T3. It follows only the re-batching
+The as-is mapping's CQ-003 still answers only RB-101 and RB-102 for T3. It follows only the re-batching
 certificate, so it misses the Korean batch that went into T3 directly.
 
 ## Still open
@@ -83,7 +83,7 @@ certificate, so it misses the Korean batch that went into T3 directly.
 - Core has no unit of measure, so units stay in the value's text.
 - The study's competency questions (CQ-003 to CQ-006) are not yet written for this reading.
 
-The reading uses one class outside IOF: `sco:Sample`, from [sco-edit.ttl](../../../../ontologies/sco/src/sco-edit.ttl). Load
+The reading uses one class outside IOF: `sco:Sample`, from [sco-edit.ttl](../../../ontologies/sco/src/sco-edit.ttl). Load
 that file alongside IOF to reason over [lifted.ttl](lifted.ttl).
 
 `make lift-examples` reruns the rules and rebuilds [lifted.ttl](lifted.ttl).

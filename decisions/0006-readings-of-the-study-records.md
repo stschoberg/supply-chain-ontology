@@ -6,7 +6,7 @@
 
 ## Context
 
-The fuel records (`studies/fuel/`) are invented, and written to test how BFO-based ontologies track
+The fuel records (`studies/bulk-fuel/`) are invented, and written to test how BFO-based ontologies track
 bulk stuff. Layer 1 of [ADR-0005](0005-two-layer-lifting.md) lifts them into their own terms, and they are never
 released: they are in `STUDY_ROW_CLASSES`, not `ROW_CLASSES`.
 
@@ -42,7 +42,7 @@ Option 2.
 
 ## Consequences
 
-- The SCRO reading is the first (`studies/fuel/readings/iof-scro/`). CCO, the Stuff Ontology, and the pattern
+- The SCRO reading is the first (`studies/bulk-fuel/scro-as-is/`). CCO, the Stuff Ontology, and the pattern
   follow the same layout. CCO needs an import pinned to a release that uses BFO 2020's IRIs, and is reasoned over
   apart from IOF.
 - The readings are reasoned with OWL 2 RL in the tests. A finding that rests on what is *not* inferred should also
