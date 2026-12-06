@@ -31,9 +31,9 @@ jobs:
           key: robot-${{ hashFiles('Makefile') }}
       - name: Components are up to date with templates
         run: |
-          touch ontology/src/templates/*.tsv
+          touch ontologies/sco/src/templates/*.tsv
           make components
-          git diff --exit-code ontology/components/ || \
+          git diff --exit-code ontologies/sco/components/ || \
             (echo "::error::Run 'make components' and commit the result." && exit 1)
       - name: Research tables are up to date with the pinned IOF release
         run: |
@@ -47,4 +47,4 @@ jobs:
         if: always()
         with:
           name: ontology-release
-          path: ontology/release/
+          path: ontologies/sco/release/

@@ -10,24 +10,26 @@ on:
     branches: [main]
     paths:
       - research/**
-      - data/query/**
+      - explorer/**
+      - data/explorer.py
       - data/lift.py
-      - data/mappings/fuel_records/**
+      - studies/fuel/**
       - src/sco/**
-      - ontology/imports/**
-      - ontology/src/**
+      - ontologies/sco/imports/**
+      - ontologies/sco/src/**
       - pyproject.toml
       - uv.lock
       - .github/workflows/pages.yml
   pull_request:
     paths:
       - research/**
-      - data/query/**
+      - explorer/**
+      - data/explorer.py
       - data/lift.py
-      - data/mappings/fuel_records/**
+      - studies/fuel/**
       - src/sco/**
-      - ontology/imports/**
-      - ontology/src/**
+      - ontologies/sco/imports/**
+      - ontologies/sco/src/**
       - pyproject.toml
       - uv.lock
       - .github/workflows/pages.yml

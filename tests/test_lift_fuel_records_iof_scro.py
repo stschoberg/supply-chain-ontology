@@ -10,14 +10,14 @@ from data import lift
 from sco import graph, iof_stack
 from sco.namespaces import DATA, FUEL_RECORDS, IOF, OBO
 
-READING = lift.MAPPINGS_DIR / "fuel_records" / "iof-scro"
+READING = lift.STUDY_DIRS["fuel_records"] / "readings" / "iof-scro"
 FUEL = Namespace(DATA["synthetic/fuel/"])
 CQS = sorted((READING / "cq").glob("CQ-*.rq"))
 
 
 @pytest.fixture(scope="module")
 def source():
-    return Graph().parse(lift.MAPPINGS_DIR / "fuel_records" / "source.nt")
+    return Graph().parse(lift.records_dir("fuel_records") / "source.nt")
 
 
 @pytest.fixture(scope="module")

@@ -15,13 +15,14 @@ from rdflib import Graph
 from rdflib.query import Result
 
 ROOT = Path(__file__).resolve().parents[2]
-ONTOLOGY_DIR = ROOT / "ontology"
+# SCO, our own ontology, with the competency questions, scenarios, and shapes that test it.
+ONTOLOGY_DIR = ROOT / "ontologies" / "sco"
 EDIT_FILE = ONTOLOGY_DIR / "src" / "sco-edit.ttl"
 IMPORTS_DIR = ONTOLOGY_DIR / "imports"
 COMPONENTS_DIR = ONTOLOGY_DIR / "components"
-CQ_DIR = ROOT / "competency-questions"
-SCENARIOS_DIR = ROOT / "scenarios"
-SHAPES_DIR = ROOT / "shapes"
+CQ_DIR = ONTOLOGY_DIR / "competency-questions"
+SCENARIOS_DIR = ONTOLOGY_DIR / "scenarios"
+SHAPES_DIR = ONTOLOGY_DIR / "shapes"
 
 
 def load_tbox() -> Graph:

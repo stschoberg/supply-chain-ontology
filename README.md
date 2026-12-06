@@ -1,121 +1,78 @@
 # supply-chain-ontology
 
-[PHI 598](https://aowiki.nsm.buffalo.edu/index.php/BFO-Intro-Fall-2026#Course_bibliography) semester project.
+**What can BFO do for supply chains?** We asked it through a few studies of a published BFO-based supply chain
+ontology (the Industrial Ontologies Foundry's SCRO), an ontology of our own, and real and invented DoD records.
+The article, *Following the Fuel: Testing a BFO Supply Chain Ontology on Bulk Goods* (link TBD), tells the story;
+this repository holds the evidence.
 
-Team: Sam Eskew & Sam Schoberg.
+[PHI 598, BFO Intro, Fall 2026](https://aowiki.nsm.buffalo.edu/index.php/BFO-Intro-Fall-2026) · Sam Eskew &
+Sam Schoberg · **[Explore the data in your browser](https://stschoberg.github.io/supply-chain-ontology/)**
 
-Within the supply chain domain, what do BFO's specific categorial commitments buy — or cost — relative to non-BFO approaches to representing the same domain?
+## The studies
 
-## The approach
+| Study | Question | Where |
+|---|---|---|
+| **Fuel** | Can a BFO-based ontology trace bulk stuff that is mixed, re-batched, and regraded? The article's case study. | [studies/fuel/](studies/fuel/README.md) |
+| **IOF layers** | How does BFO shape IOF Core and SCRO, layer by layer? | [research/](research/README.md), [the notebook](https://stschoberg.github.io/supply-chain-ontology/notebook/) |
+| **Procurement** | Do real DoD contract awards, and synthetic logistics records for them, fit SCRO? | [data/](data/README.md) |
 
-We build a BFO 2020–aligned supply chain ontology driven by **competency questions** (CQs), questions the
-ontology must be able to answer, and test it against two kinds of instance data:
+They share an ontology of our own, **[SCO](ontologies/sco/README.md)**: a BFO 2020–aligned baseline with its own
+competency questions, scenario, and shapes.
 
-- **Hand-written scenarios:** small, controlled cases where we know the right answer.
-- **Real-world data:** U.S. federal procurement records, to see whether the model holds up outside the cases we designed it for.
-  Procurement records stop at the contract, so a **synthetic** source invents the logistics that would follow
-  each real award, in the shape of the DoD's own transaction standards. It gives the ontology something
-  supply-chain-shaped to describe; it is not evidence that real data fits.
+## What we found
 
-Where real data maps cleanly, the ontology earns its keep. Where it doesn't, that's a finding about what
-BFO's commitments cost or buy.
+- **Roles carry most of SCRO's weight.** Sorted into BFO's hierarchy, the largest single group of SCRO's 114 classes
+  is roles (27). Supplier, shipment, lot, inventory, and node are each defined as an ordinary thing bearing a role.
+- **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned all
+  hold only "at some time", so one node stands for a tank's fuel for two months. This comes from BFO 2020's OWL
+  release, whose parthood is not indexed by time. [The SCRO reading](studies/fuel/readings/iof-scro/README.md#findings),
+  [F-002](research/findings/F-002.md).
+- **SCRO never recognizes a lot.** Lot and lot identifier are each defined through the other, so no reasoner can
+  conclude either; the batches only ever come out as "traceable resource units". Confirmed with HermiT (OWL 2 DL).
+  [The SCRO reading](studies/fuel/readings/iof-scro/README.md#findings).
+- **Careful modeling fixes some of this, not time.** A second reading of the same records, with the same terms, fixes
+  grades, lots, and custody, but still dates nothing but processes.
+  [The aligned reading](studies/fuel/readings/iof-scro-aligned/README.md).
 
-## Data workflow
+## What's here
 
-The data is published as dated releases of a few documented tables: DoD contract awards for bearings from
-USAspending.gov (FY2023–25), and synthetic logistics records generated for them (`dlms_synth`). How to use it,
-and what it can't tell you: [data/README.md](data/README.md).
+| | |
+|---|---|
+| [studies/fuel/](studies/fuel/README.md) | The fuel study: the records, both readings of them, and their findings |
+| [ontologies/sco/](ontologies/sco/README.md) | Our ontology and its test bench |
+| [explorer/](explorer/) | The page that runs SPARQL over the fuel study in the browser, [published here](https://stschoberg.github.io/supply-chain-ontology/) |
+| [research/](research/README.md) | The IOF layers study: the pinned IOF release, the notebook, and the findings |
+| [data/](data/README.md) | The procurement study's pipeline and its public data releases, and the code that lifts tables into RDF |
+| [literature/](literature/README.md) | Notes on the papers we read, and the Zotero bibliography |
+| [decisions/](decisions/) | The modeling decisions we made, and why |
+| `src/`, `tests/` | Shared Python and the test suite |
+
+## Reproduce it
 
 ```bash
-make fetch-usaspending           # download a raw snapshot
-make transform                   # dbt build + data tests into data/warehouse.duckdb
-make dist                        # package a release locally in data/dist/, tables and RDF graph
+uv sync           # Python dependencies
+make test         # every test, including each study's findings
+make reason       # OWL 2 DL consistency check with HermiT (runs in Docker if Java isn't installed)
+make query-page   # build the explorer in site/; serve it with python -m http.server -d site
+make help         # every target
 ```
 
-Publishing, adding a source, and the published-table contract: [data/ENGINEERING.md](data/ENGINEERING.md).
-Lifting the tables into RDF: [data/mappings/](data/mappings/README.md).
+## Limits
 
-## Ontology workflow
+- **The fuel records are invented.** The DoD's fuel systems aren't public. The records follow the manuals' structure,
+  which is what the study tests: what an ontology can *express* about records shaped like these.
+- **One domain ontology.** We test SCRO, release 202603. Readings in CCO and Keet's Stuff Ontology are future work.
+- **Open decisions stay open.** Which mid-level ontology SCO uses ([ADR-0001](decisions/0001-mid-level-ontology.md))
+  and how it represents time ([ADR-0002](decisions/0002-time-and-change.md)) are still proposals.
+- **SCO is a baseline,** not a finished ontology: two competency questions and one scenario.
 
-### Quick start
+## Working on it
 
-```bash
-uv sync                          # Python deps (rdflib, owlrl, pyshacl)
-make test                        # CQ tests, SHACL validation, structural checks
-uv run sco list                  # list competency questions and scenarios
-uv run sco query CQ-002          # run a CQ against a reasoned scenario
-```
-
-ROBOT targets (the OWL toolchain) run in Docker, so you don't need to install Java. If a working local Java is
-found, as in CI, it's used instead.
-
-```bash
-make reason                      # OWL 2 DL consistency check with HermiT
-make report                      # ontology quality report
-make release                     # build ontology/release/
-make help                        # all targets
-```
-
-### Adding to the ontology
-
-1. **Add a competency question:** write `competency-questions/CQ-NNN.md` and `CQ-NNN.rq`.
-2. **Extend the ontology** to support it: `sco-edit.ttl` or a template. Every class needs a label and a
-   `skos:definition`, and must be rooted in BFO.
-3. **Add or extend a scenario,** with expected results in `scenarios/<name>/expected/CQ-NNN.csv`.
-4. `make test && make reason` should pass. CI enforces both on every PR.
-5. **Record non-obvious modeling choices** as an ADR in `docs/adr/`.
-
-### How the pieces fit
-
-```
-  competency question ──► SPARQL query (.rq) ──┐
-                                               ▼
-  TBox (sco-edit + imports) ─┐            ┌─ query results ──► compare to scenarios/*/expected/*.csv
-                             ├─► reason ──┤
-  scenario ABox (data.ttl) ──┘            └─ SHACL validate ──► data-quality report
-```
-
-- **OWL reasoning** (open world) classifies things and infers facts, e.g. an organization bearing a supplier role
-  *is* a supplier.
-- **SHACL** (closed world) checks that data is complete, e.g. a supply process with no product is an error.
-- **SPARQL** answers the CQs over the reasoned graph, including closed-world questions like "exactly one supplier".
-
-Tests use OWL 2 RL (pure Python, fast). `make reason` runs full OWL 2 DL with HermiT over the TBox.
-
-### Conventions
-
-- Namespace: `https://w3id.org/sco/` (prefix `sco:`). Not yet registered with w3id; see [ADR-0003](docs/adr/0003-iri-scheme.md).
-- BFO terms are referenced by their OBO IRIs (`obo:BFO_0000196`), with the label in a trailing comment.
-- Classes are UpperCamelCase, properties lowerCamelCase, and labels are lowercase English.
-- Definitions use the genus–differentia form: "A *[parent]* that *[distinguishing features]*."
-
-## Research workflow
-
-The research workflow uses the other two to answer the project question. It traces BFO's influence down
-through a published BFO-based supply chain stack (IOF Core and its Supply Chain Reference Ontology), and through our
-own ontology, to instance data. Each result is recorded as a finding that says which layer caused it: BFO, IOF, or
-us.
-
-- **Read the analysis:** [How BFO shapes IOF Core and SCRO](https://stschoberg.github.io/supply-chain-ontology/notebook/),
-  rebuilt from `research/notebooks/` on every push to `main`.
-- **Method, findings, and plan:** [research/README.md](research/README.md).
-
-## Layout
-
-| Path | What lives there |
-|------|------------------|
-| `ontology/src/sco-edit.ttl` | **The ontology (TBox).** Edit this in Protégé or a text editor. |
-| `ontology/src/templates/*.tsv` | Spreadsheet-maintained classes ([ROBOT templates](https://robot.obolibrary.org/template)). Run `make components` after editing. |
-| `ontology/components/` | OWL generated from templates. Committed so Python tooling works without Java. |
-| `ontology/imports/` | External ontologies (BFO 2020 core; CCO or IOF once [ADR-0001](docs/adr/0001-mid-level-ontology.md) is decided). |
-| `ontology/catalog-v001.xml` | Maps import IRIs to local files, for Protégé and ROBOT. |
-| `ontology/release/` | Build outputs (`make release`). Gitignored; CI uploads them as artifacts. |
-| `competency-questions/` | `CQ-NNN.md` (the question and its rationale) + `CQ-NNN.rq` (the SPARQL that answers it). |
-| `scenarios/<name>/` | Instance data (ABox) for one scenario: `data.ttl`, a narrative `README.md`, and `expected/CQ-NNN.csv`. |
-| `shapes/` | SHACL shapes: closed-world data-quality checks. |
-| `data/` | The data product ([README](data/README.md)) and the pipeline that builds it ([ENGINEERING](data/ENGINEERING.md)). |
-| `src/sco/` | Shared Python: graph loading, reasoning, CLI, and `sco.iof_stack` (the research tables as DataFrames). |
-| `tests/` | pytest suite. |
-| `docs/adr/` | Architecture/modeling decision records. |
-| `research/` | Method, findings, notebooks, and pinned reference ontologies for the project question. See [its README](research/README.md). |
-| `docs/literature/` | Bibliography (Zotero export) and per-paper notes, linked to CQs and ADRs. See [its README](docs/literature/README.md). |
+- **SCO:** building, testing, and extending the ontology is in [its README](ontologies/sco/README.md).
+- **The fuel study:** `make lift-examples` rebuilds the records' graph and each reading's `lifted.ttl` after a table,
+  mapping, or rule changes ([studies/fuel/](studies/fuel/README.md#the-readings)).
+- **Data releases:** `make fetch-usaspending`, `make transform`, and `make dist` build a release of the procurement
+  tables and graphs. How to use the data: [data/README.md](data/README.md). Publishing and adding a source:
+  [data/ENGINEERING.md](data/ENGINEERING.md). Lifting tables into RDF: [data/mappings/](data/mappings/README.md).
+- **The IOF layers study:** method and findings in [research/README.md](research/README.md); the notebook is rebuilt
+  and published on every push to `main`.
