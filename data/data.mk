@@ -11,26 +11,26 @@ DBT_FLAGS := --project-dir data/transform --profiles-dir data/transform \
 	--vars '{usaspending_snapshot: $(USASPENDING_SNAPSHOT)}'
 
 fetch-usaspending: ## Download DoD bearing awards (PSC 31, FY2023-25) to data/sources/usaspending/raw/
-	uv run python -m data.sources.usaspending.fetch
+	uv run python -m sco.fetch_usaspending
 
 transform: ## Build data/warehouse.duckdb from the newest snapshots with dbt, and run its tests
 	@test -n "$(USASPENDING_SNAPSHOT)" || { echo "No USAspending snapshot; run 'make fetch-usaspending'"; exit 1; }
 	$(DBT) build $(DBT_FLAGS)
 
 dist: ## Build a data release in data/dist/: Parquet tables, RDF graph, DuckDB catalog, raw archive, notes
-	uv run python -m data.release build
+	uv run python -m sco.release build
 
 lift: ## Lift the tables in data/dist/ into RDF graphs in data/graph/: one per source, one per model
-	uv run python -m data.lift
+	uv run python -m sco.lift
 
 lift-examples: ## Regenerate each mapping target's example/lifted.ttl, and each study source's source.nt and readings
-	uv run python -m data.lift --examples
+	uv run python -m sco.lift --examples
 
 lift-schemas: ## Regenerate data/schemas/ after a model's ontology changes (takes about a minute)
-	uv run python -m data.lift --schemas
+	uv run python -m sco.lift --schemas
 
 query-page: ## Assemble the data explorer (SPARQL over the fuel study, in the browser) in site/
-	uv run python -m data.explorer
+	uv run python -m sco.explorer
 
 data-docs: ## Regenerate data/DICTIONARY.md from the published models' YAML
-	uv run python -m data.dictionary
+	uv run python -m sco.dictionary

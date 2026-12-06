@@ -1,9 +1,9 @@
 """Lift a data release's tables into RDF graphs: one per source, then one per model.
 
 Usage:
-  uv run python -m data.lift [--tables data/dist] [--out data/graph]   # make lift
-  uv run python -m data.lift --examples                                # make lift-examples
-  uv run python -m data.lift --schemas                                 # make lift-schemas
+  uv run python -m sco.lift [--tables data/dist] [--out data/graph]   # make lift
+  uv run python -m sco.lift --examples                                # make lift-examples
+  uv run python -m sco.lift --schemas                                 # make lift-schemas
 
 The two layers of ADR-0005. Each graph is written as a pair:
 
@@ -11,14 +11,16 @@ The two layers of ADR-0005. Each graph is written as a pair:
   <name>.nt.gz        the schema plus all the instance data: the one file to load and query
 
 1. Source graphs, one per source: the tables in the source's own terms, written by running the
-   YARRRML mappings in data/mappings/<source>/ (`<table>.yml`) over the release's CSV files with
-   Morph-KGC. The schema is that directory's `schema.ttl`.
+   YARRRML mappings in data/sources/<source>/ (`<table>.yml`) over the release's CSV files with
+   Morph-KGC. The schema is that directory's `schema.ttl`. This layer is data: what was recorded.
 2. Model graphs, one per model in MODELS: every source's graph mapped into that model's terms by
-   the SPARQL CONSTRUCT rules in data/mappings/<source>/<model>/. The schema is the model's own
+   the SPARQL CONSTRUCT rules of a study's reading, such as
+   studies/procurement/readings/iof-scro/<source>/.
+   This layer is a study: what an ontology makes of the data. The schema is the model's own
    ontology. A model graph says things about the same nodes as the source graphs, so the two can
    be loaded together. An experimental model's graph is named `<model>.experimental.nt.gz`.
 
-A release build (`data.release`) does all of this on its own tables and ships the results.
+A release build (`sco.release`) does all of this on its own tables and ships the results.
 
 `--tables` is any directory holding a release's files: data/dist/ after `make dist`, or a downloaded
 release. `--examples` instead rebuilds each mapping's committed `example/lifted.ttl` from its
@@ -48,7 +50,8 @@ from sco import fetching, graph
 from sco.namespaces import DATA, DLMS_SYNTH, FUEL_RECORDS, PREFIXES, USAS
 
 MORPH_KGC = "morph-kgc==2.10.0"
-MAPPINGS_DIR = graph.ROOT / "data" / "mappings"
+# Layer 1 of every source, released or not: its mappings and schema, and a study source's tables.
+SOURCES_DIR = graph.ROOT / "data" / "sources"
 SCHEMAS_DIR = graph.ROOT / "data" / "schemas"
 TABLES_DIR = graph.ROOT / "data" / "dist"
 GRAPH_DIR = graph.ROOT / "data" / "graph"
@@ -75,9 +78,9 @@ SOURCE_LABELS = {
 }
 # Sources generated from other sources, whose graphs theirs point into.
 DERIVED_FROM = {"dlms_synth": ["usaspending"]}
-# Study sources: hand-written tables in a study's records/, never released (ADR-0006). Each lives in
-# its study's folder: records/ (tables, mappings, schema, source.nt) and readings/.
-STUDY_DIRS = {"fuel_records": graph.ROOT / "studies" / "fuel"}
+# Study sources: hand-written tables in data/sources/<source>/tables/, never released (ADR-0006).
+# Each is read by the readings of one study, in its readings/.
+STUDY_READINGS = {"fuel_records": graph.ROOT / "studies" / "fuel" / "readings"}
 STUDY_ROW_CLASSES = {
     "fuel_records": {
         "activities": FUEL_RECORDS.Activity,
@@ -103,6 +106,8 @@ MODELS = {
     "iof-scro": {
         "label": "Every source in the terms of IOF Core and its Supply Chain Reference Ontology",
         "schema": graph.EXTERNAL_DIR / "iof" / "build" / "iof-reasoned.ttl",
+        # The procurement study's reading, one directory of rules per source it covers.
+        "rules": graph.ROOT / "studies" / "procurement" / "readings" / "iof-scro",
         "experimental": True,
     },
 }
@@ -172,11 +177,11 @@ def hydrate(name: str, label: str, version: str, schema: list[str], instances: l
 def lift(source: str, tables: Path, out: Path, version: str = "unreleased") -> Path:
     """Layer 1: a release's tables as a graph in the source's own terms, with its schema."""
     row_classes = ROW_CLASSES[source]
-    triples = run_mappings([MAPPINGS_DIR / source / f"{t}.yml" for t in row_classes], tables)
+    triples = run_mappings([source_dir(source) / f"{t}.yml" for t in row_classes], tables)
     for table, row_class in row_classes.items():
         check_rows(table, row_class, triples, tables)
     out.mkdir(parents=True, exist_ok=True)
-    schema_file = MAPPINGS_DIR / source / "schema.ttl"
+    schema_file = source_dir(source) / "schema.ttl"
     shutil.copy(schema_file, out / f"{source}.schema.ttl")
     schema = Graph().parse(schema_file).serialize(format="nt").splitlines()
     origins = [graph_iri(origin) for origin in DERIVED_FROM.get(source, [])]
@@ -215,8 +220,9 @@ def model_schema(model: str) -> list[str]:
 
 
 def rules(source: str, model: str) -> Path:
-    """The SPARQL CONSTRUCT rules that map one source into one model's terms."""
-    return MAPPINGS_DIR / source / model
+    """The SPARQL CONSTRUCT rules that map one source into one model's terms: the source's part of
+    the study reading the model is built from."""
+    return MODELS[model]["rules"] / source
 
 
 def sources_of(model: str) -> list[str]:
@@ -247,21 +253,17 @@ def lift_models(source_graphs: dict[str, Path], out: Path, version: str = "unrel
     return paths
 
 
-def records_dir(source: str) -> Path:
-    """A study source's records: its tables, their mappings, its schema, and its source.nt."""
-    return STUDY_DIRS[source] / "records"
-
-
 def source_dir(source: str) -> Path:
-    """Where a source's table mappings and schema are: a study's records/, or data/mappings/."""
-    return records_dir(source) if source in STUDY_DIRS else MAPPINGS_DIR / source
+    """A source's layer 1: its table mappings and schema, and for a study source its tables and
+    source.nt."""
+    return SOURCES_DIR / source
 
 
 def lift_study(source: str) -> list[str]:
     """Layer 1 for a study source: its hand-written tables in its own terms, as sorted N-Triples."""
-    tables = records_dir(source) / "tables"
+    tables = source_dir(source) / "tables"
     row_classes = STUDY_ROW_CLASSES[source]
-    triples = run_mappings([records_dir(source) / f"{t}.yml" for t in row_classes], tables)
+    triples = run_mappings([source_dir(source) / f"{t}.yml" for t in row_classes], tables)
     for table, row_class in row_classes.items():
         check_rows(table, row_class, triples, tables)
     return triples
@@ -337,7 +339,7 @@ def records(g: Graph) -> Graph:
 
 def build_reading(source: str, reading: Path) -> Graph:
     """A study source's reading (ADR-0006): its rules run over the source's committed source.nt."""
-    built = graph.construct(Graph().parse(records_dir(source) / "source.nt"), reading)
+    built = graph.construct(Graph().parse(source_dir(source) / "source.nt"), reading)
     return declared(built, DATA[f"study/{source}/{reading.name}"])
 
 
@@ -350,7 +352,7 @@ def build_example(source: str, model: str) -> Graph:
 
 def readings(source: str) -> list[Path]:
     """A study source's readings: each directory of SPARQL rules in its readings/ (ADR-0006)."""
-    return sorted({rule.parent for rule in (STUDY_DIRS[source] / "readings").glob("*/*.rq")})
+    return sorted({rule.parent for rule in STUDY_READINGS[source].glob("*/*.rq")})
 
 
 def write_turtle(g: Graph, path: Path) -> None:
@@ -363,7 +365,7 @@ def write_turtle(g: Graph, path: Path) -> None:
 def build_examples() -> None:
     """Rewrite each study source's source.nt and readings, and each mapping's example/lifted.ttl."""
     for source in sorted(STUDY_ROW_CLASSES):
-        path = records_dir(source) / "source.nt"
+        path = source_dir(source) / "source.nt"
         path.write_text("\n".join(lift_study(source)) + "\n")
         print(f"  {path.relative_to(graph.ROOT)}: {path.read_text().count(chr(10)):,} triples")
         for reading in readings(source):

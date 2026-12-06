@@ -1,7 +1,7 @@
 # Data engineering
 
 How the [data releases](README.md) are built: extract and load the real-world source, transform it with
-dbt in DuckDB, package the published tables, and lift them into RDF ([mappings](mappings/README.md)).
+dbt in DuckDB, package the published tables, and lift them into RDF ([mappings](sources/README.md)).
 
 The synthetic source, `dlms_synth`, has no fetcher: dbt derives it from the staged awards.
 
@@ -28,7 +28,7 @@ data/
   data.mk                   # make targets, included by the root Makefile (run from the repo root)
   sources/<source>/
     README.md               # license, cadence, access, columns we use, gaps, quirks
-    fetch.py                # uv run python -m data.sources.<source>.fetch
+    fetch.py                # uv run python -m sco.fetch_<source>
     raw/<snapshot-date>/    # downloaded files, untouched, + .manifest.json (gitignored)
   sources/dlms_synth/       # a generated source: invented DoD logistics records for real awards (README only;
                             # dbt derives it from the awards, in transform/models/dlms_synth/)
@@ -68,14 +68,14 @@ releases the same day:
 | `<table>.parquet` | One file per published model. **The data.** Readable by any tool. |
 | `<table>.csv` | The same rows as CSV, for spreadsheets. |
 | `catalog.duckdb` | Views over those Parquet files, so DuckDB users can `attach` and see named, commented tables. Holds no data. |
-| `<name>.nt.gz` | An RDF graph: its schema plus all its instance data, under a header naming the release. One per source (`usaspending`), in the source's own terms, and one per model the sources are [mapped](mappings/README.md) into (`iof-scro`). A model whose mapping is unsettled is `<name>.experimental.nt.gz`. |
+| `<name>.nt.gz` | An RDF graph: its schema plus all its instance data, under a header naming the release. One per source (`usaspending`), in the source's own terms, and one per model the sources are [mapped](sources/README.md) into (`iof-scro`). A model whose mapping is unsettled is `<name>.experimental.nt.gz`. |
 | `<name>.schema.ttl` | That graph's schema alone: classes and properties, no rows. A source's is its `schema.ttl` in `mappings/`; a model's is its ontology. |
 | `raw-<source>-<snapshot>.tar` | The raw source files the tables were built from, for exact reproduction. |
 | `RELEASE_NOTES.md`, `SHA256SUMS` | How to connect, row counts, the data dictionary, provenance, checksums. |
 
 **Publishing:** run the [Data release](../.github/workflows/data-release.yml) workflow from the Actions tab
 (main only). It fetches fresh snapshots, runs `make dist` (any failing dbt data test stops it), then
-`python -m data.release publish`:
+`python -m sco.release publish`:
 
 1. Creates the dated release with the Parquet files, raw archive, and notes.
 2. Builds the catalog against those now-live URLs and uploads it. DuckDB checks a view's files when it

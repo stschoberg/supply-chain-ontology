@@ -1,6 +1,6 @@
 """Fetch DoD contract award summaries for a product/service code (PSC) group from USAspending.gov.
 
-Usage: uv run python -m data.sources.usaspending.fetch [--psc 31] [--fy 2023 2024 2025] [--force]
+Usage: uv run python -m sco.fetch_usaspending [--psc 31] [--fy 2023 2024 2025] [--force]
 
 For each fiscal year, this submits an async download job to /api/v2/download/awards, polls it,
 and saves the zip unchanged to data/sources/usaspending/raw/<snapshot>/, next to a manifest
@@ -24,7 +24,7 @@ from pathlib import Path
 from sco import fetching, graph
 
 API = "https://api.usaspending.gov/api/v2"
-RAW_DIR = Path(__file__).parent / "raw"
+RAW_DIR = graph.ROOT / "data" / "sources" / "usaspending" / "raw"
 LICENSE = "Public domain (U.S. Government work, 17 U.S.C. 105)"
 
 AGENCY = {"type": "awarding", "tier": "toptier", "name": "Department of Defense"}

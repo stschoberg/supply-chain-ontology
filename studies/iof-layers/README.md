@@ -8,7 +8,7 @@ specific categorial commitments buy, or cost, relative to non-BFO approaches?
 
 **Read the analysis:** the notebook, [stack-structure.py](stack-structure.py), is published at
 <https://stschoberg.github.io/supply-chain-ontology/notebook/>. This README is the method. The findings it produces
-are in [findings/](../../findings/), and the pinned IOF release it reads is in
+are in [findings/](findings/), and the pinned IOF release it reads is in
 [ontologies/external/iof/](../../ontologies/external/iof/README.md).
 
 ## The argument
@@ -153,6 +153,6 @@ enforces. The notebooks describe what the ontologies do; they do not yet show wh
 1. Pick a principle in scope, and write its prediction in the table above if it isn't there.
 2. Explore in a notebook in this folder: `uv run marimo edit studies/iof-layers/<name>.py`. `make test` runs
    each notebook top to bottom.
-3. Record each result as [findings/](../../findings/)`F-NNN.md`, copied from `findings/_template.md`. Link the notebook section that
+3. Record each result as `findings/F-NNN.md`, copied from [findings/_template.md](findings/_template.md). Link the notebook section that
    backs it.
 4. If a finding bears on a CQ or an open ADR, list it in `informs:`. Don't resolve the ADR in the finding; raise it.

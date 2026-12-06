@@ -7,7 +7,7 @@ is built on BFO through IOF Core, in two ways. This is the case study of the art
 
 | | |
 |---|---|
-| [records/](records/) | The invented records: 14 tables, their mappings into RDF, and [source.nt](records/source.nt) |
+| [The records](../../data/sources/fuel_records/) | The invented records, kept with the other data in `data/sources/fuel_records/`: 14 tables, their mappings into RDF, and [source.nt](../../data/sources/fuel_records/source.nt) |
 | [readings/iof-scro/](readings/iof-scro/README.md) | **SCRO, as is:** what SCRO alone gives, and where it runs out (the findings) |
 | [readings/iof-scro-aligned/](readings/iof-scro-aligned/README.md) | **SCRO, with modeling fixes:** how far careful modeling with the same terms gets |
 | [competency-questions.md](competency-questions.md) | The questions the study asks, as a card (CQ-003 to CQ-006 come from it) |
@@ -41,7 +41,7 @@ added later, so it is numbered out of date order; the sale in event 9 comes afte
 
 ## The data
 
-The 14 tables in [tables/](records/tables/) are the records the manuals describe:
+The 14 tables in [tables/](../../data/sources/fuel_records/tables/) are the records the manuals describe:
 
 - **Movements:** shipments, receipts, ledger transactions, sales.
 - **Quality:** certificates (and the batches a certificate re-batches from), samples, test results.
@@ -64,8 +64,8 @@ balance, keys resolve, the handover totals match the books.
 
 Two steps, as for the other sources ([ADR-0005](../../decisions/0005-two-layer-lifting.md)):
 
-1. **Records into RDF, as they are:** [`<table>.yml`](records/tanks.yml) turns each row into a node, giving
-   [source.nt](records/source.nt). Nothing is a portion of fuel or a batch yet, because no record is one.
+1. **Records into RDF, as they are:** [`<table>.yml`](../../data/sources/fuel_records/tanks.yml) turns each row into a node, giving
+   [source.nt](../../data/sources/fuel_records/source.nt). Nothing is a portion of fuel or a batch yet, because no record is one.
 2. **Into IOF Core and SCRO:** the rules in [iof-scro/](readings/iof-scro/README.md) decide what the records are about, one
    decision per rule, each marked as SCRO's or ours. Output: [iof-scro/lifted.ttl](readings/iof-scro/lifted.ttl). What
    the mapping shows (no lot is ever inferred; parthood has no time; a regrade and a downgrade come out the same)

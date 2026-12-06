@@ -21,4 +21,4 @@ stack.
 
 The two BFO files differ. Both use the same IRIs, but `bfo.rdf` labels the relations with their time
 quantifier ("participates in at some time") and adds 24 "at all times" relations that `bfo-core.owl` lacks. See
-[F-002](../../../findings/F-002.md).
+[F-002](../../../studies/iof-layers/findings/F-002.md).

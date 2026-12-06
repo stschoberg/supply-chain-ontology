@@ -12,9 +12,8 @@ on:
       - studies/iof-layers/**
       - ontologies/external/**
       - explorer/**
-      - data/explorer.py
-      - data/lift.py
       - studies/fuel/**
+      - data/sources/fuel_records/**
       - src/sco/**
       - ontologies/sco/imports/**
       - ontologies/sco/src/**
@@ -26,9 +25,8 @@ on:
       - studies/iof-layers/**
       - ontologies/external/**
       - explorer/**
-      - data/explorer.py
-      - data/lift.py
       - studies/fuel/**
+      - data/sources/fuel_records/**
       - src/sco/**
       - ontologies/sco/imports/**
       - ontologies/sco/src/**

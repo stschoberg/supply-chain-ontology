@@ -11,7 +11,7 @@ import yaml
 
 from sco import graph
 
-FINDINGS = sorted((graph.ROOT / "findings").glob("F-*.md"))
+FINDINGS = sorted((graph.ROOT / "studies" / "iof-layers" / "findings").glob("F-*.md"))
 NOTEBOOKS = sorted((graph.ROOT / "studies" / "iof-layers").glob("*.py"))
 ADR_DIR = graph.ROOT / "decisions"
 

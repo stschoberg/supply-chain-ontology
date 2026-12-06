@@ -4,11 +4,10 @@ import pytest
 from rdflib import RDF, Graph
 from rdflib.compare import to_isomorphic
 
-from data import lift
-from sco import graph, iof_stack
+from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, DLMS_SYNTH, IOF, OBO
 
-TARGET = lift.MAPPINGS_DIR / "dlms_synth" / "iof-scro"
+TARGET = lift.rules("dlms_synth", "iof-scro")
 SYNTHETIC = str(DATA["synthetic/"])
 
 

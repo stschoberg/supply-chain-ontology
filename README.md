@@ -14,10 +14,11 @@ Sam Schoberg · **[Explore the data in your browser](https://stschoberg.github.i
 |---|---|---|
 | **Fuel** | Can a BFO-based ontology trace bulk stuff that is mixed, re-batched, and regraded? The article's case study. | [studies/fuel/](studies/fuel/README.md) |
 | **IOF layers** | How does BFO shape IOF Core and SCRO, layer by layer? | [studies/iof-layers/](studies/iof-layers/README.md), [the notebook](https://stschoberg.github.io/supply-chain-ontology/notebook/) |
-| **Procurement** | Do real DoD contract awards, and synthetic logistics records for them, fit SCRO? | [data/](data/README.md) |
+| **Procurement** | Do real DoD contract awards, and synthetic logistics records for them, fit SCRO? | [studies/procurement/](studies/procurement/README.md) |
 
-They share an ontology of our own, **[SCO](ontologies/sco/README.md)**: a BFO 2020–aligned baseline with its own
-competency questions, scenario, and shapes.
+Each study reads records from [data/](data/README.md), which holds what was recorded, in the records' own terms;
+the studies hold what ontologies make of them. They share an ontology of our own, **[SCO](ontologies/sco/README.md)**:
+a BFO 2020–aligned baseline with its own competency questions, scenario, and shapes.
 
 ## What we found
 
@@ -26,7 +27,7 @@ competency questions, scenario, and shapes.
 - **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned all
   hold only "at some time", so one node stands for a tank's fuel for two months. This comes from BFO 2020's OWL
   release, whose parthood is not indexed by time. [The SCRO reading](studies/fuel/readings/iof-scro/README.md#findings),
-  [F-002](findings/F-002.md).
+  [F-002](studies/iof-layers/findings/F-002.md).
 - **SCRO never recognizes a lot.** Lot and lot identifier are each defined through the other, so no reasoner can
   conclude either; the batches only ever come out as "traceable resource units". Confirmed with HermiT (OWL 2 DL).
   [The SCRO reading](studies/fuel/readings/iof-scro/README.md#findings).
@@ -38,14 +39,13 @@ competency questions, scenario, and shapes.
 
 | | |
 |---|---|
-| [findings/](findings/) | Findings that cut across the studies, each citing its evidence |
-| [studies/](studies/) | The [fuel](studies/fuel/README.md) and [IOF layers](studies/iof-layers/README.md) studies, each answering its question from its own folder |
+| [studies/](studies/) | The [fuel](studies/fuel/README.md), [IOF layers](studies/iof-layers/README.md), and [procurement](studies/procurement/README.md) studies: what ontologies make of the data |
 | [ontologies/](ontologies/) | [SCO](ontologies/sco/README.md), our ontology and its test bench, and the [pinned external ontologies](ontologies/external/) (BFO, IOF Core, SCRO) |
 | [explorer/](explorer/) | The page that runs SPARQL over the fuel study in the browser, [published here](https://stschoberg.github.io/supply-chain-ontology/) |
-| [data/](data/README.md) | The procurement study's pipeline and its public data releases, and the code that lifts tables into RDF |
+| [data/](data/README.md) | What was recorded: [each source](data/sources/README.md) in its own terms (USAspending, synthetic DLMS, the fuel records), the dbt pipeline, and the public data releases |
 | [literature/](literature/README.md) | Notes on the papers we read, and the Zotero bibliography |
 | [decisions/](decisions/) | The modeling decisions we made, and why |
-| `src/`, `tests/` | Shared Python and the test suite |
+| `src/sco/`, `tests/` | All the Python (lifting, releases, the explorer build) and the test suite |
 
 ## Reproduce it
 
@@ -73,7 +73,7 @@ make help         # every target
   mapping, or rule changes ([studies/fuel/](studies/fuel/README.md#the-readings)).
 - **Data releases:** `make fetch-usaspending`, `make transform`, and `make dist` build a release of the procurement
   tables and graphs. How to use the data: [data/README.md](data/README.md). Publishing and adding a source:
-  [data/ENGINEERING.md](data/ENGINEERING.md). Lifting tables into RDF: [data/mappings/](data/mappings/README.md).
+  [data/ENGINEERING.md](data/ENGINEERING.md). Lifting tables into RDF: [data/sources/](data/sources/README.md).
 - **The IOF layers study:** its method is in [its README](studies/iof-layers/README.md); the notebook is rebuilt and
   published on every push to `main`. `make refresh-iof` and `make research-build` update the pinned IOF release in
   [ontologies/external/iof/](ontologies/external/iof/README.md) and the tables derived from it.

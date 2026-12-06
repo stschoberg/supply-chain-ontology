@@ -1,7 +1,7 @@
 """Assemble the data explorer: a static page that answers SPARQL over the fuel study in the browser.
 
 Usage:
-  uv run python -m data.explorer [--out site]
+  uv run python -m sco.explorer [--out site]
 
 The page (index.html) runs Oxigraph, a SPARQL engine compiled to WebAssembly, in the visitor's tab,
 with YASGUI's editor and results table. Nothing is served but files, so it can live on GitHub Pages.
@@ -37,15 +37,13 @@ from pathlib import Path
 
 from rdflib import OWL, RDF, RDFS, BNode, Dataset, Graph, Literal, URIRef
 
-from data import lift
-from sco import fetching, graph, iof_stack
+from sco import fetching, graph, iof_stack, lift
 from sco.namespaces import DATA, PREFIXES
 
 PAGE_DIR = graph.ROOT / "explorer"
 EXAMPLES_DIR = PAGE_DIR / "examples"
 STUDY = "fuel_records"
-STUDY_DIR = lift.STUDY_DIRS[STUDY]
-RECORDS_DIR = lift.records_dir(STUDY)
+RECORDS_DIR = lift.source_dir(STUDY)
 DATASET = "fuel-study.nq.gz"
 CDN = "https://cdn.jsdelivr.net/npm"
 # file in vendor/ -> (package path on the CDN, sha256)
