@@ -76,9 +76,9 @@ def test_the_reasoner_infers_shipments_but_no_lot(lifted, reasoned):
         for s in members(lifted, IOF.DescriptiveInformationContentEntity)
     }
     shipments.discard(None)
-    assert len(shipments) == 3 and members(reasoned, IOF.Shipment) == shipments
+    assert len(shipments) == 4 and members(reasoned, IOF.Shipment) == shipments
     lots = {s for s in lifted.subjects(IOF.hasRole, None) if str(s).startswith(FUEL["lot/"])}
-    assert len(lots) == 3 and lots <= members(reasoned, IOF.TraceableResourceUnit)
+    assert len(lots) == 4 and lots <= members(reasoned, IOF.TraceableResourceUnit)
     # SCRO defines a lot as designated by a lot identifier, and a lot identifier as designating a
     # lot. Neither definition can fire first, so nothing is ever inferred to be either.
     assert not members(reasoned, IOF.Lot) and not members(reasoned, IOF.LotIdentifier)

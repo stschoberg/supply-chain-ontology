@@ -13,7 +13,8 @@ BFO 2020–aligned supply chain ontology. See README.md for layout and workflow.
   `make dist` already includes the graph in a release.
 - `make lift-schemas`: regenerate `data/schemas/` after `make research-build` changes the IOF ontology. Commit the output.
 - `make lift-examples`: regenerate each mapping's `example/lifted.ttl`, and `data/mappings/fuel_records/source.nt`
-  and its readings, after editing rules, mappings, or tables. Commit the output.
+  and its readings, after editing rules, mappings, or tables. Commit the output. A reading with a `*.header.ttl` also
+  gets a Protégé file built from it (`data/protege.py`); edit the header, never the generated file.
 - `data/mappings/fuel_records/` is hand-written study data, never released (ADR-0006). Every row cites the manual
   section it follows.
 - `dlms_synth__*` tables are a generated source: `make transform` derives them from the awards, in

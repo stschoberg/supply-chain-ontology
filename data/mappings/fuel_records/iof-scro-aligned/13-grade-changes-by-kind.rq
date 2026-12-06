@@ -1,0 +1,109 @@
+# A grade change record is read by its kind, because the kinds are different things:
+#
+# - An additization is the additive injection on the same tank and day (rule 11): the record
+#   describes that manufacturing process, which made new fuel.
+# - A regrade changes nothing in the fuel. It is a business process (SCRO) in which the approving
+#   organization redesignates the same fuel.
+# - A downgrade follows a change in the fuel itself: off specification for its grade, still good
+#   for another. It is a change (Core).
+#
+# For a regrade and a downgrade the fuel stays the same fuel, so its grade over time is carried by
+# material states (Core): the change has a pre material state and a post material state, each a
+# material state of the tank's fuel, and the grade codes classify those states (rule 12).
+#
+# Aligned, ours (ADR-0002, proposed). The baseline mapped all three alike, as a change classified by
+# both grades. In a regrade the two states differ only in designation, which stretches Core's
+# material state: ADR-0002 records this.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?record a iof:DescriptiveInformationContentEntity ;
+          rdfs:label ?recordLabel ;
+          iof:describes ?process .
+  ?approver iof:agentIn ?process .
+  ?process a ?processClass ;
+           rdfs:label ?label ;
+           obo:BFO_0000057 ?tankFuel ;           # has participant
+           iof:hasPreMaterialState ?before ;
+           iof:hasPostMaterialState ?after .
+  ?before a iof:MaterialState ;
+          rdfs:label ?beforeLabel ;
+          iof:isMaterialStateOf ?tankFuel .
+  ?after a iof:MaterialState ;
+         rdfs:label ?afterLabel ;
+         iof:isMaterialStateOf ?tankFuel .
+}
+WHERE {
+  {
+    ?record a fuel_records:GradeChange ;
+            fuel_records:kind "additization" ;
+            fuel_records:change ?id ;
+            fuel_records:tank ?tank ;
+            fuel_records:changeDate ?changeDate ;
+            fuel_records:approvedBy ?approver .
+    ?injection a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injectionDate ?changeDate .
+    BIND (IRI(CONCAT(STR(?injection), "/injecting")) AS ?process)
+    BIND (CONCAT("grade change record ", ?id) AS ?recordLabel)
+  } UNION {
+    ?record a fuel_records:GradeChange ;
+            fuel_records:change ?id ;
+            fuel_records:kind ?kind ;
+            fuel_records:tank ?tank ;
+            fuel_records:gradeFrom ?from ;
+            fuel_records:gradeTo ?to ;
+            fuel_records:changeDate ?changeDate ;
+            fuel_records:approvedBy ?approver .
+    FILTER (?kind IN ("regrade", "downgrade"))
+    BIND (IF(?kind = "regrade", iof:BusinessProcess, iof:Change) AS ?processClass)
+    BIND (IRI(CONCAT(STR(?record), "/change")) AS ?process)
+    BIND (IRI(CONCAT(STR(?record), "/change/before")) AS ?before)
+    BIND (IRI(CONCAT(STR(?record), "/change/after")) AS ?after)
+    BIND (CONCAT(?kind, " ", ?id) AS ?label)
+    BIND (CONCAT("grade change record ", ?id) AS ?recordLabel)
+    ?tank fuel_records:tankNumber ?number .
+    BIND (CONCAT("fuel in tank ", ?number, " as ", ?from, " before ", ?id) AS ?beforeLabel)
+    BIND (CONCAT("fuel in tank ", ?number, " as ", ?to, " after ", ?id) AS ?afterLabel)
+    # The tank's fuel on changeDate: its starting fuel, or the new fuel the latest injection or
+    # receipt into fuel already there made by then (rule 03).
+    OPTIONAL {
+      {
+        ?boundary a fuel_records:AdditiveInjection ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:injection ?boundaryId ;
+                  fuel_records:injectionDate ?boundaryDate .
+      } UNION {
+        ?boundary a fuel_records:Receipt ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:receipt ?boundaryId ;
+                  fuel_records:receiptDate ?boundaryDate ;
+                  fuel_records:openingNetGallons ?boundaryDateOpening .
+        FILTER (?boundaryDateOpening > 0)
+      }
+      FILTER (?boundaryDate <= ?changeDate)
+      FILTER NOT EXISTS {
+        {
+          ?later a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?laterId ;
+                 fuel_records:injectionDate ?laterDate .
+        } UNION {
+          ?later a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?laterId ;
+                 fuel_records:receiptDate ?laterDate ;
+                 fuel_records:openingNetGallons ?laterDateOpening .
+          FILTER (?laterDateOpening > 0)
+        }
+        FILTER (?laterDate <= ?changeDate && ?laterDate > ?boundaryDate)
+      }
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?tankFuel)
+  }
+}

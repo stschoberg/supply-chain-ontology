@@ -137,6 +137,10 @@ fuel_records:code a owl:DatatypeProperty ;
     rdfs:label "code"@en ;
     skos:definition "The party's code, shaped like a DoD Activity Address Code: six characters, starting with Z so it can't be taken for a real one."@en .
 
+fuel_records:country a owl:DatatypeProperty ;
+    rdfs:label "country"@en ;
+    skos:definition "For a refinery, the country it is in."@en .
+
 fuel_records:customer a owl:ObjectProperty ;
     rdfs:range fuel_records:Activity ;
     rdfs:label "customer"@en ;
@@ -325,6 +329,10 @@ fuel_records:receiptMin a owl:DatatypeProperty ;
     rdfs:range xsd:decimal ;
     rdfs:label "receipt limit minimum"@en ;
     skos:definition "The intra-governmental receipt limit's lower bound, if it has one."@en .
+
+fuel_records:region a owl:DatatypeProperty ;
+    rdfs:label "region"@en ;
+    skos:definition "For a refinery, the state, province, or region of its country it is in."@en .
 
 fuel_records:reverses a owl:ObjectProperty ;
     rdfs:range fuel_records:LedgerEntry ;

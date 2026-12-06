@@ -1,0 +1,57 @@
+# Each test measures a quality (BFO) of the sample, such as its flash point, borne by the sample. The
+# result is the output of a measurement process (Core) in which the sample participates. It is about
+# the sample, describes the quality, and has as part a value expression (Core) that is the measured
+# value of that quality: a number where the record gives one, and the value with its unit as text.
+#
+# Aligned: Core's measurement information content entity is defined that way (describes a quality,
+# is about the bearer, has a measured value as part), so the reasoner can now infer it. The baseline
+# had the result describe the sample itself, with its value as text only.
+#
+# Core has no unit of measure, so the unit stays in the text. Whether the value meets the
+# specification is still not mapped.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?measuring a iof:MeasurementProcess ;
+             rdfs:label ?measuringLabel ;
+             obo:BFO_0000057 ?sample ;           # has participant
+             iof:hasSpecifiedOutput ?result .
+  ?sample obo:BFO_0000196 ?quality .             # bearer of
+  ?quality a obo:BFO_0000019 ;                   # quality
+           rdfs:label ?qualityLabel .
+  ?result a iof:DescriptiveInformationContentEntity ;
+          rdfs:label ?resultLabel ;
+          iof:isAbout ?sample ;
+          iof:describes ?quality ;
+          iof:hasTextValue ?text ;
+          obo:BFO_0000178 ?measured .            # has continuant part
+  ?measured a iof:ValueExpression ;
+            rdfs:label ?measuredLabel ;
+            iof:isMeasuredValueOfAtSomeTime ?quality ;
+            iof:hasSimpleExpressionValue ?number ;
+            iof:hasTextValue ?valueText .
+}
+WHERE {
+  ?result a fuel_records:TestResult ;
+          fuel_records:sample ?record ;
+          fuel_records:property ?property ;
+          fuel_records:value ?value .
+  ?record fuel_records:sampleNumber ?sampleNumber .
+  OPTIONAL { ?result fuel_records:unit ?unit }
+  BIND (IRI(CONCAT(STR(?record), "/material")) AS ?sample)
+  BIND (IRI(CONCAT(STR(?sample), "/", ENCODE_FOR_URI(?property))) AS ?quality)
+  BIND (IRI(CONCAT(STR(?result), "/measuring")) AS ?measuring)
+  BIND (IRI(CONCAT(STR(?result), "/value")) AS ?measured)
+  BIND (xsd:decimal(?value) AS ?number)          # unbound where the value is not a number
+  BIND (CONCAT(STR(?value), IF(BOUND(?unit), CONCAT(" ", ?unit), "")) AS ?valueText)
+  BIND (CONCAT(?property, ": ", ?valueText) AS ?text)
+  BIND (CONCAT(?property, " of sample ", ?sampleNumber) AS ?qualityLabel)
+  BIND (CONCAT(?property, " measurement of sample ", ?sampleNumber) AS ?measuringLabel)
+  BIND (CONCAT(?property, " result for sample ", ?sampleNumber) AS ?resultLabel)
+  BIND (CONCAT(?property, " value for sample ", ?sampleNumber, ": ", ?valueText) AS ?measuredLabel)
+}

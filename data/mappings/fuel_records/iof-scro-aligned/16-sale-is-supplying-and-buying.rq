@@ -1,0 +1,132 @@
+# A sale is a point-of-sale transaction, like a gas station's: the customer buys DLA Energy's fuel at
+# the DFSP. It is two business processes, one for each side:
+#
+# - DLA Energy's supplying business process (Core). DLA Energy, which owns the fuel until the sale
+#   (rule 04), has a supplier role realized in it. The DFSP is also an agent in it, issuing the fuel
+#   on DLA Energy's behalf, at the DFSP's site (rule 21).
+# - The customer's buying business process (Core). The customer has a buyer role realized in it,
+#   and a customer role (Core).
+#
+# The fuel sold participates in both and has a material product role (Core). It is part of the
+# tank's fuel and owned by the customer (SCRO). The sale record describes both processes.
+#
+# Aligned: the SCRO reading used SCRO's selling business process, whose label is "offering for
+# sale business process": an offer, not a sale that happened. It also had the DFSP, not the owner,
+# as the seller. Supplier, buyer, customer, and material product are defined by these roles, so the
+# reasoner infers them.
+#
+# Owned by is still not indexed by time, and its range is a business organization or a person, so a
+# reasoner concludes the customer unit is a business organization.
+#
+# Aligned: it is also drawn from (SCO) the tank's fuel: taken out of it, so its material came from it.
+# Part of can't say that, because a shipment is also part of the tank it goes into (rule 08).
+#
+# Aligned, ours: the fuel sold bears a volume (SCO), which rule 23 measures (ADR-0009).
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?sale a iof:DescriptiveInformationContentEntity ;
+        rdfs:label ?saleLabel ;
+        iof:describes ?supplying , ?buying .
+  ?supplying a iof:SupplyingBusinessProcess ;
+             rdfs:label ?supplyingLabel ;
+             obo:BFO_0000057 ?fuel .             # has participant
+  ?buying a iof:BuyingBusinessProcess ;
+          rdfs:label ?buyingLabel ;
+          obo:BFO_0000057 ?fuel .                # has participant
+  ?dfsp iof:agentIn ?supplying ;
+        iof:actsOnBehalfOfAtSomeTime ?manager .
+  ?manager iof:agentIn ?supplying ;
+           iof:hasRole ?supplierRole .
+  ?supplierRole a iof:SupplierRole ;
+                rdfs:label ?supplierLabel ;
+                obo:BFO_0000054 ?supplying .     # has realization
+  ?customer iof:agentIn ?buying ;
+            iof:hasRole ?buyerRole , ?customerRole .
+  ?buyerRole a iof:BuyerRole ;
+             rdfs:label ?buyerLabel ;
+             obo:BFO_0000054 ?buying .           # has realization
+  ?customerRole a iof:CustomerRole ;
+                rdfs:label ?customerLabel .
+  ?fuel a obo:BFO_0000040 ;                      # material entity
+        rdfs:label ?label ;
+        obo:BFO_0000176 ?tankFuel ;              # continuant part of
+        sco:drawnFrom ?tankFuel ;
+        iof:hasRole ?productRole ;
+        iof:ownedBy ?customer ;
+        obo:BFO_0000196 ?volume .             # bearer of
+  ?volume a sco:Volume ;
+          rdfs:label ?volumeLabel .
+  ?productRole a iof:MaterialProductRole ;
+               rdfs:label ?productLabel .
+}
+WHERE {
+  ?sale a fuel_records:Sale ;
+        fuel_records:sale ?id ;
+        fuel_records:dfsp ?dfsp ;
+        fuel_records:customer ?customer ;
+        fuel_records:tank ?tank ;
+        fuel_records:saleDate ?saleDate .
+  ?manager a fuel_records:Activity ;
+           fuel_records:kind "inventory manager" ;
+           fuel_records:code ?managerCode .
+  ?customer fuel_records:code ?customerCode .
+  BIND (IRI(CONCAT(STR(?sale), "/supplying")) AS ?supplying)
+  BIND (IRI(CONCAT(STR(?sale), "/buying")) AS ?buying)
+  BIND (IRI(CONCAT(STR(?sale), "/fuel")) AS ?fuel)
+  BIND (IRI(CONCAT(STR(?fuel), "/product-role")) AS ?productRole)
+  BIND (IRI(CONCAT(STR(?manager), "/supplier-role")) AS ?supplierRole)
+  BIND (IRI(CONCAT(STR(?customer), "/buyer-role")) AS ?buyerRole)
+  BIND (IRI(CONCAT(STR(?customer), "/customer-role")) AS ?customerRole)
+  BIND (CONCAT("fuel sold on ", ?id) AS ?label)
+  BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  BIND (CONCAT("volume of fuel sold on ", ?id) AS ?volumeLabel)
+  BIND (CONCAT("sale record ", ?id) AS ?saleLabel)
+  BIND (CONCAT("supplying on sale ", ?id) AS ?supplyingLabel)
+  BIND (CONCAT("buying on sale ", ?id) AS ?buyingLabel)
+  BIND (CONCAT("supplier role of ", ?managerCode) AS ?supplierLabel)
+  BIND (CONCAT("buyer role of ", ?customerCode) AS ?buyerLabel)
+  BIND (CONCAT("customer role of ", ?customerCode) AS ?customerLabel)
+  BIND (CONCAT("product role of fuel sold on ", ?id) AS ?productLabel)
+  # The tank's fuel on saleDate: its starting fuel, or the new fuel the latest injection or
+  # receipt into fuel already there made by then (rule 03).
+  OPTIONAL {
+    {
+      ?boundary a fuel_records:AdditiveInjection ;
+                fuel_records:tank ?tank ;
+                fuel_records:injection ?boundaryId ;
+                fuel_records:injectionDate ?boundaryDate .
+    } UNION {
+      ?boundary a fuel_records:Receipt ;
+                fuel_records:tank ?tank ;
+                fuel_records:receipt ?boundaryId ;
+                fuel_records:receiptDate ?boundaryDate ;
+                fuel_records:openingNetGallons ?boundaryDateOpening .
+      FILTER (?boundaryDateOpening > 0)
+    }
+    FILTER (?boundaryDate <= ?saleDate)
+    FILTER NOT EXISTS {
+      {
+        ?later a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?laterId ;
+               fuel_records:injectionDate ?laterDate .
+      } UNION {
+        ?later a fuel_records:Receipt ;
+               fuel_records:tank ?tank ;
+               fuel_records:receipt ?laterId ;
+               fuel_records:receiptDate ?laterDate ;
+               fuel_records:openingNetGallons ?laterDateOpening .
+        FILTER (?laterDateOpening > 0)
+      }
+      FILTER (?laterDate <= ?saleDate && ?laterDate > ?boundaryDate)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?tankFuel)
+}

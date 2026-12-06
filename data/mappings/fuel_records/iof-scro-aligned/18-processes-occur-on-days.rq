@@ -1,0 +1,73 @@
+# A process occurs on a temporal region (BFO) whose value is a value expression (Core), as for the
+# DLMS receipts. The records date days, so the first moment of the day stands for it. Only the
+# processes are dated: nothing about the fuel itself is.
+#
+# Aligned: a sale is dated as its supplying and its buying (rule 16), an additization as the
+# injection it describes (rule 13), and a shipment's preparation by its ship date (rule 22).
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?process iof:occursOn ?day .
+  ?day a obo:BFO_0000008 ;                       # temporal region
+       rdfs:label ?dayLabel ;
+       iof:hasValueExpressionAtAllTimes ?expression .
+  ?expression a iof:TemporalInstantValueExpression ;
+              rdfs:label ?expressionLabel ;
+              iof:hasDateTimeInstantValue ?instant .
+}
+WHERE {
+  {
+    ?record a fuel_records:Receipt ; fuel_records:receiptDate ?date ; fuel_records:receipt ?n .
+    BIND (IRI(CONCAT(STR(?record), "/receiving")) AS ?process)
+    BIND (CONCAT("receiving on receipt ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:Shipment ; fuel_records:shipDate ?date ; fuel_records:documentNumber ?n ;
+            fuel_records:batchOrCargo ?any .
+    BIND (IRI(CONCAT(STR(?record), "/preparation")) AS ?process)
+    BIND (CONCAT("preparation of shipment ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:GradeChange ; fuel_records:changeDate ?date ; fuel_records:kind ?kind ; fuel_records:change ?n .
+    FILTER (?kind != "additization")             # dated as its injection
+    BIND (IRI(CONCAT(STR(?record), "/change")) AS ?process)
+    BIND (CONCAT(?kind, " ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:AdditiveInjection ; fuel_records:injectionDate ?date ; fuel_records:injection ?n .
+    BIND (IRI(CONCAT(STR(?record), "/injecting")) AS ?process)
+    BIND (CONCAT("injection ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:Sale ; fuel_records:saleDate ?date ; fuel_records:sale ?n .
+    BIND (IRI(CONCAT(STR(?record), "/supplying")) AS ?process)
+    BIND (CONCAT("supplying on sale ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:Sale ; fuel_records:saleDate ?date ; fuel_records:sale ?n .
+    BIND (IRI(CONCAT(STR(?record), "/buying")) AS ?process)
+    BIND (CONCAT("buying on sale ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:AccountTransferEntry ; fuel_records:transfer ?id ; fuel_records:transferDate ?date .
+    BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/account-transfer/", ENCODE_FOR_URI(?id))) AS ?process)
+    BIND (CONCAT("account transfer ", ?id) AS ?what)
+  } UNION {
+    ?record a fuel_records:Certificate ; fuel_records:issueDate ?date ; fuel_records:batchNumber ?batch .
+    FILTER EXISTS { ?row a fuel_records:CertificateSource ; fuel_records:certificate ?record }
+    BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/lot/", ENCODE_FOR_URI(?batch), "/rebatching")) AS ?process)
+    BIND (CONCAT("re-batching into ", ?batch) AS ?what)
+  } UNION {
+    ?record a fuel_records:Appointment ; fuel_records:startDate ?date ; fuel_records:person ?n .
+    BIND (IRI(CONCAT(STR(?record), "/appointment/gain")) AS ?process)
+    BIND (CONCAT("start of the appointment of ", ?n) AS ?what)
+  } UNION {
+    ?record a fuel_records:Appointment ; fuel_records:endDate ?date ; fuel_records:person ?n .
+    BIND (IRI(CONCAT(STR(?record), "/appointment/loss")) AS ?process)
+    BIND (CONCAT("end of the appointment of ", ?n) AS ?what)
+  }
+  BIND (IRI(CONCAT(STR(?process), "/day")) AS ?day)
+  BIND (IRI(CONCAT(STR(?process), "/day/value")) AS ?expression)
+  BIND (xsd:dateTime(CONCAT(STR(?date), "T00:00:00")) AS ?instant)
+  BIND (CONCAT("day of ", ?what) AS ?dayLabel)
+  BIND (CONCAT("date of ", ?what, ": ", STR(?date)) AS ?expressionLabel)
+}

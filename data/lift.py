@@ -22,7 +22,8 @@ A release build (`data.release`) does all of this on its own tables and ships th
 
 `--tables` is any directory holding a release's files: data/dist/ after `make dist`, or a downloaded
 release. `--examples` instead rebuilds each mapping's committed `example/lifted.ttl` from its
-`example/source.nt`, and each study source's `source.nt` and readings (ADR-0006). `--schemas`
+`example/source.nt`, and each study source's `source.nt` and readings (ADR-0006), with the Protégé
+file of each reading that has a header for one (data/protege.py). `--schemas`
 rebuilds data/schemas/, after a model's ontology changes.
 
 Morph-KGC runs as a pinned tool in its own environment (`uv run --no-project`), as ROBOT does:
@@ -44,6 +45,7 @@ from pathlib import Path
 from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
 from rdflib.compare import to_canonical_graph
 
+from data import protege
 from sco import fetching, graph
 from sco.namespaces import DATA, DLMS_SYNTH, FUEL_RECORDS, PREFIXES, USAS
 
@@ -343,6 +345,7 @@ def build_examples() -> None:
         print(f"  {path.relative_to(graph.ROOT)}: {path.read_text().count(chr(10)):,} triples")
         for reading in readings(source):
             write_turtle(build_reading(source, reading), reading / "lifted.ttl")
+            protege.write(reading)
     for source in sorted(ROW_CLASSES):
         for model in MODELS:
             example = rules(source, model) / "example"

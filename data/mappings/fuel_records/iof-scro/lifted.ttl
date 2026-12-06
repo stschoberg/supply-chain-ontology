@@ -74,6 +74,10 @@ iof:satisfiesRequirement a owl:ObjectProperty .
         iof:Organization ;
     rdfs:label "Refinery R1" .
 
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> a owl:NamedIndividual,
+        iof:Organization ;
+    rdfs:label "Refinery R2" .
+
 <https://w3id.org/sco/data/synthetic/fuel/additive-injection/AI-001> a owl:NamedIndividual,
         iof:DescriptiveInformationContentEntity ;
     iof:describes <https://w3id.org/sco/data/synthetic/fuel/additive-injection/AI-001/injecting> .
@@ -89,6 +93,10 @@ iof:satisfiesRequirement a owl:ObjectProperty .
 <https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-102> a owl:NamedIndividual,
         iof:DescriptiveInformationContentEntity ;
     iof:describes <https://w3id.org/sco/data/synthetic/fuel/lot/RB-102> .
+
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> a owl:NamedIndividual,
+        iof:DescriptiveInformationContentEntity ;
+    iof:describes <https://w3id.org/sco/data/synthetic/fuel/lot/RB-201> .
 
 <https://w3id.org/sco/data/synthetic/fuel/grade-change/GC-001> a owl:NamedIndividual,
         iof:DescriptiveInformationContentEntity ;
@@ -122,6 +130,7 @@ iof:satisfiesRequirement a owl:ObjectProperty .
     rdfs:label "JP8" ;
     iof:classifies <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001/fuel>,
         <https://w3id.org/sco/data/synthetic/fuel/shipment/ZA00016046J801/fuel>,
+        <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel>,
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1/fuel>,
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T2/fuel>,
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T4/fuel>,
@@ -150,6 +159,11 @@ iof:satisfiesRequirement a owl:ObjectProperty .
         iof:Identifier ;
     iof:designates <https://w3id.org/sco/data/synthetic/fuel/lot/RB-102> ;
     iof:hasTextValue "RB-102" .
+
+<https://w3id.org/sco/data/synthetic/fuel/lot/RB-201/number> a owl:NamedIndividual,
+        iof:Identifier ;
+    iof:designates <https://w3id.org/sco/data/synthetic/fuel/lot/RB-201> ;
+    iof:hasTextValue "RB-201" .
 
 <https://w3id.org/sco/data/synthetic/fuel/person/P-001/appointment/gain> a owl:NamedIndividual,
         iof:GainOfRole ;
@@ -187,6 +201,10 @@ iof:satisfiesRequirement a owl:ObjectProperty .
 <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003> a owl:NamedIndividual,
         iof:DescriptiveInformationContentEntity ;
     iof:describes <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003/receiving> .
+
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> a owl:NamedIndividual,
+        iof:DescriptiveInformationContentEntity ;
+    iof:describes <https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving> .
 
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001> a owl:NamedIndividual,
         iof:DescriptiveInformationContentEntity ;
@@ -269,6 +287,20 @@ iof:satisfiesRequirement a owl:ObjectProperty .
         iof:Identifier ;
     iof:designates <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01/fuel> ;
     iof:hasTextValue "ZE0600-26-F-0102-01" .
+
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> a owl:NamedIndividual,
+        iof:DescriptiveInformationContentEntity ;
+    iof:isAbout <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel> .
+
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/batch-or-cargo> a owl:NamedIndividual,
+        iof:Identifier ;
+    iof:designates <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel> ;
+    iof:hasTextValue "CG-2607" .
+
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/document-number> a owl:NamedIndividual,
+        iof:Identifier ;
+    iof:designates <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel> ;
+    iof:hasTextValue "ZE0600-26-F-0201-01" .
 
 <https://w3id.org/sco/data/synthetic/fuel/test-result/S-2026-0030/appearance/measuring> a owl:NamedIndividual,
         iof:MeasurementProcess ;
@@ -404,6 +436,9 @@ iof:SellingBusinessProcess a owl:Class .
 <https://w3id.org/sco/data/synthetic/fuel/lot/RB-102/lot-role> a owl:NamedIndividual,
         iof:LotRole .
 
+<https://w3id.org/sco/data/synthetic/fuel/lot/RB-201/lot-role> a owl:NamedIndividual,
+        iof:LotRole .
+
 <https://w3id.org/sco/data/synthetic/fuel/person/P-001/appointment> a owl:NamedIndividual,
         iof:AgentRole ;
     rdfs:label "responsible officer at ZA0001" .
@@ -503,6 +538,14 @@ iof:SellingBusinessProcess a owl:Class .
         iof:TemporalInstantValueExpression ;
     iof:hasDateTimeInstantValue "2026-02-17T00:00:00"^^xsd:dateTime .
 
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving/day> a obo:BFO_0000008,
+        owl:NamedIndividual ;
+    iof:hasValueExpressionAtAllTimes <https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving/day/value> .
+
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving/day/value> a owl:NamedIndividual,
+        iof:TemporalInstantValueExpression ;
+    iof:hasDateTimeInstantValue "2026-02-25T00:00:00"^^xsd:dateTime .
+
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001/selling/day> a obo:BFO_0000008,
         owl:NamedIndividual ;
     iof:hasValueExpressionAtAllTimes <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001/selling/day/value> .
@@ -534,6 +577,14 @@ iof:SellingBusinessProcess a owl:Class .
 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01/transport> a owl:NamedIndividual,
         iof:TransportProcess ;
     obo:BFO_0000057 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01/fuel> .
+
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel/shipment-role> a owl:NamedIndividual,
+        iof:ShipmentRole ;
+    obo:BFO_0000054 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/transport> .
+
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/transport> a owl:NamedIndividual,
+        iof:TransportProcess ;
+    obo:BFO_0000057 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel> .
 
 <https://w3id.org/sco/data/synthetic/fuel/specification/MIL-DTL-5624> a owl:NamedIndividual,
         iof:RequirementSpecification ;
@@ -660,6 +711,7 @@ iof:RequirementSpecification a owl:Class .
         iof:Organization ;
     rdfs:label "Fuel Support Point Bravo" ;
     iof:agentIn <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003/receiving>,
+        <https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving>,
         <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001/selling>,
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZB0002/T3/fuel/storage> .
 
@@ -703,6 +755,11 @@ iof:RequirementSpecification a owl:Class .
     obo:BFO_0000057 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZA00016046J801/fuel> ;
     iof:occursOn <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003/receiving/day> .
 
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving> a owl:NamedIndividual,
+        iof:ReceivingProcess ;
+    obo:BFO_0000057 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel> ;
+    iof:occursOn <https://w3id.org/sco/data/synthetic/fuel/receipt/R-004/receiving/day> .
+
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001/fuel> a obo:BFO_0000040,
         owl:NamedIndividual ;
     rdfs:label "fuel sold on SA-001" ;
@@ -717,19 +774,16 @@ iof:Change a owl:Class .
 
 iof:InformationContentEntity a owl:Class .
 
-iof:LotRole a owl:Class .
-
-iof:ReceivingProcess a owl:Class .
-
-iof:ShipmentRole a owl:Class .
-
-iof:TransportProcess a owl:Class .
-
 <https://w3id.org/sco/data/synthetic/fuel/lot/CA-55> a obo:BFO_0000040,
         owl:NamedIndividual ;
     rdfs:label "lot CA-55" ;
     obo:BFO_0000176 <https://w3id.org/sco/data/synthetic/fuel/tank/ZB0002/T3/fuel> ;
     iof:hasRole <https://w3id.org/sco/data/synthetic/fuel/lot/CA-55/lot-role> .
+
+<https://w3id.org/sco/data/synthetic/fuel/lot/RB-201> a obo:BFO_0000040,
+        owl:NamedIndividual ;
+    rdfs:label "lot RB-201" ;
+    iof:hasRole <https://w3id.org/sco/data/synthetic/fuel/lot/RB-201/lot-role> .
 
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001/selling> a owl:NamedIndividual,
         iof:SellingBusinessProcess ;
@@ -744,9 +798,17 @@ iof:GainOfRole a owl:Class .
 
 iof:IndustrialInventoryRole a owl:Class .
 
+iof:LotRole a owl:Class .
+
 iof:Person a owl:Class .
 
+iof:ReceivingProcess a owl:Class .
+
+iof:ShipmentRole a owl:Class .
+
 iof:StorageProcess a owl:Class .
+
+iof:TransportProcess a owl:Class .
 
 <https://w3id.org/sco/data/synthetic/fuel/lot/RB-101> a obo:BFO_0000040,
         owl:NamedIndividual ;
@@ -765,8 +827,6 @@ iof:StorageProcess a owl:Class .
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T2/fuel>,
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T4/fuel> ;
     iof:occursOn <https://w3id.org/sco/data/synthetic/fuel/account-transfer/AT-001/day> .
-
-iof:Organization a owl:Class .
 
 <https://w3id.org/sco/data/synthetic/fuel/sample/S-2026-0030/material> a obo:BFO_0000040,
         owl:NamedIndividual ;
@@ -800,6 +860,13 @@ iof:Organization a owl:Class .
         <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1/fuel> ;
     iof:hasRole <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01/fuel/shipment-role> .
 
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel> a obo:BFO_0000040,
+        owl:NamedIndividual ;
+    rdfs:label "fuel shipped on ZE0600-26-F-0201-01" ;
+    obo:BFO_0000176 <https://w3id.org/sco/data/synthetic/fuel/lot/RB-201>,
+        <https://w3id.org/sco/data/synthetic/fuel/tank/ZB0002/T3/fuel> ;
+    iof:hasRole <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01/fuel/shipment-role> .
+
 <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T2/fuel> a obo:BFO_0000040,
         owl:NamedIndividual ;
     rdfs:label "fuel in tank T2 at ZA0001" ;
@@ -811,6 +878,8 @@ iof:Organization a owl:Class .
     rdfs:label "fuel in tank T4 at ZA0001" ;
     obo:BFO_0000171 <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T4> ;
     iof:hasRole <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T4/fuel/inventory-role> .
+
+iof:Organization a owl:Class .
 
 <https://w3id.org/sco/data/synthetic/fuel/tank/ZB0002/T3/fuel> a obo:BFO_0000040,
         owl:NamedIndividual ;
@@ -838,13 +907,13 @@ iof:Organization a owl:Class .
 
 iof:MeasurementProcess a owl:Class .
 
-iof:Identifier a owl:Class .
-
 obo:BFO_0000008 a owl:Class .
 
-obo:BFO_0000040 a owl:Class .
+iof:Identifier a owl:Class .
 
 iof:TemporalInstantValueExpression a owl:Class .
+
+obo:BFO_0000040 a owl:Class .
 
 iof:DescriptiveInformationContentEntity a owl:Class .
 

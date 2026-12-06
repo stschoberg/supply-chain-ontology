@@ -1,0 +1,53 @@
+# What a shipment document is about is a material entity (BFO) with a shipment role (SCRO),
+# designated by the document number and by the cargo, tender, or pipeline batch number (Core). The
+# role is realized in a transport process (SCRO), which SCRO says is the only way it can be.
+#
+# As for the DLMS records: one row, two entities, the record and the fuel it is about.
+#
+# Aligned, ours: the shipped fuel bears a volume (SCO), which rule 23 measures (ADR-0009).
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?shipment a iof:DescriptiveInformationContentEntity ;
+            rdfs:label ?recordLabel ;
+            iof:isAbout ?fuel .
+  ?fuel a obo:BFO_0000040 ;                      # material entity
+        rdfs:label ?label ;
+        iof:hasRole ?role ;
+        obo:BFO_0000196 ?volume .             # bearer of
+  ?volume a sco:Volume ;
+          rdfs:label ?volumeLabel .
+  ?role a iof:ShipmentRole ;
+        rdfs:label ?roleLabel ;
+        obo:BFO_0000054 ?transport .             # has realization
+  ?transport a iof:TransportProcess ;
+             rdfs:label ?transportLabel ;
+             obo:BFO_0000057 ?fuel .             # has participant at some time
+  ?document a iof:Identifier ; rdfs:label ?documentLabel ; iof:designates ?fuel ; iof:hasTextValue ?documentNumber .
+  ?movement a iof:Identifier ; rdfs:label ?movementLabel ; iof:designates ?fuel ; iof:hasTextValue ?batchOrCargo .
+}
+WHERE {
+  ?shipment a fuel_records:Shipment ;
+            fuel_records:documentNumber ?documentNumber ;
+            fuel_records:batchOrCargo ?batchOrCargo ;
+            fuel_records:form ?form .
+  BIND (IRI(CONCAT(STR(?shipment), "/fuel")) AS ?fuel)
+  BIND (IRI(CONCAT(STR(?shipment), "/fuel/shipment-role")) AS ?role)
+  BIND (IRI(CONCAT(STR(?shipment), "/transport")) AS ?transport)
+  BIND (IRI(CONCAT(STR(?shipment), "/document-number")) AS ?document)
+  BIND (IRI(CONCAT(STR(?shipment), "/batch-or-cargo")) AS ?movement)
+  BIND (CONCAT("fuel shipped on ", ?documentNumber) AS ?label)
+  BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  BIND (CONCAT("volume of fuel shipped on ", ?documentNumber) AS ?volumeLabel)
+  BIND (CONCAT(?form, " ", ?documentNumber) AS ?recordLabel)
+  BIND (CONCAT("shipment role of fuel shipped on ", ?documentNumber) AS ?roleLabel)
+  BIND (CONCAT("transport of the fuel shipped on ", ?documentNumber) AS ?transportLabel)
+  BIND (CONCAT("document number ", ?documentNumber) AS ?documentLabel)
+  BIND (CONCAT("batch or cargo number ", ?batchOrCargo) AS ?movementLabel)
+}
