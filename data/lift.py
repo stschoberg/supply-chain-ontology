@@ -38,9 +38,10 @@ import gzip
 import shutil
 import subprocess
 import tempfile
+from functools import cache
 from pathlib import Path
 
-from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace
+from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
 from rdflib.compare import to_canonical_graph
 
 from sco import fetching, graph
@@ -254,6 +255,74 @@ def lift_study(source: str) -> list[str]:
     return triples
 
 
+# What a mapping's output declares about the terms it uses, so OWL tools read it as written.
+DECLARATIONS = (
+    OWL.Ontology,
+    OWL.Class,
+    OWL.ObjectProperty,
+    OWL.DatatypeProperty,
+    OWL.AnnotationProperty,
+)
+
+
+@cache
+def schema_graph(model: str) -> Graph:
+    return Graph().parse(MODELS[model]["schema"])
+
+
+def declared(g: Graph, iri: str, model: str = "iof-scro") -> Graph:
+    """A mapping's output as an OWL ontology that OWL tools read as written: a header importing the
+    model's ontology, a declaration for each class and property it uses, and each node it names as
+    an individual.
+
+    An OWL parser reads an undeclared property as an annotation, which a reasoner ignores, so
+    without these HermiT infers nothing through the properties the rules write.
+    """
+    schema = schema_graph(model)
+    out = Graph()
+    out += g
+    ontology = URIRef(iri)
+    out.add((ontology, RDF.type, OWL.Ontology))
+    for imported in schema.objects(None, OWL.versionIRI):
+        out.add((ontology, OWL.imports, imported))
+    for term in set(g.predicates()) | set(g.objects(None, RDF.type)):
+        for kind in DECLARATIONS[1:]:
+            if (term, RDF.type, kind) in schema:
+                out.add((term, RDF.type, kind))
+    for node in set(g.subjects()) | set(g.objects()):
+        if isinstance(node, URIRef) and node.startswith(DATA):
+            out.add((node, RDF.type, OWL.NamedIndividual))
+    return out
+
+
+def declarations(g: Graph) -> set:
+    """The terms `declared` adds a header or declaration for, as opposed to the records."""
+    return {s for kind in DECLARATIONS for s in g.subjects(RDF.type, kind)}
+
+
+def records(g: Graph) -> Graph:
+    """What `declared` was given: the graph without its header and declarations."""
+    declared_terms = declarations(g)
+    out = Graph()
+    for s, p, o in g:
+        if s not in declared_terms and (p, o) != (RDF.type, OWL.NamedIndividual):
+            out.add((s, p, o))
+    return out
+
+
+def build_reading(source: str, reading: Path) -> Graph:
+    """A study source's reading (ADR-0006): its rules run over the source's committed source.nt."""
+    built = graph.construct(Graph().parse(MAPPINGS_DIR / source / "source.nt"), reading)
+    return declared(built, DATA[f"study/{source}/{reading.name}"])
+
+
+def build_example(source: str, model: str) -> Graph:
+    """A mapping's example: its rules run over the example's source.nt."""
+    example = rules(source, model) / "example"
+    built = graph.construct(Graph().parse(example / "source.nt"), rules(source, model))
+    return declared(built, DATA[f"example/{source}/{model}"], model)
+
+
 def readings(source: str) -> list[Path]:
     """A study source's readings: each directory of SPARQL rules beside its tables (ADR-0006)."""
     return sorted({rule.parent for rule in (MAPPINGS_DIR / source).glob("*/*.rq")})
@@ -273,14 +342,12 @@ def build_examples() -> None:
         path.write_text("\n".join(lift_study(source)) + "\n")
         print(f"  {path.relative_to(graph.ROOT)}: {path.read_text().count(chr(10)):,} triples")
         for reading in readings(source):
-            write_turtle(graph.construct(Graph().parse(path), reading), reading / "lifted.ttl")
+            write_turtle(build_reading(source, reading), reading / "lifted.ttl")
     for source in sorted(ROW_CLASSES):
         for model in MODELS:
             example = rules(source, model) / "example"
-            if not example.exists():
-                continue
-            lifted = graph.construct(Graph().parse(example / "source.nt"), rules(source, model))
-            write_turtle(lifted, example / "lifted.ttl")
+            if example.exists():
+                write_turtle(build_example(source, model), example / "lifted.ttl")
 
 
 def main(argv: list[str] | None = None) -> None:

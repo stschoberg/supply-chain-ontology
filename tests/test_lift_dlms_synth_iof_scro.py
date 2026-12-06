@@ -37,7 +37,7 @@ def members(g, cls):
 
 
 def test_example_is_up_to_date_with_the_rules(source, lifted):
-    rebuilt = graph.construct(source, TARGET)
+    rebuilt = lift.build_example("dlms_synth", "iof-scro")
     # Through Turtle and back, as the committed file was, so numbers are written the same way.
     rebuilt = Graph().parse(data=rebuilt.serialize(format="turtle"), format="turtle")
     assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make lift-examples` and commit"
@@ -50,6 +50,7 @@ def test_rules_use_only_terms_the_pinned_iof_release_declares(lifted, stack):
 
 
 def test_nothing_invented_is_said_about_a_real_node(lifted):
+    lifted = lift.records(lifted)
     assert all(str(s).startswith(SYNTHETIC) for s in lifted.subjects())
     # Real nodes appear only as what a synthetic process is prescribed by: the purchase order.
     real = {o for o in lifted.objects() if str(o).startswith(str(DATA)) and SYNTHETIC not in str(o)}
