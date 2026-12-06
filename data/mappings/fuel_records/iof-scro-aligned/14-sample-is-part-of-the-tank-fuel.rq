@@ -1,0 +1,90 @@
+# A sample is a material entity (BFO), designated by its sample number (Core), that was part of the
+# fuel in the tank it was drawn from. The sample log entry describes it.
+#
+# SCRO has no sample, and no relation for what a sample represents.
+#
+# Aligned: the sample has a sample role (SCO), so the reasoner infers it to be a sample (SCO), a
+# defined class (ADR-0008).
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time.
+#
+# Aligned: it is also drawn from (SCO) the tank's fuel: taken out of it, so its material came from it.
+# Part of can't say that, because a shipment is also part of the tank it goes into (rule 08).
+#
+# Aligned, ours: the sample represents (SCO) the tank's fuel: its test results stand for that fuel's.
+# The gallons it represents are a value expression of that fuel's volume (rule 23, ADR-0009).
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?record a iof:DescriptiveInformationContentEntity ;
+          rdfs:label ?recordLabel ;
+          iof:describes ?sample .
+  ?sample a obo:BFO_0000040 ;                    # material entity
+          rdfs:label ?label ;
+          iof:hasRole ?sampleRole ;
+          obo:BFO_0000176 ?tankFuel ;            # continuant part of at some time
+          sco:drawnFrom ?tankFuel ;
+          sco:represents ?tankFuel .
+  ?sampleRole a sco:SampleRole ;
+              rdfs:label ?roleLabel .
+  ?number a iof:Identifier ;
+          rdfs:label ?numberLabel ;
+          iof:designates ?sample ;
+          iof:hasTextValue ?sampleNumber .
+}
+WHERE {
+  ?record a fuel_records:Sample ;
+          fuel_records:sampleNumber ?sampleNumber ;
+          fuel_records:location ?tank ;
+          fuel_records:sampleDate ?sampleDate .
+  ?tank a fuel_records:Tank .
+  BIND (IRI(CONCAT(STR(?record), "/material")) AS ?sample)
+  BIND (IRI(CONCAT(STR(?record), "/number")) AS ?number)
+  BIND (IRI(CONCAT(STR(?sample), "/sample-role")) AS ?sampleRole)
+  BIND (CONCAT("sample log entry ", ?sampleNumber) AS ?recordLabel)
+  BIND (CONCAT("sample role of sample ", ?sampleNumber) AS ?roleLabel)
+  BIND (CONCAT("sample number ", ?sampleNumber) AS ?numberLabel)
+  # The tank's fuel on sampleDate: its starting fuel, or the new fuel the latest injection or
+  # receipt into fuel already there made by then (rule 03).
+  OPTIONAL {
+    {
+      ?boundary a fuel_records:AdditiveInjection ;
+                fuel_records:tank ?tank ;
+                fuel_records:injection ?boundaryId ;
+                fuel_records:injectionDate ?boundaryDate .
+    } UNION {
+      ?boundary a fuel_records:Receipt ;
+                fuel_records:tank ?tank ;
+                fuel_records:receipt ?boundaryId ;
+                fuel_records:receiptDate ?boundaryDate ;
+                fuel_records:openingNetGallons ?boundaryDateOpening .
+      FILTER (?boundaryDateOpening > 0)
+    }
+    FILTER (?boundaryDate <= ?sampleDate)
+    FILTER NOT EXISTS {
+      {
+        ?later a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?laterId ;
+               fuel_records:injectionDate ?laterDate .
+      } UNION {
+        ?later a fuel_records:Receipt ;
+               fuel_records:tank ?tank ;
+               fuel_records:receipt ?laterId ;
+               fuel_records:receiptDate ?laterDate ;
+               fuel_records:openingNetGallons ?laterDateOpening .
+        FILTER (?laterDateOpening > 0)
+      }
+      FILTER (?laterDate <= ?sampleDate && ?laterDate > ?boundaryDate)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?tankFuel)
+  BIND (CONCAT("sample ", ?sampleNumber) AS ?label)
+}

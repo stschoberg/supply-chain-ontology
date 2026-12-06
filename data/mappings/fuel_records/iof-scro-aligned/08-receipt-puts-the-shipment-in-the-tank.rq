@@ -1,0 +1,117 @@
+# A receipt describes a receiving process (SCRO) with the shipped fuel as participant and the DFSP
+# as agent. Afterwards the shipped fuel is part of the receiving tank's fuel.
+#
+# Ours: the fuel received is the fuel shipped, though the receipt measures 0.15 to 0.275% less.
+# BFO allows a material entity to lose parts and stay the same; SCRO does not say when that stops.
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time. The receiving takes the shipped fuel in and puts out the tank's fuel after the receipt
+# (Core's has input and has output), so the data says which way the fuel went: the shipped fuel is
+# part of the lot it came from (rule 07) and of the tank it went into, and part of alone can't tell
+# the two apart. A receipt into a tank that already holds fuel mixes them, and makes new fuel
+# (ADR-0002, proposed): the fuel already there is an input too. A receipt into an empty tank puts out
+# the tank's starting fuel.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?receipt a iof:DescriptiveInformationContentEntity ;
+           rdfs:label ?receiptLabel ;
+           iof:describes ?receiving .
+  ?receiving a iof:ReceivingProcess ;
+             rdfs:label ?receivingLabel ;
+             obo:BFO_0000057 ?fuel ;             # has participant at some time
+             iof:hasInput ?fuel , ?before ;
+             iof:hasOutput ?tankFuel .
+  ?dfsp iof:agentIn ?receiving .
+  ?fuel obo:BFO_0000176 ?tankFuel .              # continuant part of at some time
+}
+WHERE {
+  ?receipt a fuel_records:Receipt ;
+           fuel_records:shipment ?shipment ;
+           fuel_records:dfsp ?dfsp ;
+           fuel_records:tank ?tank ;
+           fuel_records:receiptDate ?receiptDate ;
+           fuel_records:openingNetGallons ?opening .
+  BIND (IRI(CONCAT(STR(?receipt), "/receiving")) AS ?receiving)
+  ?receipt fuel_records:receipt ?receiptId .
+  BIND (CONCAT("receipt ", ?receiptId) AS ?receiptLabel)
+  BIND (CONCAT("receiving on receipt ", ?receiptId) AS ?receivingLabel)
+  BIND (IRI(CONCAT(STR(?shipment), "/fuel")) AS ?fuel)
+  # The tank's fuel on receiptDate: its starting fuel, or the new fuel the latest injection or
+  # receipt into fuel already there made by then (rule 03).
+  OPTIONAL {
+    {
+      ?boundary a fuel_records:AdditiveInjection ;
+                fuel_records:tank ?tank ;
+                fuel_records:injection ?boundaryId ;
+                fuel_records:injectionDate ?boundaryDate .
+    } UNION {
+      ?boundary a fuel_records:Receipt ;
+                fuel_records:tank ?tank ;
+                fuel_records:receipt ?boundaryId ;
+                fuel_records:receiptDate ?boundaryDate ;
+                fuel_records:openingNetGallons ?boundaryDateOpening .
+      FILTER (?boundaryDateOpening > 0)
+    }
+    FILTER (?boundaryDate <= ?receiptDate)
+    FILTER NOT EXISTS {
+      {
+        ?later a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?laterId ;
+               fuel_records:injectionDate ?laterDate .
+      } UNION {
+        ?later a fuel_records:Receipt ;
+               fuel_records:tank ?tank ;
+               fuel_records:receipt ?laterId ;
+               fuel_records:receiptDate ?laterDate ;
+               fuel_records:openingNetGallons ?laterDateOpening .
+        FILTER (?laterDateOpening > 0)
+      }
+      FILTER (?laterDate <= ?receiptDate && ?laterDate > ?boundaryDate)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?tankFuel)
+  # Into a tank that already held fuel, that fuel is an input too.
+  # The tank's fuel before receiptDate: its starting fuel, or the new fuel the latest injection or
+  # receipt into fuel already there made by then (rule 03).
+  OPTIONAL {
+    {
+      ?prior a fuel_records:AdditiveInjection ;
+             fuel_records:tank ?tank ;
+             fuel_records:injection ?priorId ;
+             fuel_records:injectionDate ?priorDate .
+    } UNION {
+      ?prior a fuel_records:Receipt ;
+             fuel_records:tank ?tank ;
+             fuel_records:receipt ?priorId ;
+             fuel_records:receiptDate ?priorDate ;
+             fuel_records:openingNetGallons ?priorDateOpening .
+      FILTER (?priorDateOpening > 0)
+    }
+    FILTER (?priorDate < ?receiptDate)
+    FILTER NOT EXISTS {
+      {
+        ?between a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?betweenId ;
+                 fuel_records:injectionDate ?betweenDate .
+      } UNION {
+        ?between a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?betweenId ;
+                 fuel_records:receiptDate ?betweenDate ;
+                 fuel_records:openingNetGallons ?betweenDateOpening .
+        FILTER (?betweenDateOpening > 0)
+      }
+      FILTER (?betweenDate < ?receiptDate && ?betweenDate > ?priorDate)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?priorId), CONCAT("/", ENCODE_FOR_URI(?priorId)), ""))) AS ?mixedIn)
+  BIND (IF(?opening > 0, ?mixedIn, ?unbound) AS ?before)
+}

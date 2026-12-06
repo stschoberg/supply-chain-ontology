@@ -270,25 +270,38 @@ def schema_graph(model: str) -> Graph:
     return Graph().parse(MODELS[model]["schema"])
 
 
+@cache
+def sco_graph() -> Graph:
+    """SCO's own terms, which a reading may use beside the model's (ADR-0008)."""
+    return Graph().parse(graph.EDIT_FILE)
+
+
 def declared(g: Graph, iri: str, model: str = "iof-scro") -> Graph:
     """A mapping's output as an OWL ontology that OWL tools read as written: a header importing the
-    model's ontology, a declaration for each class and property it uses, and each node it names as
-    an individual.
+    model's ontology (and SCO's, if it uses SCO terms), a declaration for each class and property it
+    uses, and each node it names as an individual.
 
     An OWL parser reads an undeclared property as an annotation, which a reasoner ignores, so
     without these HermiT infers nothing through the properties the rules write.
     """
-    schema = schema_graph(model)
+    schema, sco = schema_graph(model), sco_graph()
     out = Graph()
     out += g
     ontology = URIRef(iri)
     out.add((ontology, RDF.type, OWL.Ontology))
     for imported in schema.objects(None, OWL.versionIRI):
         out.add((ontology, OWL.imports, imported))
+    uses_sco = False
     for term in set(g.predicates()) | set(g.objects(None, RDF.type)):
         for kind in DECLARATIONS[1:]:
             if (term, RDF.type, kind) in schema:
                 out.add((term, RDF.type, kind))
+            elif (term, RDF.type, kind) in sco:
+                out.add((term, RDF.type, kind))
+                uses_sco = True
+    if uses_sco:
+        for imported in sco.subjects(RDF.type, OWL.Ontology):
+            out.add((ontology, OWL.imports, imported))
     for node in set(g.subjects()) | set(g.objects()):
         if isinstance(node, URIRef) and node.startswith(DATA):
             out.add((node, RDF.type, OWL.NamedIndividual))

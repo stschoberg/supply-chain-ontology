@@ -1,0 +1,349 @@
+# The gallons on the records are value expressions (Core) of the volume (SCO) of the fuel they
+# measure, at some time, in a unit of measure (SCO), on a net or gross basis (SCO). A tank's rated
+# capacity is a value expression of its volumetric capacity (SCO), a disposition. Each value
+# expression is part of the record that states it (ADR-0009).
+#
+# SCRO and Core have value expressions but no units, and no quality of volume; SCO adds both,
+# matched to QUDT. Gallons are stated in gallons; barrels are a query away (sco:gallonsPerUnit).
+#
+# Which fuel each figure measures:
+# - a shipment's net and gross gallons, and a receipt's: the fuel shipped (rule 06), as shipped
+#   and as received;
+# - a receipt's opening gallons: the tank's fuel before the receipt (a receipt into an empty tank
+#   has none); its closing gallons: the tank's fuel after it (rules 03, 08);
+# - a sale's gallons: the fuel sold (rule 16);
+# - an injection's additive gallons: the additive; its fuel gallons: the tank's fuel before it
+#   (rule 11);
+# - a DD Form 2920 row's gallons, and a sample's gallons represented: the tank's fuel on its date
+#   (rules 14, 17).
+#
+# Net gallons are corrected to 60 degrees Fahrenheit; gross gallons are as observed. The additive's
+# gallons have no stated basis. A sample's gallons represented are taken as net, the basis of the
+# book inventory they match.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?record obo:BFO_0000178 ?expression .          # has continuant part
+  ?expression a iof:ValueExpression ;
+              rdfs:label ?label ;
+              iof:hasSimpleExpressionValue ?gallons ;
+              sco:hasUnit sco:gallon ;
+              sco:onBasis ?basis ;
+              iof:isMeasuredValueOfAtSomeTime ?volume ;
+              iof:isValueExpressionOfAtSomeTime ?capacity .
+}
+WHERE {
+  {
+    # A shipment's gallons: the fuel shipped, as shipped.
+    ?record a fuel_records:Shipment ;
+            fuel_records:documentNumber ?documentNumber ;
+            fuel_records:netGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/net-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (IRI(CONCAT(STR(?record), "/fuel/volume")) AS ?volume)
+    BIND (CONCAT("net volume on shipment ", ?documentNumber, ": ", STR(?gallons), " gal") AS ?label)
+  } UNION
+  {
+    ?record a fuel_records:Shipment ;
+            fuel_records:documentNumber ?documentNumber ;
+            fuel_records:grossGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/gross-volume")) AS ?expression)
+    BIND (sco:grossBasis AS ?basis)
+    BIND (IRI(CONCAT(STR(?record), "/fuel/volume")) AS ?volume)
+    BIND (CONCAT("gross volume on shipment ", ?documentNumber, ": ", STR(?gallons), " gal") AS ?label)
+  } UNION
+  {
+    # A receipt's gallons: the fuel shipped, as received.
+    ?record a fuel_records:Receipt ;
+            fuel_records:receipt ?receiptId ;
+            fuel_records:shipment ?shipment ;
+            fuel_records:netGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/net-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (IRI(CONCAT(STR(?shipment), "/fuel/volume")) AS ?volume)
+    BIND (CONCAT("net volume on receipt ", ?receiptId, ": ", STR(?gallons), " gal") AS ?label)
+  } UNION
+  {
+    ?record a fuel_records:Receipt ;
+            fuel_records:receipt ?receiptId ;
+            fuel_records:shipment ?shipment ;
+            fuel_records:grossGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/gross-volume")) AS ?expression)
+    BIND (sco:grossBasis AS ?basis)
+    BIND (IRI(CONCAT(STR(?shipment), "/fuel/volume")) AS ?volume)
+    BIND (CONCAT("gross volume on receipt ", ?receiptId, ": ", STR(?gallons), " gal") AS ?label)
+  } UNION
+  {
+    # A receipt's opening gallons: the tank's fuel before it, if there was any.
+    ?record a fuel_records:Receipt ;
+            fuel_records:receipt ?receiptId ;
+            fuel_records:tank ?tank ;
+            fuel_records:receiptDate ?receiptDate ;
+            fuel_records:openingNetGallons ?gallons .
+    FILTER (?gallons > 0)
+    BIND (IRI(CONCAT(STR(?record), "/opening-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (CONCAT("opening volume on receipt ", ?receiptId, ": ", STR(?gallons), " gal") AS ?label)
+    # The tank's fuel before receiptDate: its starting fuel, or the new fuel the latest injection or
+    # receipt into fuel already there made by then (rule 03).
+    OPTIONAL {
+      {
+        ?boundary a fuel_records:AdditiveInjection ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:injection ?boundaryId ;
+                  fuel_records:injectionDate ?boundaryDate .
+      } UNION {
+        ?boundary a fuel_records:Receipt ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:receipt ?boundaryId ;
+                  fuel_records:receiptDate ?boundaryDate ;
+                  fuel_records:openingNetGallons ?boundaryDateOpening .
+        FILTER (?boundaryDateOpening > 0)
+      }
+      FILTER (?boundaryDate < ?receiptDate)
+      FILTER NOT EXISTS {
+        {
+          ?later a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?laterId ;
+                 fuel_records:injectionDate ?laterDate .
+        } UNION {
+          ?later a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?laterId ;
+                 fuel_records:receiptDate ?laterDate ;
+                 fuel_records:openingNetGallons ?laterDateOpening .
+          FILTER (?laterDateOpening > 0)
+        }
+        FILTER (?laterDate < ?receiptDate && ?laterDate > ?boundaryDate)
+      }
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?fuel)
+    BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  } UNION
+  {
+    # A receipt's closing gallons: the tank's fuel after it.
+    ?record a fuel_records:Receipt ;
+            fuel_records:receipt ?receiptId ;
+            fuel_records:tank ?tank ;
+            fuel_records:receiptDate ?receiptDate ;
+            fuel_records:closingNetGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/closing-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (CONCAT("closing volume on receipt ", ?receiptId, ": ", STR(?gallons), " gal") AS ?label)
+    # The tank's fuel on receiptDate: its starting fuel, or the new fuel the latest injection or
+    # receipt into fuel already there made by then (rule 03).
+    OPTIONAL {
+      {
+        ?boundary a fuel_records:AdditiveInjection ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:injection ?boundaryId ;
+                  fuel_records:injectionDate ?boundaryDate .
+      } UNION {
+        ?boundary a fuel_records:Receipt ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:receipt ?boundaryId ;
+                  fuel_records:receiptDate ?boundaryDate ;
+                  fuel_records:openingNetGallons ?boundaryDateOpening .
+        FILTER (?boundaryDateOpening > 0)
+      }
+      FILTER (?boundaryDate <= ?receiptDate)
+      FILTER NOT EXISTS {
+        {
+          ?later a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?laterId ;
+                 fuel_records:injectionDate ?laterDate .
+        } UNION {
+          ?later a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?laterId ;
+                 fuel_records:receiptDate ?laterDate ;
+                 fuel_records:openingNetGallons ?laterDateOpening .
+          FILTER (?laterDateOpening > 0)
+        }
+        FILTER (?laterDate <= ?receiptDate && ?laterDate > ?boundaryDate)
+      }
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?fuel)
+    BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  } UNION
+  {
+    # A sale's gallons: the fuel sold.
+    ?record a fuel_records:Sale ;
+            fuel_records:sale ?id ;
+            fuel_records:netGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/net-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (IRI(CONCAT(STR(?record), "/fuel/volume")) AS ?volume)
+    BIND (CONCAT("net volume on sale ", ?id, ": ", STR(?gallons), " gal") AS ?label)
+  } UNION
+  {
+    # An injection's additive gallons: the additive, on no stated basis.
+    ?record a fuel_records:AdditiveInjection ;
+            fuel_records:injection ?id ;
+            fuel_records:additiveGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/additive-volume")) AS ?expression)
+    BIND (?noBasis AS ?basis)
+    BIND (IRI(CONCAT(STR(?record), "/additive/volume")) AS ?volume)
+    BIND (CONCAT("additive volume on injection ", ?id, ": ", STR(?gallons), " gal") AS ?label)
+  } UNION
+  {
+    # An injection's fuel gallons: the tank's fuel before it.
+    ?record a fuel_records:AdditiveInjection ;
+            fuel_records:injection ?id ;
+            fuel_records:tank ?tank ;
+            fuel_records:injectionDate ?injectionDate ;
+            fuel_records:fuelNetGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/fuel-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (CONCAT("fuel volume on injection ", ?id, ": ", STR(?gallons), " gal") AS ?label)
+    # The tank's fuel before injectionDate: its starting fuel, or the new fuel the latest injection or
+    # receipt into fuel already there made by then (rule 03).
+    OPTIONAL {
+      {
+        ?boundary a fuel_records:AdditiveInjection ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:injection ?boundaryId ;
+                  fuel_records:injectionDate ?boundaryDate .
+      } UNION {
+        ?boundary a fuel_records:Receipt ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:receipt ?boundaryId ;
+                  fuel_records:receiptDate ?boundaryDate ;
+                  fuel_records:openingNetGallons ?boundaryDateOpening .
+        FILTER (?boundaryDateOpening > 0)
+      }
+      FILTER (?boundaryDate < ?injectionDate)
+      FILTER NOT EXISTS {
+        {
+          ?later a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?laterId ;
+                 fuel_records:injectionDate ?laterDate .
+        } UNION {
+          ?later a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?laterId ;
+                 fuel_records:receiptDate ?laterDate ;
+                 fuel_records:openingNetGallons ?laterDateOpening .
+          FILTER (?laterDateOpening > 0)
+        }
+        FILTER (?laterDate < ?injectionDate && ?laterDate > ?boundaryDate)
+      }
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?fuel)
+    BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  } UNION
+  {
+    # A DD Form 2920 row's gallons: the tank's fuel on the transfer date.
+    ?record a fuel_records:AccountTransferEntry ;
+            fuel_records:transfer ?id ;
+            fuel_records:tank ?tank ;
+            fuel_records:transferDate ?transferDate ;
+            fuel_records:netGallons ?gallons .
+    ?tank fuel_records:tankNumber ?tankNumber .
+    BIND (IRI(CONCAT(STR(?record), "/net-volume")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (CONCAT("net volume on account transfer ", ?id, " for tank ", ?tankNumber, ": ", STR(?gallons), " gal") AS ?label)
+    # The tank's fuel on transferDate: its starting fuel, or the new fuel the latest injection or
+    # receipt into fuel already there made by then (rule 03).
+    OPTIONAL {
+      {
+        ?boundary a fuel_records:AdditiveInjection ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:injection ?boundaryId ;
+                  fuel_records:injectionDate ?boundaryDate .
+      } UNION {
+        ?boundary a fuel_records:Receipt ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:receipt ?boundaryId ;
+                  fuel_records:receiptDate ?boundaryDate ;
+                  fuel_records:openingNetGallons ?boundaryDateOpening .
+        FILTER (?boundaryDateOpening > 0)
+      }
+      FILTER (?boundaryDate <= ?transferDate)
+      FILTER NOT EXISTS {
+        {
+          ?later a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?laterId ;
+                 fuel_records:injectionDate ?laterDate .
+        } UNION {
+          ?later a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?laterId ;
+                 fuel_records:receiptDate ?laterDate ;
+                 fuel_records:openingNetGallons ?laterDateOpening .
+          FILTER (?laterDateOpening > 0)
+        }
+        FILTER (?laterDate <= ?transferDate && ?laterDate > ?boundaryDate)
+      }
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?fuel)
+    BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  } UNION
+  {
+    # A sample's gallons represented: the tank's fuel on the sample date.
+    ?record a fuel_records:Sample ;
+            fuel_records:sampleNumber ?sampleNumber ;
+            fuel_records:location ?tank ;
+            fuel_records:sampleDate ?sampleDate ;
+            fuel_records:gallonsRepresented ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/gallons-represented")) AS ?expression)
+    BIND (sco:netBasis AS ?basis)
+    BIND (CONCAT("gallons represented on sample ", ?sampleNumber, ": ", STR(?gallons), " gal") AS ?label)
+    # The tank's fuel on sampleDate: its starting fuel, or the new fuel the latest injection or
+    # receipt into fuel already there made by then (rule 03).
+    OPTIONAL {
+      {
+        ?boundary a fuel_records:AdditiveInjection ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:injection ?boundaryId ;
+                  fuel_records:injectionDate ?boundaryDate .
+      } UNION {
+        ?boundary a fuel_records:Receipt ;
+                  fuel_records:tank ?tank ;
+                  fuel_records:receipt ?boundaryId ;
+                  fuel_records:receiptDate ?boundaryDate ;
+                  fuel_records:openingNetGallons ?boundaryDateOpening .
+        FILTER (?boundaryDateOpening > 0)
+      }
+      FILTER (?boundaryDate <= ?sampleDate)
+      FILTER NOT EXISTS {
+        {
+          ?later a fuel_records:AdditiveInjection ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:injection ?laterId ;
+                 fuel_records:injectionDate ?laterDate .
+        } UNION {
+          ?later a fuel_records:Receipt ;
+                 fuel_records:tank ?tank ;
+                 fuel_records:receipt ?laterId ;
+                 fuel_records:receiptDate ?laterDate ;
+                 fuel_records:openingNetGallons ?laterDateOpening .
+          FILTER (?laterDateOpening > 0)
+        }
+        FILTER (?laterDate <= ?sampleDate && ?laterDate > ?boundaryDate)
+      }
+    }
+    BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?fuel)
+    BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  } UNION
+  {
+    # A tank's capacity: its volumetric capacity, as rated.
+    ?record a fuel_records:Tank ;
+            fuel_records:tankNumber ?number ;
+            fuel_records:dfsp/fuel_records:code ?dfsp ;
+            fuel_records:capacityGallons ?gallons .
+    BIND (IRI(CONCAT(STR(?record), "/capacity/value")) AS ?expression)
+    BIND (IRI(CONCAT(STR(?record), "/capacity")) AS ?capacity)
+    BIND (CONCAT("rated capacity of tank ", ?number, " at ", ?dfsp, ": ", STR(?gallons), " gal") AS ?label)
+  }
+}

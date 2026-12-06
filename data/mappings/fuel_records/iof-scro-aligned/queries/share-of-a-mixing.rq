@@ -1,0 +1,60 @@
+# How much of a portion of fuel came from each input of the mixing it was drawn from, in gallons and
+# in barrels, and which refinery lots stand behind each input?
+#
+# Starts from a portion (here the fuel sold on SA-001) and goes back by "drawn from" to the tank fuel
+# a receipt into fuel already there made (rule 08). That receipt states the gallons of each input
+# (the fuel shipped, and the fuel already in the tank, its opening gallons) and of the output (its
+# closing gallons), all net (rule 23). Each input's share is its gallons over the closing gallons;
+# the portion's gallons times that share is how much of it came from that input. Barrels use the
+# barrel's gallons per unit (sco-edit.ttl), so no 42 is written here.
+#
+# The share assumes the tank was well mixed: the records say what went in, not where in the tank it
+# went. It is one mixing deep: an input that was itself a mixture (here the fuel already in tank T3,
+# from two lots by way of tank T1) lists all its lots, without splitting its share between them.
+# Runs on data/mappings/fuel_records/iof-scro-aligned/lifted.ttl as asserted, with
+# ontology/src/sco-edit.ttl loaded alongside for the barrel.
+
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?portion ?input (SAMPLE(?share) AS ?shareOfMixing) (SAMPLE(?fromGallons) AS ?gallons)
+       (SAMPLE(?fromBarrels) AS ?barrels) (GROUP_CONCAT(DISTINCT ?lotLabel; separator=", ") AS ?lots)
+WHERE {
+  VALUES ?portionName { "fuel sold on SA-001" }
+  ?portionNode rdfs:label ?portionName ;
+               obo:BFO_0000196 ?portionVolume .               # bearer of
+  ?portionExpression iof:isMeasuredValueOfAtSomeTime ?portionVolume ;
+                     sco:onBasis sco:netBasis ;
+                     iof:hasSimpleExpressionValue ?portionGallons .
+  # The mixing: what the portion was drawn from, made by a receiving with more than one input.
+  ?portionNode sco:drawnFrom* ?mix .
+  ?receiving a iof:ReceivingProcess ;
+             iof:hasOutput ?mix ;
+             iof:hasInput ?inputNode .
+  ?record iof:describes ?receiving ;
+          obo:BFO_0000178 ?closing , ?inputExpression .      # has continuant part
+  ?mix obo:BFO_0000196 ?mixVolume .
+  ?closing iof:isMeasuredValueOfAtSomeTime ?mixVolume ;
+           iof:hasSimpleExpressionValue ?closingGallons .
+  ?inputNode obo:BFO_0000196 ?inputVolume ;
+             rdfs:label ?input .
+  ?inputExpression iof:isMeasuredValueOfAtSomeTime ?inputVolume ;
+                   sco:onBasis sco:netBasis ;
+                   iof:hasSimpleExpressionValue ?inputGallons .
+  sco:barrel sco:gallonsPerUnit ?perBarrel .
+  BIND (?portionName AS ?portion)
+  BIND (xsd:decimal(?inputGallons) / xsd:decimal(?closingGallons) AS ?ratio)
+  BIND (ROUND(?ratio * 10000) / 100 AS ?share)                # percent, two places
+  BIND (ROUND(?portionGallons * ?ratio) AS ?fromGallons)
+  BIND (ROUND(?portionGallons * ?ratio / ?perBarrel) AS ?fromBarrels)
+  # The refinery lots behind the input.
+  OPTIONAL {
+    ?inputNode (sco:drawnFrom|^iof:hasOutput/iof:hasInput)* ?lotNode .
+    ?lotNode a iof:Lot ; rdfs:label ?lotLabel .
+  }
+}
+GROUP BY ?portion ?input
+ORDER BY DESC(?shareOfMixing)
