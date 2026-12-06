@@ -8,10 +8,10 @@ import yaml
 
 from sco import graph
 
-LITERATURE_DIR = graph.ROOT / "docs" / "literature"
+LITERATURE_DIR = graph.ROOT / "literature"
 BIB_FILE = LITERATURE_DIR / "library.bib"
 NOTES = sorted((LITERATURE_DIR / "notes").glob("*.md"))
-ADR_DIR = graph.ROOT / "docs" / "adr"
+ADR_DIR = graph.ROOT / "decisions"
 
 # Known mismatches awaiting a fix in Zotero. strict=True makes the test fail once the fix lands,
 # as a reminder to delete the entry here.

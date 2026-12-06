@@ -10,13 +10,13 @@ from data import lift
 from sco import graph, iof_stack
 from sco.namespaces import DATA, IOF, OBO, SCO
 
-READING = lift.MAPPINGS_DIR / "fuel_records" / "iof-scro-aligned"
+READING = lift.STUDY_DIRS["fuel_records"] / "readings" / "iof-scro-aligned"
 FUEL = Namespace(DATA["synthetic/fuel/"])
 
 
 @pytest.fixture(scope="module")
 def source():
-    return Graph().parse(lift.MAPPINGS_DIR / "fuel_records" / "source.nt")
+    return Graph().parse(lift.records_dir("fuel_records") / "source.nt")
 
 
 @pytest.fixture(scope="module")

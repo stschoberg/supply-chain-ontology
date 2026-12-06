@@ -14,7 +14,7 @@ from sco import graph
 RESEARCH_DIR = graph.ROOT / "research"
 FINDINGS = sorted((RESEARCH_DIR / "findings").glob("F-*.md"))
 NOTEBOOKS = sorted((RESEARCH_DIR / "notebooks").glob("*.py"))
-ADR_DIR = graph.ROOT / "docs" / "adr"
+ADR_DIR = graph.ROOT / "decisions"
 
 ALLOWED = {
     "attribution": {"bfo-forced", "iof-chosen", "scro-specific", "sco-chosen"},

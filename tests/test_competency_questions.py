@@ -1,6 +1,7 @@
 """Run every CQ against every scenario that has an expected-results file for it.
 
-To add a test, write `scenarios/<name>/expected/CQ-NNN.csv`. No Python changes needed.
+To add a test, write `ontologies/sco/scenarios/<name>/expected/CQ-NNN.csv`. No Python changes
+needed.
 """
 
 import pytest

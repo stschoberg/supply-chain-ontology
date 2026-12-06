@@ -6,8 +6,8 @@ __pycache__/
 .ruff_cache/
 
 # Build outputs (CI uploads these as artifacts)
-ontology/release/*
-!ontology/release/.gitkeep
+ontologies/sco/release/*
+!ontologies/sco/release/.gitkeep
 tools/robot.jar
 
 # Raw data is fetched by scripts, not committed.
@@ -34,10 +34,6 @@ data/graph/
 
 # marimo session caches
 __marimo__/
-
-# Local working files (not part of the repo)
-/Draft ontology/
-/IOF_SCRO_Multi_Commodity_Competency_Questions_MD_Card.md
 
 # Assembled static site (built by the Pages workflow)
 site/

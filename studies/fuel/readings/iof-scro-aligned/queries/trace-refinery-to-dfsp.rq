@@ -1,0 +1,35 @@
+# Traceability: from a refinery to everything its fuel went into.
+#
+# For each lot a refinery produced, every portion of material that contains some of it, in date order:
+# the shipments drawn from it, the tank fuels they were received into, the new fuel an injection or a
+# mixing receipt made, the shipments drawn from those, and the samples and sale portions drawn from
+# any of them. A step forward is the reverse of a step back in refineries-behind-a-tank.rq: drawn
+# from, or an input of the process that made something. For each portion, the event that made it or
+# drew it: a shipment's preparation, a receipt, an injection, or a sale. A sample has none in the
+# records but its log entry.
+# Runs on studies/fuel/readings/iof-scro-aligned/lifted.ttl as asserted; no reasoner needed.
+
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sco:  <https://w3id.org/sco/>
+
+SELECT DISTINCT ?refinery ?country ?lot ?date ?event ?portion ?site
+WHERE {
+  ?refineryNode iof:agentIn ?production ; rdfs:label ?refinery .
+  ?production a iof:ManufacturingProcess ; iof:hasOutput ?lotNode .
+  ?lotNode a iof:Lot ; rdfs:label ?lot .
+  ?refinerySite iof:isSiteOf ?production .
+  OPTIONAL { ?refinerySite obo:BFO_0000171/obo:BFO_0000171/rdfs:label ?country }
+  ?portionNode (sco:drawnFrom|^iof:hasOutput/iof:hasInput)+ ?lotNode ;
+               rdfs:label ?portion .
+  OPTIONAL {
+    { ?eventNode iof:hasOutput|iof:hasSpecifiedOutput ?portionNode }
+    UNION
+    { ?eventNode a iof:SupplyingBusinessProcess ; obo:BFO_0000057 ?portionNode }
+    ?eventNode rdfs:label ?event .
+    OPTIONAL { ?eventNode iof:occursOn/iof:hasValueExpressionAtAllTimes/iof:hasDateTimeInstantValue ?date }
+    OPTIONAL { ?siteNode iof:isSiteOf ?eventNode ; rdfs:label ?site }
+  }
+}
+ORDER BY ?refinery ?lot ?date ?portion

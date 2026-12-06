@@ -16,7 +16,9 @@ from sco.namespaces import DATA, DLMS_SYNTH, IOF, PREFIXES, USAS
 FIXTURE_SNAPSHOT = graph.ROOT / "tests" / "fixtures" / "usaspending"
 ROW_CLASSES = {**lift.ROW_CLASSES, **lift.STUDY_ROW_CLASSES}
 SOURCES = sorted(ROW_CLASSES)
-MAPPINGS = sorted(m for source in SOURCES for m in (lift.MAPPINGS_DIR / source).glob("*.yml"))
+# Each table mapping, and its source (a study's are in its records/, not a folder named for it).
+SOURCE_OF = {m: source for source in SOURCES for m in lift.source_dir(source).glob("*.yml")}
+MAPPINGS = sorted(SOURCE_OF)
 
 
 @pytest.fixture(scope="module")
@@ -134,14 +136,14 @@ def test_synthetic_source_is_lifted_apart_from_real_data_and_points_into_it(tabl
 
 def test_mapping_uses_the_shared_namespaces(mapping_file):
     prefixes = yaml.safe_load(mapping_file.read_text())["prefixes"]
-    assert mapping_file.parent.name in prefixes or "usas" in prefixes
+    assert SOURCE_OF[mapping_file] in prefixes or "usas" in prefixes
     for prefix, namespace in prefixes.items():
         if prefix in PREFIXES:
             assert namespace == str(PREFIXES[prefix]), prefix
 
 
 def test_mapping_is_one_block_covering_every_column_of_its_table(mapping_file, tables):
-    if mapping_file.parent.name in lift.STUDY_ROW_CLASSES:
+    if SOURCE_OF[mapping_file] in lift.STUDY_ROW_CLASSES:
         tables = mapping_file.parent / "tables"
     with (tables / f"{mapping_file.stem}.csv").open(newline="") as fh:
         columns = set(next(csv.reader(fh)))
@@ -151,11 +153,11 @@ def test_mapping_is_one_block_covering_every_column_of_its_table(mapping_file, t
 
 @pytest.mark.parametrize("source", SOURCES)
 def test_schema_defines_exactly_the_mapped_terms(source):
-    vocabulary = Graph().parse(lift.MAPPINGS_DIR / source / "schema.ttl")
+    vocabulary = Graph().parse(lift.source_dir(source) / "schema.ttl")
     namespaces = {prefix: str(namespace) for prefix, namespace in PREFIXES.items()}
     mapped = set()
     for table in ROW_CLASSES[source]:
-        mapping = yaml.safe_load((lift.MAPPINGS_DIR / source / f"{table}.yml").read_text())
+        mapping = yaml.safe_load((lift.source_dir(source) / f"{table}.yml").read_text())
         for block in mapping["mappings"].values():
             for predicate, obj, *_ in block["po"]:
                 prefix, _, name = (obj if predicate == "a" else predicate).partition(":")
