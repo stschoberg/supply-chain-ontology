@@ -14,7 +14,7 @@ def _(mo):
     Traces BFO's influence down the pinned IOF stack (IOF `Release_202603`): BFO 2020 → IOF Core → SCRO. The
     method, and what counts as a finding, is in [the study's README](https://github.com/stschoberg/supply-chain-ontology/blob/main/studies/bfo-in-scro/README.md).
 
-    Everything here is read from `ontologies/external/iof/build/`, which `make research-build` derives from
+    Everything here is read from `ontologies/external/iof/build/`, which `make iof-build` derives from
     the pinned release with [ROBOT](https://robot.obolibrary.org): the stack classified by the HermiT reasoner,
     class and property tables, and metrics. This notebook only
     queries those outputs, with pandas and SPARQL.

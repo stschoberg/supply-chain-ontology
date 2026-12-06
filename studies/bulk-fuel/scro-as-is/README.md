@@ -1,7 +1,7 @@
 # The fuel records in SCRO, as is
 
 What IOF Core and its Supply Chain Reference Ontology (SCRO) make of the [fuel records](../README.md). Twenty
-SPARQL rules map the records into IOF terms; [lifted.ttl](lifted.ttl) is the result. Each rule says whether SCRO
+SPARQL rules map the records into IOF terms; [graph.ttl](graph.ttl) is the result. Each rule says whether SCRO
 decided the mapping or we had to, because SCRO leaves the choice open.
 
 ## The story in SCRO
@@ -26,7 +26,7 @@ change.
    identifier* as something that designates a *lot*. Each needs the other first, so a reasoner concludes neither:
    the four batches only ever come out as "traceable resource units". *Shipment*, defined by its role alone, is
    inferred. SCRO's own written definition of lot has only the role; the circle is in the OWL. Confirmed with
-   HermiT (OWL 2 DL) as well as OWL 2 RL: [lifted.ttl](lifted.ttl) opened in ROBOT with
+   HermiT (OWL 2 DL) as well as OWL 2 RL: [graph.ttl](graph.ttl) opened in ROBOT with
    `ontologies/external/iof/catalog-v001.xml`, reasoned with HermiT, infers all four shipments and no lot.
 2. **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned
    all hold only "at some time". So one node stands for T1's fuel from February to March, and the 400,000 gal
@@ -40,13 +40,13 @@ change.
 5. **Accountability attaches to the DFSP, as in the manual.** Dated role changes find the right officer on each
    day, but only as someone acting for the DFSP. SCRO has nothing for custody or accountability.
 
-[`test_lift_fuel_records_iof_scro.py`](../../../tests/test_lift_fuel_records_iof_scro.py) checks findings 1–3
+[`test_bulk_fuel_scro_as_is.py`](../../../tests/test_bulk_fuel_scro_as_is.py) checks findings 1–3
 against the output.
 
 ## How the mapping works
 
 Each `.rq` file in this directory is one **rule**: a SPARQL query that reads one kind of record and writes what it
-means in SCRO's terms. For example, [06](06-shipped-fuel-has-a-shipment-role.rq) reads a shipment document and
+means in SCRO's terms. For example, [06](rules/06-shipped-fuel-has-a-shipment-role.rq) reads a shipment document and
 writes "there is some fuel, it has a shipment role, it was moved in a transport process". Each rule's opening
 comment says why.
 
@@ -67,16 +67,16 @@ had to choose is where SCRO doesn't cover bulk fuel.
 
 | Choice | Why SCRO doesn't decide it | Rule |
 |---|---|---|
-| A tank holds **one** body of fuel, for all time | Nothing in SCRO marks when a tank's contents become different fuel | [03](03-each-tank-holds-one-inventory.rq) |
-| The DFSP storing the fuel stands in for **custody** | SCRO has no custody | [04](04-the-dfsp-stores-the-inventory.rq) |
-| A shipment under a refinery certificate is **part of** that refinery batch | Nothing relates a shipment to a lot | [07](07-shipped-fuel-is-part-of-its-refinery-lot.rq) |
-| The fuel received is the fuel shipped, though 0.15–0.28% less | No rule for when losing some fuel makes it different fuel | [08](08-receipt-puts-the-shipment-in-the-tank.rq) |
-| Fuel shipped from a tank was **part of** the tank's fuel | Same as above | [09](09-shipping-takes-fuel-from-a-tank.rq) |
-| A re-batch certificate is a **manufacturing process** | A lot must come from manufacturing, and there is no blending | [10](10-rebatching-is-a-manufacturing-process.rq) |
-| Adding an additive leaves the **same fuel** | No rule for when a change makes different fuel | [11](11-additive-injection-modifies-the-inventory.rq) |
-| A sample is **part of** the tank's fuel | SCRO has no sample | [14](14-sample-is-part-of-the-tank-fuel.rq) |
+| A tank holds **one** body of fuel, for all time | Nothing in SCRO marks when a tank's contents become different fuel | [03](rules/03-each-tank-holds-one-inventory.rq) |
+| The DFSP storing the fuel stands in for **custody** | SCRO has no custody | [04](rules/04-the-dfsp-stores-the-inventory.rq) |
+| A shipment under a refinery certificate is **part of** that refinery batch | Nothing relates a shipment to a lot | [07](rules/07-shipped-fuel-is-part-of-its-refinery-lot.rq) |
+| The fuel received is the fuel shipped, though 0.15–0.28% less | No rule for when losing some fuel makes it different fuel | [08](rules/08-receipt-puts-the-shipment-in-the-tank.rq) |
+| Fuel shipped from a tank was **part of** the tank's fuel | Same as above | [09](rules/09-shipping-takes-fuel-from-a-tank.rq) |
+| A re-batch certificate is a **manufacturing process** | A lot must come from manufacturing, and there is no blending | [10](rules/10-rebatching-is-a-manufacturing-process.rq) |
+| Adding an additive leaves the **same fuel** | No rule for when a change makes different fuel | [11](rules/11-additive-injection-modifies-the-inventory.rq) |
+| A sample is **part of** the tank's fuel | SCRO has no sample | [14](rules/14-sample-is-part-of-the-tank-fuel.rq) |
 
 No rule declares something a lot or a shipment outright. SCRO defines those, so the reasoner decides, and what it
 fails to decide is finding 1.
 
-`make lift-examples` reruns the rules and rebuilds [lifted.ttl](lifted.ttl).
+`make graphs` reruns the rules and rebuilds [graph.ttl](graph.ttl).

@@ -31,7 +31,7 @@ def frontmatter(path: Path) -> dict:
 
 
 def known_ids() -> set[str]:
-    cqs = {p.stem for p in graph.CQ_DIR.glob("CQ-*.md")}
+    cqs = {p.stem for p in graph.question_files()}
     adrs = {f"ADR-{p.name[:4]}" for p in ADR_DIR.glob("[0-9][0-9][0-9][0-9]-*.md")}
     return cqs | adrs
 
@@ -57,7 +57,7 @@ def test_note_informs_existing_cqs_and_adrs(note):
 
 
 def test_citations_in_cqs_and_adrs_are_in_bib():
-    docs = [*graph.CQ_DIR.glob("CQ-*.md"), *ADR_DIR.glob("*.md")]
+    docs = [*graph.question_files(), *ADR_DIR.glob("*.md")]
     cited = {
         (doc.name, key)
         for doc in docs

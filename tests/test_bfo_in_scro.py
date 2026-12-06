@@ -30,7 +30,7 @@ def frontmatter(path: Path) -> dict:
 
 
 def known_ids() -> set[str]:
-    cqs = {p.stem for p in graph.CQ_DIR.glob("CQ-*.md")}
+    cqs = {p.stem for p in graph.question_files()}
     adrs = {f"ADR-{p.name[:4]}" for p in ADR_DIR.glob("[0-9][0-9][0-9][0-9]-*.md")}
     return cqs | adrs
 

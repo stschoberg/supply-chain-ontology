@@ -7,12 +7,12 @@ from rdflib.compare import to_isomorphic
 from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, IOF
 
-TARGET = lift.rules("usaspending", "iof-scro")
+TARGET = lift.mapping_dir("usaspending", "iof-scro")
 
 
 @pytest.fixture(scope="module")
 def lifted():
-    return Graph().parse(TARGET / "example" / "lifted.ttl")
+    return Graph().parse(TARGET / "example" / "graph.ttl")
 
 
 @pytest.fixture(scope="module")
@@ -29,7 +29,7 @@ def test_example_is_up_to_date_with_the_rules(lifted):
     rebuilt = lift.build_example("usaspending", "iof-scro")
     # Through Turtle and back, as the committed file was, so numbers are written the same way.
     rebuilt = Graph().parse(data=rebuilt.serialize(format="turtle"), format="turtle")
-    assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make lift-examples` and commit"
+    assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make graphs` and commit"
 
 
 def test_rules_use_only_terms_the_pinned_iof_release_declares(lifted, stack):

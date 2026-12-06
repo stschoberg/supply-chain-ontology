@@ -1,4 +1,4 @@
-# Which refineries, in which countries, contributed fuel to a tank?
+# CQ-007: Which refineries, in which countries, contributed fuel to a tank?
 #
 # For each fuel the tank has held, follows where its material came from, back to refinery lots, and
 # from each lot to the refinery that produced it and the country its site is in. A step back is either
@@ -8,10 +8,10 @@
 # number of steps.
 #
 # "Contributed" means some of the lot's material went into the fuel, not that all of it came from
-# there. How much each contributed is share-of-a-mixing.rq, from the gallons (rule 23). With a
+# there. How much each contributed is CQ-009, from the gallons (rule 23). With a
 # reasoner, the same answer is materialized as sco:containsMaterialFrom (sco-edit.ttl); this query
 # needs none.
-# Runs on studies/bulk-fuel/scro-with-fixes/lifted.ttl as asserted.
+# Runs on studies/bulk-fuel/scro-with-fixes/graph.ttl as asserted.
 
 PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>

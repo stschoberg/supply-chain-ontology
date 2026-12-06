@@ -1,6 +1,5 @@
 # ADR-0005: Lifting tabular data to RDF in two layers
 
-- **Status:** Proposed
 - **Date:** 2026-10-12
 - **Deciders:**
 

@@ -1,6 +1,5 @@
 # ADR-0002: Representing time and change
 
-- **Status:** Proposed
 - **Date:** 2026-10-04 (draft decision added 2026-12-03)
 - **Deciders:**
 

@@ -1,6 +1,5 @@
 # ADR-0004: How we evaluate BFO's commitments
 
-- **Status:** Proposed
 - **Date:** 2026-10-10
 - **Deciders:**
 

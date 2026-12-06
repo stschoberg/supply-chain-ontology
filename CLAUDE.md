@@ -8,11 +8,11 @@ BFO 2020–aligned supply chain ontology. See README.md for layout and workflow.
 - `make reason`: HermiT consistency check. ROBOT runs in Docker when there's no local Java.
 - `make components`: regenerate after editing `ontologies/sco/src/templates/*.tsv`. Commit the output.
 - `uv run sco query CQ-NNN -s <scenario>`: run one CQ.
-- `make research-build`: regenerate `ontologies/external/iof/build/` after `make refresh-iof`. Commit the output.
+- `make iof-build`: regenerate `ontologies/external/iof/build/` after `make refresh-iof`. Commit the output.
 - `make lift`: lift the tables in `data/dist/` into RDF in `data/graph/` after editing `data/sources/`.
   `make dist` already includes the graph in a release.
-- `make lift-schemas`: regenerate `data/schemas/` after `make research-build` changes the IOF ontology. Commit the output.
-- `make lift-examples`: regenerate each reading's `lifted.ttl` (a released model's `example/lifted.ttl`, and the fuel
+- `make lift-schemas`: regenerate `data/schemas/` after `make iof-build` changes the IOF ontology. Commit the output.
+- `make graphs`: regenerate each reading's `graph.ttl` (a released model's `example/graph.ttl`, and the fuel
   study's mappings) and `data/sources/fuel_records/source.nt`, after editing rules, mappings, or tables. Commit the output.
 - `data/` is what was recorded: each source's tables, mappings, and schema (layer 1) in `data/sources/<source>/`.
   `studies/` is what ontologies make of it: each set of rules (layer 2) is a study's reading, in
@@ -22,7 +22,7 @@ BFO 2020–aligned supply chain ontology. See README.md for layout and workflow.
 - `dlms_synth__*` tables are a generated source: `make transform` derives them from the awards, in
   `data/transform/models/dlms_synth/`. Everything in them is invented. They are published, so every table's
   description must start with "Synthetic" and every row must have `synthetic = true`.
-- `make query-page`: assemble the data explorer (SPARQL over the fuel study, in the browser) in `site/`. Its examples
+- `make explorer`: assemble the data explorer (SPARQL over the fuel study, in the browser) in `site/`. Its examples
   are `explorer/examples/*.rq` and each reading's `cq/CQ-NNN.rq`.
 - `make data-docs`: regenerate `data/DICTIONARY.md` after editing a published dbt model's YAML. Commit the output.
 

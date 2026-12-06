@@ -1,7 +1,7 @@
 # Literature
 
 What we read, and how it bears on the ontology. Notes here are the evidence behind the
-[ADRs](../decisions/) and [competency questions](../ontologies/sco/competency-questions/).
+[ADRs](../decisions/) and [competency questions](../ontologies/sco/questions/).
 
 ## Workflow
 

@@ -1,4 +1,4 @@
-"""Load the tables `make research-build` derives from the pinned IOF release.
+"""Load the tables `make iof-build` derives from the pinned IOF release.
 
 The release is a stack: BFO → IOF Core → SCRO. This module only loads and shapes ROBOT's outputs
 into tidy DataFrames. It does no reasoning of its own, and it answers no research question:

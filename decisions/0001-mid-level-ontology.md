@@ -1,6 +1,5 @@
 # ADR-0001: Mid-level ontology between BFO and SCO
 
-- **Status:** Proposed
 - **Date:** 2026-10-04
 - **Deciders:**
 

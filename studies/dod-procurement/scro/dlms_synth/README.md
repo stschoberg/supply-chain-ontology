@@ -12,11 +12,11 @@ transport, receiving, and locations had nothing to describe.
 
 ```bash
 make lift             # data/graph/iof-scro.experimental.nt.gz, from the tables in data/dist/
-make lift-examples    # example/source.nt → example/lifted.ttl, after editing a rule
+make graphs    # example/source.nt → example/graph.ttl, after editing a rule
 ```
 
 `example/` holds the synthetic records generated for the five awards in the USAspending example, and what the rules
-make of them. `tests/test_lift_dlms_synth_iof_scro.py` fails if it is stale.
+make of them. `tests/test_dod_procurement_dlms_synth.py` fails if it is stale.
 
 ## The rules
 

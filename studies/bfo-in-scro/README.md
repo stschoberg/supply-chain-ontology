@@ -128,7 +128,7 @@ without reasoning, and [marimo](https://marimo.io) notebooks query them with pan
 
 ```
 ontologies/external/iof/*.rdf   the pinned release
-   │   make research-build     ROBOT, about a minute; outputs are committed
+   │   make iof-build     ROBOT, about a minute; outputs are committed
    ├── robot merge + reason ──► build/iof-reasoned.ttl      the stack with inferred superclasses written out
    ├── robot export ──────────► build/classes.tsv           one row per class: layer, parents, axioms, definitions
    │                            build/properties.tsv        one row per property: layer, parent, domain, range

@@ -37,9 +37,9 @@ jobs:
             (echo "::error::Run 'make components' and commit the result." && exit 1)
       - name: Research tables are up to date with the pinned IOF release
         run: |
-          make research-build
+          make iof-build
           git diff --exit-code ontologies/external/iof/build/ || \
-            (echo "::error::Run 'make research-build' and commit the result." && exit 1)
+            (echo "::error::Run 'make iof-build' and commit the result." && exit 1)
       - run: make reason
       - run: make report
       - run: make release
