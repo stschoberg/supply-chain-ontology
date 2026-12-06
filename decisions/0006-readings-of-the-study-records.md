@@ -1,6 +1,5 @@
 # ADR-0006: Reading the study records in each ontology
 
-- **Status:** Proposed
 - **Date:** 2026-11-25
 - **Deciders:**
 
@@ -19,7 +18,7 @@ Keet's Stuff Ontology, and a pattern of our own) to compare what each makes of t
 1. **Add each ontology to `MODELS`.** Reuses the release pipeline, but releases the study and makes a model of
    every ontology compared.
 2. **A reading per ontology, beside the records.** Each is a directory of rules under the study source, run by
-   `make lift-examples` over its `source.nt` into a committed `lifted.ttl`, as the mapping examples are.
+   `make graphs` over its `source.nt` into a committed `graph.ttl`, as the mapping examples are.
 3. **A separate study pipeline,** with its own registry and outputs. More machinery for four directories.
 
 ## Decision
@@ -28,7 +27,7 @@ Option 2.
 
 - **A reading** is a directory `data/sources/<study source>/<ontology>/` holding SPARQL CONSTRUCT rules, as for a
   model. `sco.lift.readings()` finds them; nothing registers them, and nothing in `MODELS` can reach them.
-- **Its output** is `lifted.ttl` in that directory, rebuilt by `make lift-examples` and committed, so a review
+- **Its output** is `graph.ttl` in that directory, rebuilt by `make graphs` and committed, so a review
   shows what each rule change does.
 - **Its competency questions** are in `cq/` in that directory, one query per question in that ontology's terms,
   with what they return in `cq/expected/`. The study's questions keep their own numbers (CQ-003 to CQ-006, from

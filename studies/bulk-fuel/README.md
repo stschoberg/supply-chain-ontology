@@ -8,9 +8,9 @@ is built on BFO through IOF Core, in two ways. This is the case study of the art
 | | |
 |---|---|
 | [The records](../../data/sources/fuel_records/) | The invented records, kept with the other data in `data/sources/fuel_records/`: 14 tables, their mappings into RDF, and [source.nt](../../data/sources/fuel_records/source.nt) |
-| [scro-as-is/](scro-as-is/README.md) | **SCRO, as is:** what SCRO alone gives, and where it runs out (the findings) |
-| [scro-with-fixes/](scro-with-fixes/README.md) | **SCRO, with modeling fixes:** how far careful modeling with the same terms gets |
-| [competency-questions.md](competency-questions.md) | The questions the study asks, as a card (CQ-003 to CQ-006 come from it) |
+| [scro-as-is/](scro-as-is/README.md) | **SCRO, as is:** what SCRO alone gives, and where it runs out (the findings). Its `rules/`, the `graph.ttl` they make, and its `queries/` |
+| [scro-with-fixes/](scro-with-fixes/README.md) | **SCRO, with modeling fixes:** how far careful modeling with the same terms gets. Laid out the same way |
+| [questions/](questions/README.md) | The competency questions the study asks, CQ-003 to CQ-009, and what each mapping answers |
 | [The explorer](https://stschoberg.github.io/supply-chain-ontology/) | Query the records and both mappings with SPARQL in your browser |
 
 The records follow DoD Manual 4140.25 (Vols. 1, 9, 12) and MIL-STD-3004D, and every row cites the section it
@@ -57,7 +57,7 @@ What the manuals show, and the records keep:
 - **Responsibility attaches to the account, not the fuel.** Officers are appointed to a DFSP, and the fuel is owned
   by the DWCF until it is sold.
 
-[`test_fuel_records.py`](../../tests/test_fuel_records.py) checks the tables agree with each other: quantities
+[`test_bulk_fuel_tables.py`](../../tests/test_bulk_fuel_tables.py) checks the tables agree with each other: quantities
 balance, keys resolve, the handover totals match the books.
 
 ## The two mappings
@@ -67,13 +67,13 @@ Two steps, as for the other sources ([ADR-0005](../../decisions/0005-two-layer-l
 1. **Records into RDF, as they are:** [`<table>.yml`](../../data/sources/fuel_records/tanks.yml) turns each row into a node, giving
    [source.nt](../../data/sources/fuel_records/source.nt). Nothing is a portion of fuel or a batch yet, because no record is one.
 2. **Into SCRO, as is:** the rules in [scro-as-is/](scro-as-is/README.md) decide what the records are about, one
-   decision per rule, each marked as SCRO's or ours. Output: [scro-as-is/lifted.ttl](scro-as-is/lifted.ttl). What
+   decision per rule, each marked as SCRO's or ours. Output: [scro-as-is/graph.ttl](scro-as-is/graph.ttl). What
    the mapping shows (no lot is ever inferred; parthood has no time; a regrade and a downgrade come out the same)
    is in [its findings](scro-as-is/README.md#findings).
 3. **Into SCRO, with modeling fixes:** the rules in [scro-with-fixes/](scro-with-fixes/README.md) read the same
    records with the same terms, with BFO and SCRO design-pattern fixes applied where those terms allow: new fuel
    after an injection, material states for a regrade or downgrade, lots asserted
    ([ADR-0007](../../decisions/0007-asserting-lots-in-the-aligned-scro-reading.md)), and DLA Energy's fuel stored
-   and sold at the DFSP. Output: [scro-with-fixes/lifted.ttl](scro-with-fixes/lifted.ttl).
+   and sold at the DFSP. Output: [scro-with-fixes/graph.ttl](scro-with-fixes/graph.ttl).
 
-`make lift-examples` rebuilds all three.
+`make graphs` rebuilds all three.

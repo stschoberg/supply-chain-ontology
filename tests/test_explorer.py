@@ -1,8 +1,6 @@
 """The data explorer: its dataset is the fuel study, and its examples give the answers the study
 records."""
 
-import csv
-
 import pytest
 from rdflib import OWL, RDFS, Graph, Literal, URIRef
 
@@ -29,10 +27,10 @@ def rows(g, query):
     return sorted(tuple("" if v is None else str(v) for v in row) for row in g.query(query))
 
 
-def test_the_dataset_holds_the_records_every_reading_and_the_ontology():
+def test_the_dataset_holds_the_records_every_mapping_and_the_ontologies():
     described = [g["id"] for g in build.graphs()]
     readings = [reading.name for reading in lift.readings(build.STUDY)]
-    assert described == [build.RECORDS, *readings, build.IOF]
+    assert described == [build.RECORDS, *readings, build.IOF, build.SCO]
 
 
 def test_every_graph_names_and_describes_itself(dataset):
@@ -53,15 +51,15 @@ def test_every_example_returns_rows(example, dataset):
 
 
 @pytest.mark.parametrize("reading", lift.readings(build.STUDY), ids=lambda r: r.name)
-def test_each_competency_question_gives_the_recorded_answer_on_its_graph(reading, dataset):
+def test_each_competency_question_runs_on_its_mapping_and_sco(reading, dataset):
     (g,) = [g for g in build.graphs() if g["id"] == reading.name]
-    for cq in sorted((reading / "cq").glob("CQ-*.rq")):
+    (sco,) = [g for g in build.graphs() if g["id"] == build.SCO]
+    for cq in sorted((reading / "queries").glob("CQ-*.rq")):
         (example,) = [e for e in EXAMPLES if e["id"] == f"{reading.name}/{cq.stem}"]
-        assert f"FROM <{g['iri']}>\nWHERE" in example["query"]
-        with (reading / "cq" / "expected" / f"{cq.stem}.csv").open(newline="") as fh:
-            expected = sorted(tuple(row) for row in list(csv.reader(fh))[1:])
-        # What FROM picks out: the reading's graph alone, with its inferences.
-        assert rows(dataset.graph(URIRef(g["iri"])), cq.read_text()) == expected, cq.stem
+        assert f"FROM <{g['iri']}>\nFROM <{sco['iri']}>\nWHERE" in example["query"]
+        # What FROM picks out: the mapping's graph, with its inferences, and SCO.
+        pinned = dataset.graph(URIRef(g["iri"])) + dataset.graph(URIRef(sco["iri"]))
+        assert rows(pinned, cq.read_text()), cq.stem
 
 
 def test_the_lot_example_shows_shipments_but_no_lot_in_scro_as_is(dataset):

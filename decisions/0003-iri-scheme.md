@@ -1,6 +1,5 @@
 # ADR-0003: IRI scheme
 
-- **Status:** Proposed
 - **Date:** 2026-10-04
 - **Deciders:**
 

@@ -18,7 +18,7 @@ def g():
 
 def test_source_graph_is_up_to_date_with_the_tables_and_mappings():
     committed = (DIR / "source.nt").read_text().splitlines()
-    assert lift.lift_study(SOURCE) == committed, "run `make lift-examples` and commit"
+    assert lift.lift_study(SOURCE) == committed, "run `make graphs` and commit"
 
 
 def test_every_node_is_synthetic_and_kept_apart(g):

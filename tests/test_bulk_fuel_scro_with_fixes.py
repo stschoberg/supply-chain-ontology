@@ -20,7 +20,7 @@ def source():
 
 @pytest.fixture(scope="module")
 def lifted():
-    return Graph().parse(READING / "lifted.ttl")
+    return Graph().parse(READING / "graph.ttl")
 
 
 @pytest.fixture(scope="module")
@@ -41,13 +41,15 @@ def members(g, cls):
 def test_lifted_is_up_to_date_with_the_rules(source, lifted):
     rebuilt = lift.build_reading("fuel_records", READING)
     rebuilt = Graph().parse(data=rebuilt.serialize(format="turtle"), format="turtle")
-    assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make lift-examples` and commit"
+    assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make graphs` and commit"
 
 
 def test_the_reading_is_found_and_never_released():
     assert READING in lift.readings("fuel_records")
     assert all(
-        READING != lift.rules(source, model) for source in lift.ROW_CLASSES for model in lift.MODELS
+        READING != lift.mapping_dir(source, model)
+        for source in lift.ROW_CLASSES
+        for model in lift.MODELS
     )
 
 
@@ -244,19 +246,20 @@ def test_the_refinery_produced_its_batches_and_shipped_them(lifted):
     assert (FUEL["activity/ZB0002/site/ship-to-role"], RDF.type, IOF.ShipToLocationRole) in lifted
 
 
-def run(query_name, with_sco=False, **replace):
+def run(cq_id, with_sco=False, **replace):
+    """One of the study's questions (studies/bulk-fuel/questions/), as this mapping asks it."""
     store = Store()
-    store.load((READING / "lifted.ttl").read_bytes(), format=RdfFormat.TURTLE)
+    store.load((READING / "graph.ttl").read_bytes(), format=RdfFormat.TURTLE)
     if with_sco:  # for the units' gallons per unit (ADR-0009)
         store.load(graph.EDIT_FILE.read_bytes(), format=RdfFormat.TURTLE)
-    query = (READING / "queries" / f"{query_name}.rq").read_text()
+    query = (READING / "queries" / f"{cq_id}.rq").read_text()
     for old, new in replace.items():
         query = query.replace(old, new)
     return [tuple(v.value if v is not None else "" for v in row) for row in store.query(query)]
 
 
 def test_fuel_can_be_traced_from_the_refinery_to_everything_it_went_into():
-    rows = run("trace-refinery-to-dfsp")
+    rows = run("CQ-008")
     reached = {}
     for refinery, country, lot, _, _, portion, _ in rows:
         reached.setdefault((refinery, country, lot), set()).add(portion)
@@ -283,7 +286,7 @@ def test_each_refinery_is_in_a_region_in_a_country(lifted):
 
 
 def test_the_refineries_behind_t3_are_in_texas_and_south_korea():
-    found = {(fuel, lot, country) for fuel, lot, _, _, country in run("refineries-behind-a-tank")}
+    found = {(fuel, lot, country) for fuel, lot, _, _, country in run("CQ-007")}
     before, after = "fuel in tank T3 at ZB0002", "fuel in tank T3 at ZB0002 after R-004"
     assert found == {
         (before, "lot RB-101", "United States"),
@@ -295,7 +298,7 @@ def test_the_refineries_behind_t3_are_in_texas_and_south_korea():
 
 
 def test_no_refinery_is_guessed_for_a_tank_with_no_recorded_delivery():
-    assert not run("refineries-behind-a-tank", **{"tank T3 at ZB0002": "tank T2 at ZA0001"})
+    assert not run("CQ-007", **{"tank T3 at ZB0002": "tank T2 at ZA0001"})
 
 
 def test_the_reasoner_traces_what_is_drawn_after_mixing_and_nothing_before(reasoned):
@@ -401,7 +404,7 @@ def test_the_fuel_sold_is_three_sevenths_korean(lifted):
     # GROUP_CONCAT joins the lots in no set order, so compare them as a set.
     rows = {
         input_: (float(share), int(gal), int(bbl), frozenset(lots.split(", ")))
-        for _, input_, share, gal, bbl, lots in run("share-of-a-mixing", with_sco=True)
+        for _, input_, share, gal, bbl, lots in run("CQ-009", with_sco=True)
     }
     assert rows == {
         "fuel shipped on ZE0600-26-F-0201-01": (42.86, 8573, 204, {"lot RB-201"}),
@@ -413,7 +416,7 @@ def test_the_fuel_sold_is_three_sevenths_korean(lifted):
 
 
 def test_lifted_imports_scro_and_the_sco_terms_it_uses(lifted):
-    # lift.declared makes lifted.ttl an ontology of its own; it uses sample and volume, so it
+    # lift.declared makes graph.ttl an ontology of its own; it uses sample and volume, so it
     # imports SCO as well as SCRO, and ontologies/external/iof/catalog-v001.xml resolves both.
     imported = {str(o) for o in lifted.objects(None, OWL.imports)}
     assert imported == {

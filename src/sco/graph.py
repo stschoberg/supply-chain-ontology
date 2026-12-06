@@ -22,7 +22,9 @@ EDIT_FILE = ONTOLOGY_DIR / "src" / "sco-edit.ttl"
 EXTERNAL_DIR = ROOT / "ontologies" / "external"
 BFO_CORE = EXTERNAL_DIR / "bfo" / "bfo-core.owl"
 COMPONENTS_DIR = ONTOLOGY_DIR / "components"
-CQ_DIR = ONTOLOGY_DIR / "competency-questions"
+# SCO's competency questions: CQ-NNN.md, the question, and CQ-NNN.rq, the query. Each scenario that
+# checks one holds its expected answer, scenarios/<scenario>/expected/CQ-NNN.csv.
+CQ_DIR = ONTOLOGY_DIR / "questions"
 SCENARIOS_DIR = ONTOLOGY_DIR / "scenarios"
 SHAPES_DIR = ONTOLOGY_DIR / "shapes"
 
@@ -98,7 +100,13 @@ def construct(g: Graph, rules_dir: Path) -> Graph:
     return Graph().parse(data="\n".join(built), format="nt")
 
 
+def question_files() -> list[Path]:
+    """Every competency question in the repository, SCO's and the studies': questions/CQ-NNN.md."""
+    return sorted([*CQ_DIR.glob("CQ-*.md"), *(ROOT / "studies").glob("*/questions/CQ-*.md")])
+
+
 def cq_ids() -> list[str]:
+    """SCO's competency questions."""
     return sorted(p.stem for p in CQ_DIR.glob("CQ-*.rq"))
 
 

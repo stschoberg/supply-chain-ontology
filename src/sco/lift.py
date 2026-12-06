@@ -2,7 +2,7 @@
 
 Usage:
   uv run python -m sco.lift [--tables data/dist] [--out data/graph]   # make lift
-  uv run python -m sco.lift --examples                                # make lift-examples
+  uv run python -m sco.lift --examples                                # make graphs
   uv run python -m sco.lift --schemas                                 # make lift-schemas
 
 The two layers of ADR-0005. Each graph is written as a pair:
@@ -23,7 +23,7 @@ The two layers of ADR-0005. Each graph is written as a pair:
 A release build (`sco.release`) does all of this on its own tables and ships the results.
 
 `--tables` is any directory holding a release's files: data/dist/ after `make dist`, or a downloaded
-release. `--examples` instead rebuilds each mapping's committed `example/lifted.ttl` from its
+release. `--examples` instead rebuilds each mapping's committed `example/graph.ttl` from its
 `example/source.nt`, and each study source's `source.nt` and readings (ADR-0006). `--schemas`
 rebuilds data/schemas/, after a model's ontology changes.
 
@@ -106,8 +106,8 @@ MODELS = {
     "iof-scro": {
         "label": "Every source in the terms of IOF Core and its Supply Chain Reference Ontology",
         "schema": graph.EXTERNAL_DIR / "iof" / "build" / "iof-reasoned.ttl",
-        # The DoD procurement study's rules into SCRO, one folder per source it covers.
-        "rules": graph.ROOT / "studies" / "dod-procurement" / "scro",
+        # The DoD procurement study's mappings into SCRO, one folder per source it covers.
+        "mappings": graph.ROOT / "studies" / "dod-procurement" / "scro",
         "experimental": True,
     },
 }
@@ -219,10 +219,15 @@ def model_schema(model: str) -> list[str]:
     return triples
 
 
+def mapping_dir(source: str, model: str) -> Path:
+    """One source's mapping into one model's terms: its README, rules/, and example/, in the study
+    the model is built from."""
+    return MODELS[model]["mappings"] / source
+
+
 def rules(source: str, model: str) -> Path:
-    """The SPARQL CONSTRUCT rules that map one source into one model's terms: the source's part of
-    the study reading the model is built from."""
-    return MODELS[model]["rules"] / source
+    """The SPARQL CONSTRUCT rules that map one source into one model's terms."""
+    return mapping_dir(source, model) / "rules"
 
 
 def sources_of(model: str) -> list[str]:
@@ -339,20 +344,20 @@ def records(g: Graph) -> Graph:
 
 def build_reading(source: str, reading: Path) -> Graph:
     """A study source's reading (ADR-0006): its rules run over the source's committed source.nt."""
-    built = graph.construct(Graph().parse(source_dir(source) / "source.nt"), reading)
+    built = graph.construct(Graph().parse(source_dir(source) / "source.nt"), reading / "rules")
     return declared(built, DATA[f"study/{source}/{reading.name}"])
 
 
 def build_example(source: str, model: str) -> Graph:
     """A mapping's example: its rules run over the example's source.nt."""
-    example = rules(source, model) / "example"
+    example = mapping_dir(source, model) / "example"
     built = graph.construct(Graph().parse(example / "source.nt"), rules(source, model))
     return declared(built, DATA[f"example/{source}/{model}"], model)
 
 
 def readings(source: str) -> list[Path]:
-    """A study source's readings (ADR-0006): each folder of SPARQL rules in its study's folder."""
-    return sorted({rule.parent for rule in STUDY_READINGS[source].glob("*/*.rq")})
+    """A study source's readings (ADR-0006): each mapping folder, with its rules/, in its study."""
+    return sorted({rule.parent.parent for rule in STUDY_READINGS[source].glob("*/rules/*.rq")})
 
 
 def write_turtle(g: Graph, path: Path) -> None:
@@ -363,18 +368,18 @@ def write_turtle(g: Graph, path: Path) -> None:
 
 
 def build_examples() -> None:
-    """Rewrite each study source's source.nt and readings, and each mapping's example/lifted.ttl."""
+    """Rewrite each study source's source.nt and readings, and each mapping's example/graph.ttl."""
     for source in sorted(STUDY_ROW_CLASSES):
         path = source_dir(source) / "source.nt"
         path.write_text("\n".join(lift_study(source)) + "\n")
         print(f"  {path.relative_to(graph.ROOT)}: {path.read_text().count(chr(10)):,} triples")
         for reading in readings(source):
-            write_turtle(build_reading(source, reading), reading / "lifted.ttl")
+            write_turtle(build_reading(source, reading), reading / "graph.ttl")
     for source in sorted(ROW_CLASSES):
         for model in MODELS:
-            example = rules(source, model) / "example"
+            example = mapping_dir(source, model) / "example"
             if example.exists():
-                write_turtle(build_example(source, model), example / "lifted.ttl")
+                write_turtle(build_example(source, model), example / "graph.ttl")
 
 
 def main(argv: list[str] | None = None) -> None:

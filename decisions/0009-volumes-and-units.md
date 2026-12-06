@@ -1,6 +1,5 @@
 # ADR-0009: Volumes and units
 
-- **Status:** Proposed
 - **Date:** 2026-12-06
 - **Deciders:**
 

@@ -53,7 +53,7 @@ a BFO 2020–aligned baseline with its own competency questions, scenario, and s
 uv sync           # Python dependencies
 make test         # every test, including each study's findings
 make reason       # OWL 2 DL consistency check with HermiT (runs in Docker if Java isn't installed)
-make query-page   # build the explorer in site/; serve it with python -m http.server -d site
+make explorer   # build the explorer in site/; serve it with python -m http.server -d site
 make help         # every target
 ```
 
@@ -69,11 +69,11 @@ make help         # every target
 ## Working on it
 
 - **SCO:** building, testing, and extending the ontology is in [its README](ontologies/sco/README.md).
-- **The bulk fuel study:** `make lift-examples` rebuilds the records' graph and each mapping's `lifted.ttl` after a table,
+- **The bulk fuel study:** `make graphs` rebuilds the records' graph and each mapping's `graph.ttl` after a table,
   mapping, or rule changes ([studies/bulk-fuel/](studies/bulk-fuel/README.md#the-two-mappings)).
 - **Data releases:** `make fetch-usaspending`, `make transform`, and `make dist` build a release of the procurement
   tables and graphs. How to use the data: [data/README.md](data/README.md). Publishing and adding a source:
   [data/ENGINEERING.md](data/ENGINEERING.md). Lifting tables into RDF: [data/sources/](data/sources/README.md).
 - **The BFO in SCRO study:** its method is in [its README](studies/bfo-in-scro/README.md); the notebook is rebuilt and
-  published on every push to `main`. `make refresh-iof` and `make research-build` update the pinned IOF release in
+  published on every push to `main`. `make refresh-iof` and `make iof-build` update the pinned IOF release in
   [ontologies/external/iof/](ontologies/external/iof/README.md) and the tables derived from it.

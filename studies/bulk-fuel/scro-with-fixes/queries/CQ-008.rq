@@ -1,13 +1,13 @@
-# Traceability: from a refinery to everything its fuel went into.
+# CQ-008: Where did each refinery's fuel go, and when?
 #
 # For each lot a refinery produced, every portion of material that contains some of it, in date order:
 # the shipments drawn from it, the tank fuels they were received into, the new fuel an injection or a
 # mixing receipt made, the shipments drawn from those, and the samples and sale portions drawn from
-# any of them. A step forward is the reverse of a step back in refineries-behind-a-tank.rq: drawn
+# any of them. A step forward is the reverse of a step back in CQ-007: drawn
 # from, or an input of the process that made something. For each portion, the event that made it or
 # drew it: a shipment's preparation, a receipt, an injection, or a sale. A sample has none in the
 # records but its log entry.
-# Runs on studies/bulk-fuel/scro-with-fixes/lifted.ttl as asserted; no reasoner needed.
+# Runs on studies/bulk-fuel/scro-with-fixes/graph.ttl as asserted; no reasoner needed.
 
 PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>

@@ -1,6 +1,5 @@
 # ADR-0007: Asserting lots in the aligned SCRO reading
 
-- **Status:** Proposed
 - **Date:** 2026-12-03
 - **Deciders:**
 

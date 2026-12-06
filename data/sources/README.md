@@ -17,7 +17,7 @@ release tables ──► layer 1: a graph per source, in its terms ──► lay
 ```bash
 make dist             # build a release in data/dist/, including the graphs of both layers
 make lift             # lift data/dist/'s tables into data/graph/: layer 1, then every layer 2 target
-make lift-examples    # regenerate each layer 2 target's example/lifted.ttl after editing its rules
+make graphs    # regenerate each layer 2 target's example/graph.ttl after editing its rules
 ```
 
 Mappings are [YARRRML](https://rml.io/yarrrml/), run by [Morph-KGC](https://morph-kgc.readthedocs.io/):
@@ -28,11 +28,11 @@ data/sources/<source>/
   schema.ttl         layer 1: the source's terms
   <table>.yml        layer 1: one mapping per published table
 studies/<study>/<model>/<source>/
-  NN-*.rq            layer 2: rules into one model's terms
-  example/           source.nt (a few real rows) and lifted.ttl (what the rules make of them)
+  rules/NN-*.rq      layer 2: rules into one model's terms
+  example/           source.nt (a few real rows) and graph.ttl (what the rules make of them)
 ```
 
-Each `lifted.ttl`, and each study reading's, is an OWL ontology of its own: it imports the model's ontology and
+Each `graph.ttl`, and each study reading's, is an OWL ontology of its own: it imports the model's ontology and
 declares every class, property, and individual it uses. Without the declarations an OWL parser reads the
 properties as annotations, and a reasoner such as HermiT infers nothing through them. With them, the file opens as
 written in Protégé or ROBOT (with `ontologies/external/iof/catalog-v001.xml` to resolve the import offline).

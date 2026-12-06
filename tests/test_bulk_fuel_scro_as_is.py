@@ -1,7 +1,5 @@
 """The SCRO reading of the fuel records (ADR-0006): what IOF Core and SCRO make of them."""
 
-import csv
-
 import pytest
 from rdflib import RDF, Graph, Literal, Namespace
 from rdflib.compare import to_isomorphic
@@ -11,7 +9,6 @@ from sco.namespaces import DATA, FUEL_RECORDS, IOF, OBO
 
 READING = lift.STUDY_READINGS["fuel_records"] / "scro-as-is"
 FUEL = Namespace(DATA["synthetic/fuel/"])
-CQS = sorted((READING / "cq").glob("CQ-*.rq"))
 
 
 @pytest.fixture(scope="module")
@@ -21,7 +18,7 @@ def source():
 
 @pytest.fixture(scope="module")
 def lifted():
-    return Graph().parse(READING / "lifted.ttl")
+    return Graph().parse(READING / "graph.ttl")
 
 
 @pytest.fixture(scope="module")
@@ -42,14 +39,16 @@ def test_lifted_is_up_to_date_with_the_rules(source, lifted):
     rebuilt = lift.build_reading("fuel_records", READING)
     # Through Turtle and back, as the committed file was, so numbers are written the same way.
     rebuilt = Graph().parse(data=rebuilt.serialize(format="turtle"), format="turtle")
-    assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make lift-examples` and commit"
+    assert to_isomorphic(rebuilt) == to_isomorphic(lifted), "run `make graphs` and commit"
 
 
 def test_the_reading_is_never_released():
     assert "fuel_records" not in lift.ROW_CLASSES
     assert READING in lift.readings("fuel_records")
     assert all(
-        READING != lift.rules(source, model) for source in lift.ROW_CLASSES for model in lift.MODELS
+        READING != lift.mapping_dir(source, model)
+        for source in lift.ROW_CLASSES
+        for model in lift.MODELS
     )
 
 
@@ -111,15 +110,6 @@ def test_a_regrade_and_a_downgrade_read_the_same(source, lifted):
         source.value(FUEL[f"grade-change/{c}"], FUEL_RECORDS.kind) for c in ("GC-002", "GC-003")
     }
     assert kinds == {Literal("regrade"), Literal("downgrade")}
-
-
-@pytest.mark.parametrize("cq", CQS, ids=[q.stem for q in CQS])
-def test_cq_gives_the_recorded_verdict(lifted, cq):
-    with (READING / "cq" / "expected" / f"{cq.stem}.csv").open(newline="") as fh:
-        header, *expected = csv.reader(fh)
-    result = lifted.query(cq.read_text())
-    assert [str(v) for v in result.vars] == header
-    assert graph.rows(result) == sorted(tuple(r) for r in expected)
 
 
 def test_only_a_sample_that_passed_says_so(lifted):

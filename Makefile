@@ -29,7 +29,7 @@ PREFIXES   := --prefix "sco: $(BASE_IRI)/" --prefix "skos: http://www.w3.org/200
 TEMPLATES  := $(wildcard $(ONT)/src/templates/*.tsv)
 COMPONENTS := $(patsubst $(ONT)/src/templates/%.tsv,$(ONT)/components/%.owl,$(TEMPLATES))
 
-.PHONY: help all test validate lint fmt components reason report release refresh-imports refresh-iof research-build clean
+.PHONY: help all test validate lint fmt components reason report release refresh-imports refresh-iof iof-build clean
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -116,7 +116,7 @@ IOF_PREFIXES := --prefix "iof: https://spec.industrialontologies.org/ontology/co
                 --prefix "iof-av: https://spec.industrialontologies.org/ontology/annotation/"
 IOF_ANNOTATIONS := iof-av:naturalLanguageDefinition|iof-av:firstOrderLogicDefinition|iof-av:firstOrderLogicAxiom
 
-research-build: | $(ROBOT_JAR) ## Derive the research tables from the pinned IOF release with ROBOT
+iof-build: | $(ROBOT_JAR) ## Derive the IOF tables and reasoned stack from the pinned release with ROBOT
 	rm -rf $(IOF_BUILD) && mkdir -p $(IOF_BUILD)
 	@# The stack merged and classified by HermiT: inferred superclasses are written out as axioms.
 	$(ROBOT) merge --catalog $(IOF_DIR)/catalog-v001.xml --input $(IOF_DIR)/SupplyChain.rdf \

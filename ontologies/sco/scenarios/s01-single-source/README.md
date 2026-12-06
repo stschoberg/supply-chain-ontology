@@ -12,8 +12,8 @@ A minimal, hand-written scenario that exercises the build and test pipeline end 
 
 | CQ | Expectation |
 |----|-------------|
-| [CQ-001](../../competency-questions/CQ-001.md) | Acme, Beta, and Gamma are *inferred* to be suppliers; Delta is not. |
-| [CQ-002](../../competency-questions/CQ-002.md) | Magnet lot 1 is single-sourced; bearing lot 1 is not. |
+| [CQ-001](../../questions/CQ-001.md) | Acme, Beta, and Gamma are *inferred* to be suppliers; Delta is not. |
+| [CQ-002](../../questions/CQ-002.md) | Magnet lot 1 is single-sourced; bearing lot 1 is not. |
 
 Expected results live in `expected/CQ-NNN.csv`. The test suite runs every CQ that has an
 expected-results file against this scenario's reasoned graph.

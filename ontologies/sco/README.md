@@ -11,7 +11,7 @@ published IOF stack the studies examine. The fuel study also uses a few of its t
 | [components/](components/) | OWL generated from the templates. Committed so Python tooling works without Java. |
 | [../external/bfo/](../external/bfo/) | BFO 2020 core, which SCO imports, pinned with the other external ontologies. |
 | [catalog-v001.xml](catalog-v001.xml) | Maps import IRIs to local files, for Protégé and ROBOT. |
-| [competency-questions/](competency-questions/) | `CQ-NNN.md` (the question and why it matters) and `CQ-NNN.rq` (the SPARQL that answers it). |
+| [questions/](questions/) | `CQ-NNN.md` (the question and why it matters) and `CQ-NNN.rq` (the SPARQL that answers it). |
 | [scenarios/](scenarios/) | Hand-written instance data (ABox), one folder per scenario, with each CQ's expected results. |
 | [shapes/](shapes/) | SHACL shapes: closed-world data-quality checks. |
 | [modeling-patterns.md](modeling-patterns.md) | Patterns we reuse, such as roles instead of subclasses. |
@@ -38,7 +38,7 @@ make help                        # all targets
 
 ## Adding to the ontology
 
-1. **Add a competency question:** write `competency-questions/CQ-NNN.md` and `CQ-NNN.rq`.
+1. **Add a competency question:** write `questions/CQ-NNN.md` and `CQ-NNN.rq`.
 2. **Extend the ontology** to support it: `sco-edit.ttl` or a template. Every class needs a label and a
    `skos:definition`, and must be rooted in BFO.
 3. **Add or extend a scenario,** with expected results in `scenarios/<name>/expected/CQ-NNN.csv`.

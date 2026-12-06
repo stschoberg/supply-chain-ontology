@@ -16,7 +16,7 @@ The dataset is the fuel study (ADR-0006), built from what is committed, so the p
 release. It is one file, and a query runs over all of it unless it says otherwise, but each part
 keeps its own named graph: the records in their own terms, one graph per reading, and the IOF
 ontology. The readings name the same records with the same IRIs, so a query that compares them
-says which is which with GRAPH. A reading's graph holds its lifted.ttl and everything OWL 2 RL
+says which is which with GRAPH. A reading's graph holds its graph.ttl and everything OWL 2 RL
 infers about the records with the IOF ontology, such as which fuel is a shipment.
 
 Examples come from two places. The queries in examples/<NN-slug>.rq run over the whole dataset.
@@ -65,7 +65,7 @@ VENDOR = {
         "085b94556b97f9928981bdedb6848fd11ad4d8d950e821f0d698c58ca538fc55",
     ),
 }
-RECORDS, IOF = "records", "iof"
+RECORDS, IOF, SCO = "records", "iof", "sco"
 # How the page names each graph for a visitor, who won't know what a reading is.
 # A reading not listed here is named by its README's heading.
 NAMES = {
@@ -83,6 +83,11 @@ NAMES = {
         "The same records and terms, with BFO and SCRO design patterns applied where they help: "
         "lots asserted, new fuel after an injection, states for a regrade.",
     ),
+    SCO: (
+        "SCO, our ontology",
+        "Our own BFO-aligned ontology. The fixes mapping uses a few of its terms: sample, volume, "
+        "and units such as the barrel.",
+    ),
     IOF: (
         "The IOF ontology",
         "IOF Core and SCRO, release 202603, with BFO 2020: the classes and properties the mappings "
@@ -98,10 +103,11 @@ def named(graph_id: str, readme: Path | None = None) -> tuple[str, str]:
 
 
 def graphs() -> list[dict]:
-    """The dataset's named graphs: the records, each reading, and the IOF ontology."""
+    """The dataset's named graphs: the records, each mapping, and the ontologies they use."""
     found = [{"id": RECORDS, "path": RECORDS_DIR}]
     found += [{"id": reading.name, "path": reading} for reading in lift.readings(STUDY)]
     found.append({"id": IOF, "path": iof_stack.IOF_DIR})
+    found.append({"id": SCO, "path": graph.ONTOLOGY_DIR})
     for g in found:
         g["label"], g["description"] = named(g["id"], g["path"] / "README.md")
         g["iri"] = str(DATA[f"study/{STUDY}/{g['id']}"])
@@ -119,9 +125,10 @@ def parse(path: Path) -> tuple[str, str, str]:
     return title, " ".join(line for line in lines[ends + 1 :] if line), query.strip() + "\n"
 
 
-def pinned(query: str, iri: str) -> str:
-    """A query that reads only one named graph: FROM it, before the WHERE."""
-    pinned_query, count = re.subn(r"^WHERE\b", f"FROM <{iri}>\nWHERE", query, count=1, flags=re.M)
+def pinned(query: str, *iris: str) -> str:
+    """A query that reads only the named graphs given: FROM each, before the WHERE."""
+    froms = "".join(f"FROM <{iri}>\n" for iri in iris)
+    pinned_query, count = re.subn(r"^WHERE\b", f"{froms}WHERE", query, count=1, flags=re.M)
     if not count:
         raise SystemExit("error: a competency question needs its WHERE at the start of a line")
     return pinned_query
@@ -135,9 +142,11 @@ def examples() -> list[dict]:
         found.append(
             {"id": path.stem, "group": "Explore", "title": title, "note": note, "query": query}
         )
+    # Each mapping's queries for the study's questions, <mapping>/queries/CQ-NNN.rq. Each runs over
+    # its mapping, with SCO for the units some use (ADR-0009).
+    sco_iri = next(g["iri"] for g in graphs() if g["id"] == SCO)
     for g in graphs():
-        cqs = sorted((graph.ROOT / g["link"] / "cq").glob("CQ-*.rq"))
-        for path in cqs:
+        for path in sorted((graph.ROOT / g["link"] / "queries").glob("CQ-*.rq")):
             title, note, query = parse(path)
             found.append(
                 {
@@ -145,7 +154,7 @@ def examples() -> list[dict]:
                     "group": f"Competency questions ({g['label']})",
                     "title": title,
                     "note": note,
-                    "query": pinned(query, g["iri"]),
+                    "query": pinned(query, g["iri"], sco_iri),
                 }
             )
     return found
@@ -157,7 +166,9 @@ def content(g: dict, stack: Graph) -> Graph:
         return Graph().parse(RECORDS_DIR / "source.nt").parse(RECORDS_DIR / "schema.ttl")
     if g["id"] == IOF:
         return stack
-    lifted = Graph().parse(graph.ROOT / g["link"] / "lifted.ttl")
+    if g["id"] == SCO:
+        return Graph().parse(graph.EDIT_FILE)
+    lifted = Graph().parse(graph.ROOT / g["link"] / "graph.ttl")
     # What OWL 2 RL infers about the records. Reflexive sameAs and owl:Thing hold of everything, and
     # membership in an anonymous class expression of the ontology names nothing a query can use.
     inferred = graph.reason(stack + lifted)

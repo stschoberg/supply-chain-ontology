@@ -11,14 +11,14 @@ includes the resulting graph as `iof-scro.experimental.nt.gz`, named that way be
 
 ```bash
 make lift             # data/graph/iof-scro.experimental.nt.gz, from the tables in data/dist/
-make lift-examples    # example/source.nt → example/lifted.ttl, after editing a rule
+make graphs    # example/source.nt → example/graph.ttl, after editing a rule
 ```
 
 | Path | What it is |
 |---|---|
-| `NN-*.rq` | One SPARQL CONSTRUCT rule per modeling decision. Each reads only the source graph. |
+| `rules/NN-*.rq` | One SPARQL CONSTRUCT rule per modeling decision. Each reads only the source graph. |
 | `example/source.nt` | Five awards and their eight entities, cut from release `data-2026-10-12`'s graph. |
-| `example/lifted.ttl` | What the rules make of them. `tests/test_lift_iof_scro.py` fails if it is stale. |
+| `example/graph.ttl` | What the rules make of them. `tests/test_dod_procurement_usaspending.py` fails if it is stale. |
 
 The example: a sole-source award, one with an NSN, an order under a parent contract, one to Canadian Commercial
 Corporation (an agent, not a manufacturer), and a fully competed one.

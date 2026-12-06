@@ -1,4 +1,6 @@
-# Competency Questions: Tracing Multiple Commodities
+# Question bank: tracing multiple commodities
+
+By Sam Eskew. The study's own competency questions, CQ-003 to CQ-009, are drawn from it; see [README.md](../README.md).
 
 | Field | Value |
 | --- | --- |
