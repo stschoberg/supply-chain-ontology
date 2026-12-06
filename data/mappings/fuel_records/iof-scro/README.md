@@ -24,8 +24,9 @@ change.
 1. **SCRO never recognizes a lot.** SCRO defines a *lot* as something designated by a *lot identifier*, and a *lot
    identifier* as something that designates a *lot*. Each needs the other first, so a reasoner concludes neither:
    the three batches only ever come out as "traceable resource units". *Shipment*, defined by its role alone, is
-   inferred. SCRO's own written definition of lot has only the role; the circle is in the OWL. (Checked with OWL 2
-   RL; to confirm with HermiT.)
+   inferred. SCRO's own written definition of lot has only the role; the circle is in the OWL. Confirmed with
+   HermiT (OWL 2 DL) as well as OWL 2 RL: [lifted.ttl](lifted.ttl) opened in ROBOT with
+   `research/reference/iof-scro/catalog-v001.xml`, reasoned with HermiT, infers all three shipments and no lot.
 2. **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned
    all hold only "at some time". So one node stands for T1's fuel from February to March, and the 400,000 gal
    shipped out and the 79,603 gal left behind are both parts of it. Only processes have dates. This comes from
