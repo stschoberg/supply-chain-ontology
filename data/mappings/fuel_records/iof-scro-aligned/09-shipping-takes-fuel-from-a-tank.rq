@@ -1,0 +1,64 @@
+# Fuel shipped from a tank was part of that tank's fuel.
+#
+# Ours. Part of at some time, with no time: the 400,000 gal of PB-7790 and the 79,603 gal left in
+# T1 are both parts of the one node for T1's fuel.
+#
+# Aligned: the tank's fuel is the fuel in it on the record's date (rule 03), not one node for all
+# time.
+#
+# Aligned: it is also drawn from (SCO) the tank's fuel: taken out of it, so its material came from it.
+# Part of can't say that, because a shipment is also part of the tank it goes into (rule 08).
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?fuel obo:BFO_0000176 ?tankFuel ;              # continuant part of at some time
+        sco:drawnFrom ?tankFuel .
+}
+WHERE {
+  ?shipment a fuel_records:Shipment ;
+            fuel_records:batchOrCargo ?any ;
+            fuel_records:shipFromTank ?tank ;
+            fuel_records:shipDate ?shipDate .
+  BIND (IRI(CONCAT(STR(?shipment), "/fuel")) AS ?fuel)
+  # The tank's fuel on shipDate: its starting fuel, or the new fuel the latest injection or
+  # receipt into fuel already there made by then (rule 03).
+  OPTIONAL {
+    {
+      ?boundary a fuel_records:AdditiveInjection ;
+                fuel_records:tank ?tank ;
+                fuel_records:injection ?boundaryId ;
+                fuel_records:injectionDate ?boundaryDate .
+    } UNION {
+      ?boundary a fuel_records:Receipt ;
+                fuel_records:tank ?tank ;
+                fuel_records:receipt ?boundaryId ;
+                fuel_records:receiptDate ?boundaryDate ;
+                fuel_records:openingNetGallons ?boundaryDateOpening .
+      FILTER (?boundaryDateOpening > 0)
+    }
+    FILTER (?boundaryDate <= ?shipDate)
+    FILTER NOT EXISTS {
+      {
+        ?later a fuel_records:AdditiveInjection ;
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?laterId ;
+               fuel_records:injectionDate ?laterDate .
+      } UNION {
+        ?later a fuel_records:Receipt ;
+               fuel_records:tank ?tank ;
+               fuel_records:receipt ?laterId ;
+               fuel_records:receiptDate ?laterDate ;
+               fuel_records:openingNetGallons ?laterDateOpening .
+        FILTER (?laterDateOpening > 0)
+      }
+      FILTER (?laterDate <= ?shipDate && ?laterDate > ?boundaryDate)
+    }
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", IF(BOUND(?boundaryId), CONCAT("/", ENCODE_FOR_URI(?boundaryId)), ""))) AS ?tankFuel)
+}

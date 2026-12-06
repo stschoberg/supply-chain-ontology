@@ -64,10 +64,20 @@
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZL0001> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Activity> .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/code> "ZR0001" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/country> "United States" .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/follows> "MIL-STD-3004D §3.1.94" .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/kind> "refinery" .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/name> "Refinery R1" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/region> "Texas" .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Activity> .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/code> "ZR0002" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/country> "South Korea" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/follows> "MIL-STD-3004D §3.1.94" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/kind> "refinery" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/name> "Refinery R2" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/region> "Ulsan" .
+<https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZU0101> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Activity> .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZU0101> <https://w3id.org/sco/source/fuel_records/code> "ZU0101" .
 <https://w3id.org/sco/data/synthetic/fuel/activity/ZU0101> <https://w3id.org/sco/source/fuel_records/follows> "DoDM 4140.25 Vol. 1 G.2" .
@@ -120,6 +130,14 @@
 <https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-102> <https://w3id.org/sco/source/fuel_records/issuer> <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0001> .
 <https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-102> <https://w3id.org/sco/source/fuel_records/kind> "refinery certificate of quality" .
 <https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-102> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Certificate> .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/batchNumber> "RB-201" .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/certificateNumber> "RCQ-RB-201" .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/follows> "MIL-STD-3004D §3.1.9-10; §3.1.94" .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/issueDate> "2026-02-08"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/issuer> <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/kind> "refinery certificate of quality" .
+<https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/sco/data/synthetic/fuel/grade-change/GC-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/GradeChange> .
 <https://w3id.org/sco/data/synthetic/fuel/grade-change/GC-001> <https://w3id.org/sco/source/fuel_records/approvedBy> <https://w3id.org/sco/data/synthetic/fuel/activity/ZE0001> .
 <https://w3id.org/sco/data/synthetic/fuel/grade-change/GC-001> <https://w3id.org/sco/source/fuel_records/change> "GC-001" .
@@ -281,14 +299,24 @@
 <https://w3id.org/sco/data/synthetic/fuel/ledger/L-012> <https://w3id.org/sco/source/fuel_records/type> "receipt" .
 <https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/LedgerEntry> .
 <https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/dfsp> <https://w3id.org/sco/data/synthetic/fuel/activity/ZB0002> .
-<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/document> "SA-001" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/document> "ZE0600-26-F-0201-01" .
 <https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/entry> "L-013" .
-<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/follows> "DoDM 4140.25 Vol. 9 G.2" .
-<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/gallons> "20000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/follows> "DoDM 4140.25 Vol. 9 §4.1; G.2" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/gallons> "299250"^^<http://www.w3.org/2001/XMLSchema#integer> .
 <https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/grade> "JP8" .
 <https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/transactionDate> "2026-03-20"^^<http://www.w3.org/2001/XMLSchema#date> .
-<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/type> "sale" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/transactionDate> "2026-02-25"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-013> <https://w3id.org/sco/source/fuel_records/type> "receipt" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/LedgerEntry> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/dfsp> <https://w3id.org/sco/data/synthetic/fuel/activity/ZB0002> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/document> "SA-001" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/entry> "L-014" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/follows> "DoDM 4140.25 Vol. 9 G.2" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/gallons> "20000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/grade> "JP8" .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/transactionDate> "2026-03-20"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sco/data/synthetic/fuel/ledger/L-014> <https://w3id.org/sco/source/fuel_records/type> "sale" .
 <https://w3id.org/sco/data/synthetic/fuel/person/P-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Appointment> .
 <https://w3id.org/sco/data/synthetic/fuel/person/P-001> <https://w3id.org/sco/source/fuel_records/dfsp> <https://w3id.org/sco/data/synthetic/fuel/activity/ZA0001> .
 <https://w3id.org/sco/data/synthetic/fuel/person/P-001> <https://w3id.org/sco/source/fuel_records/endDate> "2026-03-15"^^<http://www.w3.org/2001/XMLSchema#date> .
@@ -370,6 +398,22 @@
 <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003> <https://w3id.org/sco/source/fuel_records/tank> <https://w3id.org/sco/data/synthetic/fuel/tank/ZB0002/T3> .
 <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003> <https://w3id.org/sco/source/fuel_records/temperatureF> "66"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/sco/data/synthetic/fuel/receipt/R-003> <https://w3id.org/sco/source/fuel_records/variancePct> "-0.275"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Receipt> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/apiGravity> "42.3"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/closingNetGallons> "698150"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/determinationMethod> "receipt tank gauge" .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/dfsp> <https://w3id.org/sco/data/synthetic/fuel/activity/ZB0002> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/follows> "DoDM 4140.25 Vol. 12 §5.3.k(6); Appendix 5A" .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/grossGallons> "301057"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/netGallons> "299250"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/openingNetGallons> "398900"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/receipt> "R-004" .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/receiptDate> "2026-02-25"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/shipment> <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/tank> <https://w3id.org/sco/data/synthetic/fuel/tank/ZB0002/T3> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/temperatureF> "72"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/sco/data/synthetic/fuel/receipt/R-004> <https://w3id.org/sco/source/fuel_records/variancePct> "-0.25"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Sale> .
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001> <https://w3id.org/sco/source/fuel_records/customer> <https://w3id.org/sco/data/synthetic/fuel/activity/ZU0101> .
 <https://w3id.org/sco/data/synthetic/fuel/sale/SA-001> <https://w3id.org/sco/source/fuel_records/dfsp> <https://w3id.org/sco/data/synthetic/fuel/activity/ZB0002> .
@@ -498,6 +542,24 @@
 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01> <https://w3id.org/sco/source/fuel_records/shipTo> <https://w3id.org/sco/data/synthetic/fuel/activity/ZA0001> .
 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 <https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0102-01> <https://w3id.org/sco/source/fuel_records/temperatureF> "70"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Shipment> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/apiGravity> "42.3"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/batchOrCargo> "CG-2607" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/certificate> <https://w3id.org/sco/data/synthetic/fuel/certificate/RCQ-RB-201> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/determinationMethod> "shore tank gauge" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/documentNumber> "ZE0600-26-F-0201-01" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/follows> "DoDM 4140.25 Vol. 12 §6.3.g; MIL-STD-3004D §5.1.1.2" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/form> "DD Form 250-1" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/grade> "JP8" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/grossGallons> "303030"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/mode> "tanker" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/netGallons> "300000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/orderNumber> "ZE0600-26-F-0201" .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/shipDate> "2026-02-10"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/shipFrom> <https://w3id.org/sco/data/synthetic/fuel/activity/ZR0002> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/shipTo> <https://w3id.org/sco/data/synthetic/fuel/activity/ZB0002> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<https://w3id.org/sco/data/synthetic/fuel/shipment/ZE0600-26-F-0201-01> <https://w3id.org/sco/source/fuel_records/temperatureF> "80"^^<http://www.w3.org/2001/XMLSchema#decimal> .
 <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sco/source/fuel_records/Tank> .
 <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1> <https://w3id.org/sco/source/fuel_records/capacityGallons> "1000000"^^<http://www.w3.org/2001/XMLSchema#integer> .
 <https://w3id.org/sco/data/synthetic/fuel/tank/ZA0001/T1> <https://w3id.org/sco/source/fuel_records/dfsp> <https://w3id.org/sco/data/synthetic/fuel/activity/ZA0001> .

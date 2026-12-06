@@ -8,12 +8,13 @@ values and events are made up: the DoD's fuel systems are not public. Never in a
 
 ## The story
 
-Nine events at two fuel support points (DFSPs), February–March 2026, built so each traceability case occurs once.
+Ten events at two fuel support points (DFSPs), February–March 2026, built so each traceability case occurs once.
+The fuel comes from two refineries: R1 in Texas and R2 in Ulsan, South Korea.
 Quantities are net gallons.
 
 | # | Date | Event | Case |
 |---|---|---|---|
-| 1 | Feb 2–4 | Refinery batch RB-101 of Jet A arrives at ZA0001 by barge and goes into tank T1 (199,640 gal). | mixing |
+| 1 | Feb 2–4 | Refinery batch RB-101 of Jet A, from R1 in Texas, arrives at ZA0001 by barge and goes into tank T1 (199,640 gal). | mixing |
 | 2 | Feb 5–6 | Batch RB-102 arrives by pipeline into the same tank (279,580 gal). Nothing records that the two are now mixed. | mixing |
 | 3 | Feb 9 | 383 gal of additive (FSII) is injected into T1, which turns Jet A into JP-8. | grade change |
 | 4 | Feb 10 | Sample S-2026-0041, standing for all 479,603 gal in T1, passes its test. | sampling |
@@ -22,8 +23,10 @@ Quantities are net gallons.
 | 7 | Mar 5–12 | T4's JP-5 fails its flash point test and is **downgraded** to JP-8. | grade change |
 | 8 | Mar 15 | ZA0001's responsible officer hands the account to a successor (DD Form 2920). No fuel moves. | accountability |
 | 9 | Mar 20 | 20,000 gal from T3 is sold to a unit. Ownership passes from the DWCF. | ownership |
+| 10 | Feb 10–25 | Batch RB-201 of JP-8, from R2 in South Korea, arrives at ZB0002 by tanker and goes into T3 (299,250 gal), on top of the fuel from ZA0001. Nothing records that T3 now holds fuel from two countries. | mixing across sources |
 
-Events 6 and 7 are the same change on paper, JP-5 to JP-8; only the sample results tell them apart.
+Events 6 and 7 are the same change on paper, JP-5 to JP-8; only the sample results tell them apart. Event 10 was
+added later, so it is numbered out of date order; the sale in event 9 comes after it.
 
 ## The data
 
@@ -56,5 +59,10 @@ Two steps, as for the other sources ([ADR-0005](../../../docs/adr/0005-two-layer
    decision per rule, each marked as SCRO's or ours. Output: [iof-scro/lifted.ttl](iof-scro/lifted.ttl). What
    the mapping shows (no lot is ever inferred; parthood has no time; a regrade and a downgrade come out the same)
    is in the [SCRO reading](iof-scro/README.md).
+3. **Into IOF Core and SCRO, aligned:** the rules in [iof-scro-aligned/](iof-scro-aligned/README.md) read the same
+   records with the same terms, with BFO and SCRO design-pattern fixes applied where those terms allow: new fuel
+   after an injection, material states for a regrade or downgrade, lots asserted
+   ([ADR-0007](../../../docs/adr/0007-asserting-lots-in-the-aligned-scro-reading.md)), and DLA Energy's fuel stored
+   and sold at the DFSP. Output: [iof-scro-aligned/lifted.ttl](iof-scro-aligned/lifted.ttl).
 
-`make lift-examples` rebuilds both.
+`make lift-examples` rebuilds all three.

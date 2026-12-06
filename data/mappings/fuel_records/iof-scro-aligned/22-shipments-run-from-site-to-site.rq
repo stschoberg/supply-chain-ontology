@@ -1,0 +1,99 @@
+# Where fuel comes from and goes to, in SCRO's terms:
+#
+# - A refinery batch is the output of a manufacturing process (SCRO) at the refinery's site, with the
+#   refinery as its agent. SCRO's lot role already requires its bearer to have taken part in some
+#   manufacturing process (rule 05); this names it, and its producer: the refinery that issued the
+#   batch's certificate of quality.
+# - Each shipment is made in a shipment preparation process (SCRO), with the shipped fuel as its
+#   specified output and the shipping activity as its agent, at the shipping activity's site. SCRO's
+#   shipment role already requires its bearer to be the output of one (rule 06).
+# - The shipping site has a ship-from location role and the receiving site a ship-to location role
+#   (SCRO). SCRO defines a ship-from location as a site with that role that is the site of a shipment
+#   preparation, and a ship-to location as one that is the site of a receiving process (rule 21).
+#
+# - Where the records say where an activity is, its site is located in (BFO) a geospatial site for its
+#   region, located in one for its country. IOF and SCRO have no country or region; a country is a
+#   geospatial site like any other, so the refinery's country can be found by following located in.
+#
+# Aligned, ours: the SCRO reading left the refinery unconnected. The records name it as the issuer of
+# each refinery certificate and as the ship-from activity of each delivery. Neither the production
+# process nor the preparation is dated, except a preparation by its shipment's ship date (rule 18).
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?production a iof:ManufacturingProcess ;
+              rdfs:label ?productionLabel ;
+              iof:hasOutput ?lot .
+  ?refinery iof:agentIn ?production .
+  ?siteOfProduction iof:isSiteOf ?production .
+  ?preparation a iof:ShipmentPreparationProcess ;
+               rdfs:label ?preparationLabel ;
+               obo:BFO_0000057 ?fuel ;             # has participant
+               iof:hasSpecifiedOutput ?fuel .
+  ?shipper iof:agentIn ?preparation .
+  ?from a iof:GeospatialSite ;
+        rdfs:label ?fromLabel ;
+        iof:isSiteOf ?preparation ;
+        iof:hasRole ?fromRole .
+  ?fromRole a iof:ShipFromLocationRole ;
+            rdfs:label ?fromRoleLabel .
+  ?to a iof:GeospatialSite ;
+      rdfs:label ?toLabel ;
+      iof:hasRole ?toRole .
+  ?toRole a iof:ShipToLocationRole ;
+          rdfs:label ?toRoleLabel .
+  ?site a iof:GeospatialSite ;
+        rdfs:label ?siteLabel ;
+        obo:BFO_0000171 ?region .                # located in
+  ?region a iof:GeospatialSite ;
+          rdfs:label ?regionLabel ;
+          obo:BFO_0000171 ?country .             # located in
+  ?country a iof:GeospatialSite ;
+           rdfs:label ?countryName .
+}
+WHERE {
+  {
+    ?certificate a fuel_records:Certificate ;
+                 fuel_records:batchNumber ?batch ;
+                 fuel_records:issuer ?refinery .
+    ?refinery fuel_records:kind "refinery" ;
+              fuel_records:name ?refineryName .
+    BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/lot/", ENCODE_FOR_URI(?batch))) AS ?lot)
+    BIND (IRI(CONCAT(STR(?lot), "/production")) AS ?production)
+    BIND (IRI(CONCAT(STR(?refinery), "/site")) AS ?siteOfProduction)
+    BIND (CONCAT("production of lot ", ?batch, " at ", ?refineryName) AS ?productionLabel)
+  } UNION {
+    ?shipment a fuel_records:Shipment ;
+              fuel_records:documentNumber ?documentNumber ;
+              fuel_records:batchOrCargo ?any ;
+              fuel_records:shipFrom ?shipper ;
+              fuel_records:shipTo ?receiver .
+    ?shipper fuel_records:name ?shipperName ; fuel_records:code ?shipperCode .
+    ?receiver fuel_records:name ?receiverName ; fuel_records:code ?receiverCode .
+    BIND (IRI(CONCAT(STR(?shipment), "/fuel")) AS ?fuel)
+    BIND (IRI(CONCAT(STR(?shipment), "/preparation")) AS ?preparation)
+    BIND (IRI(CONCAT(STR(?shipper), "/site")) AS ?from)
+    BIND (IRI(CONCAT(STR(?receiver), "/site")) AS ?to)
+    BIND (IRI(CONCAT(STR(?from), "/ship-from-role")) AS ?fromRole)
+    BIND (IRI(CONCAT(STR(?to), "/ship-to-role")) AS ?toRole)
+    BIND (CONCAT("preparation of shipment ", ?documentNumber) AS ?preparationLabel)
+    BIND (CONCAT(?shipperName, " site") AS ?fromLabel)
+    BIND (CONCAT(?receiverName, " site") AS ?toLabel)
+    BIND (CONCAT("ship-from location role of the ", ?shipperCode, " site") AS ?fromRoleLabel)
+    BIND (CONCAT("ship-to location role of the ", ?receiverCode, " site") AS ?toRoleLabel)
+  } UNION {
+    ?activity fuel_records:name ?activityName ;
+              fuel_records:region ?regionName ;
+              fuel_records:country ?countryName .
+    BIND (IRI(CONCAT(STR(?activity), "/site")) AS ?site)
+    BIND (IRI(CONCAT("https://w3id.org/sco/data/synthetic/fuel/place/", ENCODE_FOR_URI(?countryName))) AS ?country)
+    BIND (IRI(CONCAT(STR(?country), "/", ENCODE_FOR_URI(?regionName))) AS ?region)
+    BIND (CONCAT(?activityName, " site") AS ?siteLabel)
+    BIND (CONCAT(?regionName, ", ", ?countryName) AS ?regionLabel)
+  }
+}

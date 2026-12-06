@@ -1,0 +1,91 @@
+# A tank is an object (BFO) with a function (BFO) to contain material: a material containment
+# capability (Core), which Core then defines as a material containment function. The space inside
+# the tank is a site (BFO), located in the tank, and the tank's fuel is located in that site.
+#
+# The fuel in a tank is a material entity (BFO) with an industrial inventory role (SCRO). It stays
+# the same fuel while it gains and loses parts (receipts, shipments, samples, sales), but an
+# additive injection makes new fuel (ADR-0002, proposed): the fuel before goes into the injection
+# and new fuel comes out (rule 11). So does a receipt into a tank that already holds fuel, which mixes
+# the two (rule 08). So a tank holds its starting fuel, `tank/{dfsp}/{tank}/fuel`, and then one new
+# fuel per injection or mixing receipt, `tank/{dfsp}/{tank}/fuel/{injection or receipt}`.
+#
+# The fuel is DLA Energy's product, held to be supplied (rules 04, 16), so it also has a material
+# product role (Core). With both roles the reasoner infers it to be a material product and an
+# industrial inventory (SCRO); with the inventory role alone it infers neither.
+#
+# Aligned, ours: each portion of fuel bears a volume (SCO), and each tank a volumetric capacity
+# (SCO), so rule 23 can say how many gallons they are and hold (ADR-0009).
+#
+# Aligned, ours: the interior site, the product role, and portions bounded by injections. Container is not asserted:
+# Core defines it, and its definition also needs a designed function, which no record supplies.
+
+PREFIX fuel_records: <https://w3id.org/sco/source/fuel_records/>
+PREFIX sco:  <https://w3id.org/sco/>
+PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obo:  <http://purl.obolibrary.org/obo/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT {
+  ?tank a obo:BFO_0000030 ;                      # object
+        rdfs:label ?tankLabel ;
+        iof:hasFunction ?containment ;
+        obo:BFO_0000196 ?capacity .           # bearer of
+  ?capacity a sco:VolumetricCapacity ;
+            rdfs:label ?capacityLabel .
+  ?containment a obo:BFO_0000034 ,               # function
+                 iof:MaterialContainmentCapability ;
+              rdfs:label ?containmentLabel .
+  ?interior a obo:BFO_0000029 ;                  # site
+            rdfs:label ?interiorLabel ;
+            obo:BFO_0000171 ?tank .              # located in
+  ?fuel a obo:BFO_0000040 ;                      # material entity
+        rdfs:label ?fuelLabel ;
+        obo:BFO_0000171 ?interior ;              # located in
+        iof:hasRole ?role , ?productRole ;
+        obo:BFO_0000196 ?volume .             # bearer of
+  ?volume a sco:Volume ;
+          rdfs:label ?volumeLabel .
+  ?role a iof:IndustrialInventoryRole ;
+        rdfs:label ?roleLabel .
+  ?productRole a iof:MaterialProductRole ;
+               rdfs:label ?productRoleLabel .
+}
+WHERE {
+  ?tank a fuel_records:Tank ;
+        fuel_records:tankNumber ?number ;
+        fuel_records:dfsp/fuel_records:code ?dfsp .
+  {
+    BIND ("" AS ?suffix)                         # the tank's starting fuel
+    BIND ("" AS ?after)
+  } UNION {
+    ?injection a fuel_records:AdditiveInjection ;  # new fuel from each injection
+               fuel_records:tank ?tank ;
+               fuel_records:injection ?injectionId .
+    BIND (CONCAT("/", ENCODE_FOR_URI(?injectionId)) AS ?suffix)
+    BIND (CONCAT(" after ", ?injectionId) AS ?after)
+  } UNION {
+    ?mixing a fuel_records:Receipt ;                # new fuel from each receipt into fuel already there
+            fuel_records:tank ?tank ;
+            fuel_records:receipt ?receiptId ;
+            fuel_records:openingNetGallons ?opening .
+    FILTER (?opening > 0)
+    BIND (CONCAT("/", ENCODE_FOR_URI(?receiptId)) AS ?suffix)
+    BIND (CONCAT(" after ", ?receiptId) AS ?after)
+  }
+  BIND (IRI(CONCAT(STR(?tank), "/fuel", ?suffix)) AS ?fuel)
+  BIND (CONCAT("fuel in tank ", ?number, " at ", ?dfsp, ?after) AS ?fuelLabel)
+  BIND (IRI(CONCAT(STR(?fuel), "/inventory-role")) AS ?role)
+  BIND (IRI(CONCAT(STR(?fuel), "/volume")) AS ?volume)
+  BIND (CONCAT("volume of ", ?fuelLabel) AS ?volumeLabel)
+  BIND (IRI(CONCAT(STR(?tank), "/capacity")) AS ?capacity)
+  BIND (CONCAT("volumetric capacity of tank ", ?number, " at ", ?dfsp) AS ?capacityLabel)
+  BIND (IRI(CONCAT(STR(?fuel), "/product-role")) AS ?productRole)
+  BIND (CONCAT("inventory role of ", ?fuelLabel) AS ?roleLabel)
+  BIND (CONCAT("product role of ", ?fuelLabel) AS ?productRoleLabel)
+  BIND (IRI(CONCAT(STR(?tank), "/containment-function")) AS ?containment)
+  BIND (IRI(CONCAT(STR(?tank), "/interior")) AS ?interior)
+  BIND (CONCAT("tank ", ?number, " at ", ?dfsp) AS ?tankLabel)
+  BIND (CONCAT("interior of tank ", ?number, " at ", ?dfsp) AS ?interiorLabel)
+  BIND (CONCAT("containment function of tank ", ?number, " at ", ?dfsp) AS ?containmentLabel)
+}

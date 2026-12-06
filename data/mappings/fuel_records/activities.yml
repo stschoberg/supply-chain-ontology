@@ -23,5 +23,7 @@ mappings:
       - [fuel_records:kind, $(kind)]
       - [fuel_records:operation, $(operation)]
       - [fuel_records:capitalized, $(capitalized), xsd:boolean]
+      - [fuel_records:region, $(region)]
+      - [fuel_records:country, $(country)]
       - [fuel_records:follows, $(follows)]
       - [fuel_records:synthetic, $(synthetic), xsd:boolean]
