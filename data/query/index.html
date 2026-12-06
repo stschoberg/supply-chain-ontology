@@ -129,9 +129,12 @@ const yasqe = new Yasgui.Yasqe($("editor"), {
 });
 const yasr = new Yasgui.Yasr($("results"), {persistenceId: null, prefixes: manifest.prefixes});
 
-// A query sees every graph as its default graph, unless it picks graphs itself with FROM.
+// A query sees every graph as its default graph, unless it picks graphs itself with FROM. Oxigraph lets
+// use_default_graph_as_union override a query's FROM, so it is set only for queries without one.
 function query(sparql, contentType = "application/sparql-results+json") {
-  return store.query(sparql, {results_format: contentType, use_default_graph_as_union: true});
+  const names = /^\s*FROM\s/im.test(sparql);
+  return store.query(sparql, names ? {results_format: contentType}
+    : {results_format: contentType, use_default_graph_as_union: true});
 }
 
 async function loadData() {
