@@ -16,10 +16,9 @@ const OWL = "http://www.w3.org/2002/07/owl#";
 const TABS = {
   records: ["overview"],
   table: ["rows", "columns", "lineage"],
-  graph: ["classes", "explore", "lineage"],
-  question: ["overview"],
+  graph: ["classes", "diagram", "lineage"],
 };
-const TAB_NAMES = {overview: "Overview", rows: "Rows", columns: "Columns", classes: "Classes", tables: "Tables", lineage: "Lineage", explore: "Explore",
+const TAB_NAMES = {overview: "Overview", rows: "Rows", columns: "Columns", classes: "Classes", tables: "Tables", lineage: "Lineage", diagram: "Diagram",
   run: "Run"};
 const KIND = {ontology: "Ontology", records: "Records", table: "Table", graph: "Graph", question: "Question"};
 const CHECK = new URLSearchParams(location.search).has("check");
@@ -131,21 +130,16 @@ function md(text, path = "") {
 
 // ------------------------------------------------------------------ rail and panel
 
-// The rail holds the explorer's modes. Every mode but the overview opens a panel beside it: the
-// catalog as a tree, inputs before what is built from them: the records open into their tables, each graph into its classes and rules, then the questions asked of
-// the graphs. The tree finds things; their pages show the detail. Or the queries for the console.
+// The rail has two modes: the overview, and Explore, whose panel is one tree of everything: the
+// graphs we built, with their classes and rules, then the records they were built from, then the
+// queries over them. The tree finds things; their pages show the detail.
 const ICONS = {
   overview: `<path d="M3 10.5 12 4l9 6.5V20h-6v-6H9v6H3z"/>`,
-  catalog: `<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>`,
-  query: `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/>`,
+  explore: `<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>`,
 };
-const MODES = [["overview", "Overview", "#/"], ["catalog", "Catalog", "#/records/fuel"], ["query", "Query", "#/query"]];
+const MODES = [["overview", "Overview", "#/"], ["explore", "Explore", "#/graph/scro-baseline"]];
 
-function modeOf(route) {
-  if (!route) return "overview";
-  if (/^(records|table|graph|question|class|thing)\//.test(route)) return "catalog";
-  return route.startsWith("query") ? "query" : "overview";
-}
+const modeOf = (route) => (route ? "explore" : "overview");
 
 // A tree node: {key, label, text (for the filter), icon, meta, href, children, cls}. A branch stays
 // open or shut as the visitor left it; the one holding the current page opens, and so does every
@@ -208,13 +202,22 @@ function dataTree() {
           icon: "rule", href: `#/${a.id}@lineage/${r.id}`}))}),
     ],
   }));
-  return [{heading: "Records", nodes: records}, {heading: "Graphs", nodes: graphs}];
+  return [{heading: "Graphs", nodes: graphs}, {heading: "Records", nodes: records}];
 }
 
-function questionTree(href) {
-  return of("graph").map((g) => ({heading: g.title, nodes: of("question").filter((q) => q.queries.some((x) => x.graph === g.id))
-    .map((q) => node({key: `${href(q)}`, label: `<span class="mono n">${esc(q.title)}</span>${esc(q.summary)}`, text: `${q.title} ${q.summary}`,
-      icon: "question", href: href(q)}))}));
+// The queries: the competency questions, each run against the graph it is asked of, the examples,
+// and a blank one.
+const questionHref = (q) => `#/query@${q.title}`;
+function queryNodes() {
+  return [
+    node({key: "queries|questions", label: "Competency questions", icon: "folder", meta: of("question").length,
+      children: of("question").map((q) => node({key: q.id, label: `<span class="mono n">${esc(q.title)}</span>${esc(q.summary)}`,
+        text: `${q.title} ${q.summary}`, icon: "question", href: questionHref(q),
+        meta: q.queries.map((x) => esc(assets[x.graph].title)).join(", ")}))}),
+    node({key: "queries|examples", label: "Examples", icon: "folder", meta: cat.examples.length,
+      children: cat.examples.map((e) => node({key: e.id, label: esc(e.title), icon: "query", href: `#/query@${e.id}`}))}),
+    node({key: "queries|new", label: "New query", icon: "query", href: "#/query"}),
+  ];
 }
 
 function renderTree(sections, route) {
@@ -240,13 +243,7 @@ function renderNav() {
   const mode = modeOf(route);
   $("#rail").innerHTML = MODES.map(([id, label, href]) => `<a class="mode ${id === mode ? "on" : ""}" href="${href}" title="${label}">
     <svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg><span>${label}</span></a>`).join("");
-  const trees = {
-    catalog: () => [...dataTree(), {heading: "Questions", nodes: of("question").map((q) => node({
-      key: q.id, label: `<span class="mono n">${esc(q.title)}</span>${esc(q.summary)}`, text: `${q.title} ${q.summary}`,
-      icon: "question", href: `#/${q.id}`, meta: q.queries.map((x) => esc(assets[x.graph].title)).join(", ")}))}],
-    query: () => [{heading: "Examples", nodes: cat.examples.map((e) => node({key: e.id, label: esc(e.title), icon: "query", href: `#/query@${e.id}`}))},
-      ...questionTree((q) => `#/query@${q.title}`)],
-  };
+  const trees = {explore: () => [...dataTree(), {heading: "Queries", nodes: queryNodes()}]};
   const tree = trees[mode];
   document.querySelector(".app").classList.toggle("nopanel", !tree);
   if (!tree) { $("#panel").innerHTML = ""; return; }
@@ -298,10 +295,10 @@ function relations(a) {
   return {
     records: () => line("Used to build", ids(a.downstream, "graph")),
     graph: () => line("Built from", ids(a.upstream, "records")) + `<span>by <a href="#/${a.id}@lineage">${a.rules.length} rules</a></span>`
-      + line("in the terms of", ids(a.upstream, "ontology")),
-    question: () => line("Asked of", a.queries.map((q) => q.graph)),
+      + line("in the terms of", ids(a.upstream, "ontology")) + `<a href="#/query@${a.id}">Query</a>`,
     table: () => line("In", [a.records]) + rulesReading(a.table).filter((x) => x.rules.length)
-      .map((x) => `<span>read by <a href="#/${a.id}@lineage">${x.rules.length} rule${x.rules.length === 1 ? "" : "s"}</a> in ${link(x.graph.id)}</span>`).join(""),
+      .map((x) => `<span>read by <a href="#/${a.id}@lineage">${x.rules.length} rule${x.rules.length === 1 ? "" : "s"}</a> in ${link(x.graph.id)}</span>`).join("")
+      + `<a href="#/query@${a.id}">Query</a>`,
   }[a.type]();
 }
 
@@ -309,8 +306,8 @@ function header(a, tab) {
   const tabs = tabsOf(a).length > 1
     ? `<nav class="tabs">${tabsOf(a).map((t) => `<a href="#/${a.id}@${t}" class="${t === tab ? "on" : ""}">${TAB_NAMES[t]}</a>`).join("")}</nav>`
     : `<div class="tabs"></div>`;
-  const title = a.type === "question" ? `<span class="mono">${esc(a.title)}</span> ${esc(a.summary)}` : esc(a.title);
-  const line = a.type === "graph" ? a.contrast : a.type === "question" ? "" : a.summary;
+  const title = esc(a.title);
+  const line = a.type === "graph" ? a.contrast : a.summary;
   const lede = line ? `<p class="lede">${esc(line)}</p>` : "";
   return `<div class="crumbs"><span class="kind ${a.type}">${KIND[a.type]}</span></div>
     <h1>${title}</h1>${lede}
@@ -529,7 +526,7 @@ class Explorer {
   }
 }
 
-async function exploreView(a, body, item) {
+async function diagramView(a, body, item) {
   body.innerHTML = pending("explore");
   await data();
   const others = Object.values(assets).filter((g) => g.type === "graph" && g.id !== a.id);
@@ -555,7 +552,7 @@ async function exploreView(a, body, item) {
   const name = new Map(nodes.map((b) => [b.l.value, b.n.value]));
   $("#find").addEventListener("change", (e) => {
     const iri = name.get(e.target.value);
-    if (iri) { history.replaceState(null, "", `#/${a.id}@explore/${encodeURIComponent(iri)}`); for (const p of panes) if (p.has(iri)) p.start(iri); }
+    if (iri) { history.replaceState(null, "", `#/${a.id}@diagram/${encodeURIComponent(iri)}`); for (const p of panes) if (p.has(iri)) p.start(iri); }
   });
   $("#inf").addEventListener("change", (e) => {
     for (const p of panes) {
@@ -639,7 +636,7 @@ const VIEWS = {
 
   graph: {
     classes: graphView,
-    explore: exploreView,
+    diagram: diagramView,
     // How the graph was made: the chain from the tables to the inferences, then each rule.
     async lineage(a, body, item) {
       const records = assets[a.upstream.find((id) => assets[id].type === "records")];
@@ -672,23 +669,6 @@ const VIEWS = {
     graph: graphView,
   },
 
-  question: {
-    // Why the question is asked, then each graph's query for it and what the query returns. What
-    // that shows is the article's to say.
-    async overview(a, body) {
-      body.innerHTML = md(a.page, a.path) + a.queries.map((q, i) => `<section class="answer"><div class="q"><h2>${link(q.graph)}</h2>
-        <button class="button" data-open="${i}">Open in console</button></div>
-        <details class="query"><summary>Query</summary><pre class="code">${esc(q.query)}</pre></details>${pending(`ans${i}`)}</section>`).join("");
-      for (const button of body.querySelectorAll("[data-open]")) {
-        button.addEventListener("click", () => { sessionStorage.setItem("console", a.queries[button.dataset.open].query); location.hash = "#/query"; });
-      }
-      await data();
-      a.queries.forEach((q, i) => {
-        const rows = select(q.query);
-        $(`#ans${i}`).innerHTML = `<p class="status">${rows.length} row${rows.length === 1 ? "" : "s"}</p>${resultsTable(rows)}`;
-      });
-    },
-  },
 };
 
 // ------------------------------------------------------------------ overview
@@ -752,7 +732,7 @@ function home() {
     <h2>Questions</h2>
     <div class="prose"><p>Competency questions, each a SPARQL query run against a graph.</p></div>
     <table><thead><tr><th></th><th>Question</th><th>Asked of</th></tr></thead><tbody>
-      ${questions.map((q) => `<tr><td class="nowrap"><a class="mono" href="#/${q.id}">${esc(q.title)}</a></td><td>${esc(q.summary)}</td>
+      ${questions.map((q) => `<tr><td class="nowrap"><a class="mono" href="${questionHref(q)}">${esc(q.title)}</a></td><td>${esc(q.summary)}</td>
         <td class="nowrap">${q.queries.map((x) => link(x.graph)).join(", ")}</td></tr>`).join("")}</tbody></table>
 
     <p class="status foot">Dataset: <a href="data/${cat.dataset}">${esc(cat.dataset)}</a>, N-Quads, one named graph per graph · ${esc(cat.built)} · <a href="${REPO}">GitHub</a></p>`);
@@ -782,7 +762,7 @@ async function thing(iri) {
   for (const col of columns.values()) for (const dir of ["out", "in"]) col[dir].sort((x, y) => x.inferred - y.inferred);
   const cols = [...columns.values()].sort((x, y) => (y.asset.type === "records") - (x.asset.type === "records"));
   $("#cmp").innerHTML = `<p class="status"><span style="color:var(--inferred)">Inferred</span> triples in green.</p><div class="compare">
-    ${cols.map((c) => `<div><h3><span class="kind ${c.asset.type}">${KIND[c.asset.type]}</span><br>${link(c.asset.id)}${c.asset.type === "graph" ? ` <a class="status" href="#/${c.asset.id}@explore/${encodeURIComponent(iri)}">explore from here</a>` : ""}</h3>
+    ${cols.map((c) => `<div><h3><span class="kind ${c.asset.type}">${KIND[c.asset.type]}</span><br>${link(c.asset.id)}${c.asset.type === "graph" ? ` <a class="status" href="#/${c.asset.id}@diagram/${encodeURIComponent(iri)}">diagram</a>` : ""}</h3>
       <table><tbody>${c.out.filter((r) => r.p.value !== `${RDFS}label`).map((r) => `<tr class="${r.inferred ? "inferred" : ""}"><td>${term(r.p)}</td><td>${term(r.o)}</td></tr>`).join("")}</tbody></table>
       ${c.in.length ? `<h3>Incoming</h3><table><tbody>${c.in.map((r) => `<tr class="${r.inferred ? "inferred" : ""}"><td>${term(r.s)}</td><td>${term(r.p)}</td></tr>`).join("")}</tbody></table>` : ""}</div>`).join("")}</div>`;
 }
@@ -815,16 +795,43 @@ async function klass(iri) {
 // ------------------------------------------------------------------ query console
 
 let yasqe, yasr;
+
+// What the console opens with: a competency question, an example, a starter query scoped to a graph
+// or a table, or a blank query over everything.
+function opening(name) {
+  const q = assets[`question/${name}`];
+  if (q) {
+    const graph = assets[q.queries[0].graph];
+    return {kind: "Question", title: `<span class="mono">${esc(q.title)}</span> ${esc(q.summary)}`,
+      intro: md(q.page, q.path), meta: `<span>Runs on ${link(graph.id)}</span><a href="${REPO}/blob/main/${q.queries[0].path}">${esc(q.queries[0].path)}</a>`,
+      query: q.queries[0].query};
+  }
+  const e = cat.examples.find((x) => x.id === name);
+  if (e) return {kind: "Example", title: esc(e.title), intro: e.note ? `<p class="lede">${esc(e.note)}</p>` : "", meta: "", query: e.query};
+  const a = assets[name];
+  const prefixes = "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n";
+  if (a?.type === "graph") {
+    return {kind: "Query", title: `Query ${esc(a.title)}`, intro: "", meta: `<span>On ${link(a.id)}, with its inferences</span>`,
+      query: `${prefixes}SELECT ?node ?property ?value\nFROM <${a.graph}>\nFROM <${a.inferredGraph}>\nWHERE {\n  ?node ?property ?value .\n}\nLIMIT 100\n`};
+  }
+  if (a?.type === "table") {
+    const records = assets[a.records];
+    return {kind: "Query", title: `Query <span class="mono">${esc(a.title)}</span>`, intro: "", meta: `<span>On ${link(records.id)} as RDF</span>`,
+      query: `${prefixes}SELECT ?row ?column ?value\nFROM <${records.graph}>\nWHERE {\n  ?row a <${a.table.rowClass}> ;\n    ?column ?value .\n}\nORDER BY ?row ?column\n`};
+  }
+  return {kind: "Query", title: "New query", intro: `<p class="lede">Runs over every graph unless it names one with <span class="mono">FROM</span> or <span class="mono">GRAPH</span>.</p>`,
+    meta: "", query: sessionStorage.getItem("console") || cat.examples[0].query};
+}
+
 async function consolePage(name) {
-  page(`<div class="crumbs"><span class="kind">Query</span></div><h1>SPARQL</h1>
-    <p class="lede">Queries run over the union of all graphs unless they use <span class="mono">FROM</span> or <span class="mono">GRAPH</span>.</p>
+  const o = opening(name);
+  sessionStorage.removeItem("console");
+  page(`<div class="crumbs"><span class="kind ${o.kind === "Question" ? "question" : ""}">${o.kind}</span></div><h1>${o.title}</h1>
+    ${o.intro}${o.meta ? `<div class="meta">${o.meta}</div>` : ""}<div class="tabs"></div>
     <div class="console"><div id="editor"></div><div class="bar"><button class="run" id="run">Run</button><span class="status" id="st"></span></div><div id="results"></div></div>`);
   yasqe = new Yasgui.Yasqe($("#editor"), {persistenceId: null, showQueryButton: false, createShareableLink: null, resizeable: false});
   yasr = new Yasgui.Yasr($("#results"), {persistenceId: null, prefixes: cat.prefixes});
-  const named = cat.examples.find((e) => e.id === name)?.query
-    ?? assets[`question/${name}`]?.queries[0]?.query;
-  yasqe.setValue(named || sessionStorage.getItem("console") || cat.examples[0].query);
-  sessionStorage.removeItem("console");
+  yasqe.setValue(o.query);
   const run = async () => {
     $("#st").textContent = "Loading…";
     await data();
@@ -854,6 +861,7 @@ async function route() {
   renderNav();
   if (!hash) return home();
   if (hash === "query" || hash.startsWith("query@")) return consolePage(hash.split("@")[1]);
+  if (hash.startsWith("question/")) { location.replace(`#/query@${hash.slice(9)}`); return; }
   if (hash.startsWith("thing/")) return thing(hash.slice(6));
   if (hash.startsWith("class/")) return klass(hash.slice(6));
   const [id, rest = ""] = hash.split("@");
