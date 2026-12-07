@@ -1,18 +1,18 @@
-# What does each mapping recognize as a shipment, a lot, or a traceable resource unit?
-# SCRO defines a shipment by its role alone, so a reasoner infers the shipments. It defines a lot and a
-# lot identifier each through the other, so in "In SCRO, as is" it infers no lot: the batches come out
-# only as traceable resource units.
+# What does each graph classify as a shipment, a lot, or a traceable resource unit?
+# The nodes of each kind in each graph, whether the rules asserted the type or a reasoner inferred it.
 
 PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?graph ?class ?thing
+SELECT DISTINCT ?graph ?class ?thing
 WHERE {
   VALUES ?kind { iof:Shipment iof:Lot iof:TraceableResourceUnit }
+  # The type may be in a graph or in its inferences; the label is in the graph.
   GRAPH ?g {
-    ?node a ?kind ; rdfs:label ?thingLabel .
+    ?node a ?kind .
     ?g rdfs:label ?name .
   }
+  ?node rdfs:label ?thingLabel .
   ?kind rdfs:label ?kindLabel .
   BIND (STR(?name) AS ?graph)
   BIND (STR(?kindLabel) AS ?class)
