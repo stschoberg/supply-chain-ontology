@@ -1,6 +1,6 @@
 # Which graphs does the dataset hold?
-# The records in their own terms, each reading of them in IOF Core and SCRO, and the IOF ontology
-# itself. A query runs over all of them unless it names one with GRAPH or FROM.
+# The records as RDF, the two graphs and what a reasoner infers from each, and the ontologies. A query
+# runs over all of them unless it names one with GRAPH or FROM.
 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

@@ -1,7 +1,6 @@
-# What has been part of the fuel in tank T1, and when?
-# Parthood holds only "at some time", so a mapping can say what was ever part of T1's fuel but not
-# when: both refinery deliveries and the 400,000 gal shipped out are parts of one node. There is no
-# date to put in a column.
+# What is part of the fuel in tank T1?
+# Every portion of fuel each graph records as part of T1's fuel, by BFO's "continuant part of at some
+# time" (BFO_0000176).
 
 PREFIX obo:  <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
