@@ -29,8 +29,8 @@ def test_the_catalog_is_the_study(built):
     ]
     assert [a["id"] for a in of(assets, "records")] == ["records/fuel"]
     assert {a["id"] for a in of(assets, "graph")} == {
-        "graph/scro-as-is",
-        "graph/scro-with-fixes",
+        "graph/scro-baseline",
+        "graph/scro-extended",
     }
     assert len(of(assets, "question")) == 7
 
@@ -76,8 +76,8 @@ def test_the_as_is_graph_has_no_lot_and_the_fixes_have_four(built):
         g = data.graph(URIRef(a["graph"])) + data.graph(URIRef(a["inferredGraph"]))
         return len(set(g.subjects(RDF.type, LOT)))
 
-    assert lots("graph/scro-as-is") == 0
-    assert lots("graph/scro-with-fixes") == 4
+    assert lots("graph/scro-baseline") == 0
+    assert lots("graph/scro-extended") == 4
 
 
 def test_every_question_runs_on_the_graph_it_is_pinned_to(built):

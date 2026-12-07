@@ -243,7 +243,7 @@ function renderNav() {
   const trees = {
     catalog: () => [...dataTree(), {heading: "Questions", nodes: of("question").map((q) => node({
       key: q.id, label: `<span class="mono n">${esc(q.title)}</span>${esc(q.summary)}`, text: `${q.title} ${q.summary}`,
-      icon: "question", href: `#/${q.id}`, meta: q.queries.map((x) => esc(assets[x.graph].title.replace(/^SCRO, /, ""))).join(", ")}))}],
+      icon: "question", href: `#/${q.id}`, meta: q.queries.map((x) => esc(assets[x.graph].title)).join(", ")}))}],
     query: () => [{heading: "Examples", nodes: cat.examples.map((e) => node({key: e.id, label: esc(e.title), icon: "query", href: `#/query@${e.id}`}))},
       ...questionTree((q) => `#/query@${q.title}`)],
   };

@@ -26,14 +26,14 @@ a BFO 2020–aligned baseline with its own competency questions, scenario, and s
   is roles (27). Supplier, shipment, lot, inventory, and node are each defined as an ordinary thing bearing a role.
 - **SCRO says which fuel, not when.** Being part of a tank's fuel, being classified by a grade, and being owned all
   hold only "at some time", so one node stands for a tank's fuel for two months. This comes from BFO 2020's OWL
-  release, whose parthood is not indexed by time. [SCRO, as is](studies/bulk-fuel/scro-as-is/README.md#findings),
+  release, whose parthood is not indexed by time. [The baseline graph](studies/bulk-fuel/scro-baseline/README.md#findings),
   [F-002](studies/bfo-in-scro/findings/F-002.md).
 - **SCRO never recognizes a lot.** Lot and lot identifier are each defined through the other, so no reasoner can
   conclude either; the batches only ever come out as "traceable resource units". Confirmed with HermiT (OWL 2 DL).
-  [SCRO, as is](studies/bulk-fuel/scro-as-is/README.md#findings).
-- **Careful modeling fixes some of this, not time.** A second reading of the same records, with the same terms, fixes
-  grades, lots, and custody, but still dates nothing but processes.
-  [SCRO, with modeling fixes](studies/bulk-fuel/scro-with-fixes/README.md).
+  [The baseline graph](studies/bulk-fuel/scro-baseline/README.md#findings).
+- **Careful modeling fixes some of this, not time.** An extended graph of the same records, with SCRO's terms and a
+  few of our own, fixes grades, lots, and custody, but still dates nothing but processes.
+  [The extended graph](studies/bulk-fuel/scro-extended/README.md).
 
 ## What's here
 

@@ -36,12 +36,11 @@ ROOT = graph.ROOT
 REPO = "https://github.com/stschoberg/supply-chain-ontology/blob/main"
 STUDY = ROOT / "studies" / "bulk-fuel"
 SOURCE = "fuel_records"
-MAPPING_NAMES = {"scro-as-is": "SCRO, as is", "scro-with-fixes": "SCRO, with fixes"}
-# How the two readings differ, in one line each, as SCRO, with fixes' README puts it: the as-is
-# mapping takes what SCRO gives and records what is missing; the other fixes what can be fixed.
+MAPPING_NAMES = {"scro-baseline": "Baseline", "scro-extended": "Extended"}
+# How the two graphs differ, one line each, as their READMEs put it.
 CONTRASTS = {
-    "scro-as-is": "Takes what SCRO gives, and records what is missing.",
-    "scro-with-fixes": "The same terms, fixing what can be fixed with them.",
+    "scro-baseline": "Each record mapped to the nearest SCRO term, as SCRO is published.",
+    "scro-extended": "BFO's patterns applied more fully, with our own terms for what SCRO lacks.",
 }
 
 

@@ -1,13 +1,14 @@
-# The fuel records in SCRO, with modeling fixes
+# Extended: the fuel records in SCRO, with BFO's patterns applied more fully
 
-[SCRO, as is](../scro-as-is/README.md), with BFO and SCRO design-pattern fixes applied. It maps the same
-[fuel records](../README.md) with the same IOF Core and SCRO terms. Where the as-is mapping takes what SCRO gives
-and records what is missing, this one fixes what can be fixed with those terms. [graph.ttl](graph.ttl) is the
-result. The as-is mapping, its findings, and its tests are unchanged; compare the two.
+The [baseline](../scro-baseline/README.md), with BFO's and SCRO's design patterns applied more fully. It maps the
+same [fuel records](../README.md) with IOF Core and SCRO's terms, and with terms of our own from SCO where SCRO has
+none: sample roles, volumes and their units, and which fuel was drawn from which. Where the baseline takes what SCRO
+gives and records what is missing, this one fixes what can be fixed. [graph.ttl](graph.ttl) is the
+result. The baseline, its findings, and its tests are unchanged; compare the two.
 
 ## What changes
 
-| Problem in SCRO, as is | Fix here | Rules |
+| Problem in the baseline | Fix here | Rules |
 |---|---|---|
 | One fuel node per tank for all time, classified by both grades after a change | New fuel where the fuel physically changed: an injection makes new fuel, and so does a receipt into a tank that already holds fuel, which mixes the two. The receiving takes the shipment and the fuel already there as inputs and puts out the tank's fuel after the receipt. Material states where only the designation changed: a regrade or downgrade has a pre and post state, and the grades classify those. A record dated after an injection is about the new fuel. ([ADR-0002](../../../decisions/0002-time-and-change.md), proposed) | 03, 08–14, 16, 17 |
 | Regrade, downgrade, and additization read alike | By kind. Additization is the injection (manufacturing). A regrade is a business process that redesignates the fuel. A downgrade is a change (Core). | 11, 13 |
@@ -70,7 +71,7 @@ It assumes the tank was well mixed, and it is one mixing deep: the fuel already 
 way of T1, and the query lists both without splitting its share. It needs `ontologies/sco/src/sco-edit.ttl` loaded for the
 barrel.
 
-The as-is mapping's CQ-003 still answers only RB-101 and RB-102 for T3. It follows only the re-batching
+The baseline's CQ-003 still answers only RB-101 and RB-102 for T3. It follows only the re-batching
 certificate, so it misses the Korean batch that went into T3 directly.
 
 ## Still open

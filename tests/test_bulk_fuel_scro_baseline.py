@@ -1,4 +1,4 @@
-"""The SCRO reading of the fuel records (ADR-0006): what IOF Core and SCRO make of them."""
+"""The baseline graph of the fuel records (ADR-0006): each record as its nearest SCRO term."""
 
 import pytest
 from rdflib import RDF, Graph, Literal, Namespace
@@ -7,7 +7,7 @@ from rdflib.compare import to_isomorphic
 from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, FUEL_RECORDS, IOF, OBO
 
-READING = lift.STUDY_READINGS["fuel_records"] / "scro-as-is"
+READING = lift.STUDY_READINGS["fuel_records"] / "scro-baseline"
 FUEL = Namespace(DATA["synthetic/fuel/"])
 
 

@@ -7,7 +7,7 @@
 
 Every fuel record states gallons: a shipment's net and gross gallons, a receipt's opening, closing, net and gross
 gallons, a sale's, an injection's, a DD Form 2920 row's, a sample's gallons represented, a tank's rated capacity. The
-aligned SCRO reading (`studies/bulk-fuel/scro-with-fixes/`) mapped none of them, so it could say which
+aligned SCRO reading (`studies/bulk-fuel/scro-extended/`) mapped none of them, so it could say which
 refinery lots stand behind a portion of fuel but not how much of the portion came from each.
 
 IOF Core has value expressions (`iof:ValueExpression`, `iof:hasSimpleExpressionValue`) and relates them to what they

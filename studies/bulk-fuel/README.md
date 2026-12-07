@@ -8,8 +8,8 @@ is built on BFO through IOF Core, in two ways. This is the case study of the art
 | | |
 |---|---|
 | [The records](../../data/sources/fuel_records/) | The invented records, kept with the other data in `data/sources/fuel_records/`: 14 tables, their mappings into RDF, and [source.nt](../../data/sources/fuel_records/source.nt) |
-| [scro-as-is/](scro-as-is/README.md) | **SCRO, as is:** what SCRO alone gives, and where it runs out (the findings). Its `rules/`, the `graph.ttl` they make, and its `queries/` |
-| [scro-with-fixes/](scro-with-fixes/README.md) | **SCRO, with modeling fixes:** how far careful modeling with the same terms gets. Laid out the same way |
+| [scro-baseline/](scro-baseline/README.md) | **Baseline:** each record mapped to the nearest SCRO term, as SCRO is published, and where that runs out (the findings). Its `rules/`, the `graph.ttl` they make, and its `queries/` |
+| [scro-extended/](scro-extended/README.md) | **Extended:** BFO's patterns applied more fully, with terms of our own for what SCRO lacks. Laid out the same way |
 | [questions/](questions/README.md) | The competency questions the study asks, CQ-003 to CQ-009, and what each mapping answers |
 | [The explorer](https://stschoberg.github.io/supply-chain-ontology/) | Query the records and both mappings with SPARQL in your browser |
 
@@ -66,14 +66,14 @@ Two steps, as for the other sources ([ADR-0005](../../decisions/0005-two-layer-l
 
 1. **Records into RDF, as they are:** [`<table>.yml`](../../data/sources/fuel_records/tanks.yml) turns each row into a node, giving
    [source.nt](../../data/sources/fuel_records/source.nt). Nothing is a portion of fuel or a batch yet, because no record is one.
-2. **Into SCRO, as is:** the rules in [scro-as-is/](scro-as-is/README.md) decide what the records are about, one
-   decision per rule, each marked as SCRO's or ours. Output: [scro-as-is/graph.ttl](scro-as-is/graph.ttl). What
+2. **The baseline graph:** the rules in [scro-baseline/](scro-baseline/README.md) decide what the records are about, one
+   decision per rule, each marked as SCRO's or ours. Output: [scro-baseline/graph.ttl](scro-baseline/graph.ttl). What
    the mapping shows (no lot is ever inferred; parthood has no time; a regrade and a downgrade come out the same)
-   is in [its findings](scro-as-is/README.md#findings).
-3. **Into SCRO, with modeling fixes:** the rules in [scro-with-fixes/](scro-with-fixes/README.md) read the same
-   records with the same terms, with BFO and SCRO design-pattern fixes applied where those terms allow: new fuel
+   is in [its findings](scro-baseline/README.md#findings).
+3. **The extended graph:** the rules in [scro-extended/](scro-extended/README.md) read the same
+   records, applying BFO's and SCRO's design patterns more fully, with a few SCO terms where SCRO has none: new fuel
    after an injection, material states for a regrade or downgrade, lots asserted
    ([ADR-0007](../../decisions/0007-asserting-lots-in-the-aligned-scro-reading.md)), and DLA Energy's fuel stored
-   and sold at the DFSP. Output: [scro-with-fixes/graph.ttl](scro-with-fixes/graph.ttl).
+   and sold at the DFSP. Output: [scro-extended/graph.ttl](scro-extended/graph.ttl).
 
 `make graphs` rebuilds all three.

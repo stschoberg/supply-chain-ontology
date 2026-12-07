@@ -1,5 +1,5 @@
-"""The aligned SCRO reading of the fuel records: the SCRO reading with BFO and SCRO design-pattern
-fixes."""
+"""The extended graph of the fuel records: the baseline with BFO's and SCRO's design patterns
+applied more fully, and SCO's terms where SCRO has none."""
 
 import pytest
 from pyoxigraph import RdfFormat, Store
@@ -9,7 +9,7 @@ from rdflib.compare import to_isomorphic
 from sco import graph, iof_stack, lift
 from sco.namespaces import DATA, IOF, OBO, SCO
 
-READING = lift.STUDY_READINGS["fuel_records"] / "scro-with-fixes"
+READING = lift.STUDY_READINGS["fuel_records"] / "scro-extended"
 FUEL = Namespace(DATA["synthetic/fuel/"])
 
 
