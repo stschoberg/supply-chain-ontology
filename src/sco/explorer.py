@@ -29,6 +29,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from rdflib import OWL, RDF, RDFS, XSD
+
 from sco import catalog, fetching, graph, lift
 from sco.namespaces import PREFIXES
 
@@ -103,6 +105,14 @@ def pin_queries(assets: dict) -> None:
             q["query"] = pinned(body, m["graph"], m["inferredGraph"], catalog.SCO_GRAPH)
 
 
+def prefixes() -> dict:
+    """The prefixes the pages and the console shorten IRIs with, longest namespace first, so that
+    fuel_records: wins over sco:, whose namespace contains it."""
+    known = {"rdf": str(RDF), "rdfs": str(RDFS), "owl": str(OWL), "xsd": str(XSD)}
+    known |= {prefix: str(namespace) for prefix, namespace in PREFIXES.items()}
+    return dict(sorted(known.items(), key=lambda kv: -len(kv[1])))
+
+
 def version() -> str:
     """The commit the site was built from, as the page shows it."""
     sha = subprocess.run(
@@ -143,7 +153,7 @@ def main(argv: list[str] | None = None) -> None:
         "dataset": DATASET,
         "assets": assets,
         "examples": examples(),
-        "prefixes": {prefix: str(namespace) for prefix, namespace in PREFIXES.items()},
+        "prefixes": prefixes(),
     }
     (out / "catalog.json").write_text(json.dumps(site, separators=(",", ":")))
     print(f"  {len(assets)} assets, {len(site['examples'])} examples")

@@ -831,6 +831,8 @@ async function consolePage(name) {
     <div class="console"><div id="editor"></div><div class="bar"><button class="run" id="run">Run</button><span class="status" id="st"></span></div><div id="results"></div></div>`);
   yasqe = new Yasgui.Yasqe($("#editor"), {persistenceId: null, showQueryButton: false, createShareableLink: null, resizeable: false});
   yasr = new Yasgui.Yasr($("#results"), {persistenceId: null, prefixes: cat.prefixes});
+  // Simple view: a literal shows as its value, not as "19"^^<…#integer>.
+  yasr.config.plugins.table.dynamicConfig = {...yasr.config.plugins.table.dynamicConfig, compact: true};
   yasqe.setValue(o.query);
   const run = async () => {
     $("#st").textContent = "Loading…";
