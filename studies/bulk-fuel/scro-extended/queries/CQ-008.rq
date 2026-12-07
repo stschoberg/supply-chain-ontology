@@ -7,7 +7,7 @@
 # from, or an input of the process that made something. For each portion, the event that made it or
 # drew it: a shipment's preparation, a receipt, an injection, or a sale. A sample has none in the
 # records but its log entry.
-# Runs on studies/bulk-fuel/scro-with-fixes/graph.ttl as asserted; no reasoner needed.
+# Runs on studies/bulk-fuel/scro-extended/graph.ttl as asserted; no reasoner needed.
 
 PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>

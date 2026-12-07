@@ -41,7 +41,7 @@ Option 2.
 
 ## Consequences
 
-- The SCRO reading is the first (`studies/bulk-fuel/scro-as-is/`). CCO, the Stuff Ontology, and the pattern
+- The SCRO reading is the first (`studies/bulk-fuel/scro-baseline/`). CCO, the Stuff Ontology, and the pattern
   follow the same layout. CCO needs an import pinned to a release that uses BFO 2020's IRIs, and is reasoned over
   apart from IOF.
 - The readings are reasoned with OWL 2 RL in the tests. A finding that rests on what is *not* inferred should also

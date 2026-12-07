@@ -11,7 +11,7 @@
 # The share assumes the tank was well mixed: the records say what went in, not where in the tank it
 # went. It is one mixing deep: an input that was itself a mixture (here the fuel already in tank T3,
 # from two lots by way of tank T1) lists all its lots, without splitting its share between them.
-# Runs on studies/bulk-fuel/scro-with-fixes/graph.ttl as asserted, with
+# Runs on studies/bulk-fuel/scro-extended/graph.ttl as asserted, with
 # ontology/src/sco-edit.ttl loaded alongside for the barrel.
 
 PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>

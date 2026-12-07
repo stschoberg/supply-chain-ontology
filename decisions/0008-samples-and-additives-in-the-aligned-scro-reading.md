@@ -5,7 +5,7 @@
 
 ## Context
 
-In the aligned SCRO reading (`studies/bulk-fuel/scro-with-fixes/`), several material entities ended up only
+In the aligned SCRO reading (`studies/bulk-fuel/scro-extended/`), several material entities ended up only
 as BFO's material entity, even after reasoning:
 
 - **Samples.** IOF Core and SCRO have no sample, specimen, or anything like it.

@@ -11,7 +11,7 @@
 # there. How much each contributed is CQ-009, from the gallons (rule 23). With a
 # reasoner, the same answer is materialized as sco:containsMaterialFrom (sco-edit.ttl); this query
 # needs none.
-# Runs on studies/bulk-fuel/scro-with-fixes/graph.ttl as asserted.
+# Runs on studies/bulk-fuel/scro-extended/graph.ttl as asserted.
 
 PREFIX iof:  <https://spec.industrialontologies.org/ontology/construct/>
 PREFIX obo:  <http://purl.obolibrary.org/obo/>

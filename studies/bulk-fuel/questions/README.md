@@ -4,7 +4,7 @@ What the bulk fuel study asks, and what each mapping answers. Each question is w
 matters and each mapping's answer in full; the query that asks it in a mapping's terms is in that mapping's
 `queries/`. `tests/test_study_questions.py` checks that every query runs on its mapping.
 
-| | Question | SCRO, as is | SCRO, with fixes |
+| | Question | Baseline | Extended |
 |---|---|---|---|
 | [CQ-003](CQ-003.md) | Which refinery batches contributed to the fuel now in T3? | RB-101, RB-102; misses the Korean RB-201 | see CQ-007 |
 | [CQ-004](CQ-004.md) | Is the fuel the same after a regrade? After a downgrade? | Same fuel, classified by both grades; a regrade and a downgrade look identical | not yet asked |
@@ -15,5 +15,5 @@ matters and each mapping's answer in full; the query that asks it in a mapping's
 | [CQ-009](CQ-009.md) | How much of a portion came from each input of its mixing? | can't be asked | The fuel sold: 57% Texas, 43% Korean |
 
 The questions come from Sam Eskew's [question bank](question-bank.md), which drafted 21 questions for tracing
-countable items, bulk fuel, and grain. CQ-003 to CQ-006 were written first, for SCRO, as is; CQ-007 to CQ-009 came
-with SCRO, with fixes, which can follow material back through receipts and injections and maps the gallons.
+countable items, bulk fuel, and grain. CQ-003 to CQ-006 were written first, for the baseline; CQ-007 to CQ-009 came
+with the extended graph, which can follow material back through receipts and injections and maps the gallons.
