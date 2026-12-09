@@ -48,3 +48,6 @@ Option 2.
   be checked with HermiT.
 - A reading's verdicts are tests: if a rule or the pinned ontology changes what a CQ returns, a test fails and the
   verdict has to be re-recorded on purpose.
+- The study is published apart from the data releases, as a GitHub release of its own tagged
+  `bulk-fuel-YYYY-MM-DD`: the tables, `source.nt`, and each reading's graph, from one commit, so the article can
+  cite a fixed version. Cut by hand; nothing in the data release pipeline builds it.
