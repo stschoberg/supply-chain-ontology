@@ -29,12 +29,17 @@ PREFIXES   := --prefix "sco: $(BASE_IRI)/" --prefix "skos: http://www.w3.org/200
 TEMPLATES  := $(wildcard $(ONT)/src/templates/*.tsv)
 COMPONENTS := $(patsubst $(ONT)/src/templates/%.tsv,$(ONT)/components/%.owl,$(TEMPLATES))
 
-.PHONY: help all test validate lint fmt components reason report release refresh-imports refresh-iof iof-build clean
+.PHONY: help all test validate lint fmt components reason report release refresh-imports refresh-iof iof-build article clean
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
 all: test reason report ## Everything CI runs
+
+QUARTO := uvx --from quarto-cli==1.11.9 quarto
+
+article: ## Render the article to HTML and PDF in site/article/
+	cd article && $(QUARTO) render following-the-fuel.qmd --output-dir ../site/article
 
 # ---------------------------------------------------------------- Python
 
