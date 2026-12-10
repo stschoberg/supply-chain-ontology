@@ -114,7 +114,13 @@ The second mapping records direction with two relations we added to SCO. *Drawn 
 
 ## Conclusion
 
-We have shown that a BFO-based ontology and graph can handle traceability of goods with no unique identifier. We demonstrate that you can trace the unit's fuel back through two mixes, an injection, and a batch renumbering to both refineries, and calculate how much came from each. We look forward to continuing ontological work on traceability and welcome feedback on our work.
+Supply chains are hard to secure in part because they are hard to describe. The people and systems in them use the same words for different things, and standards such as EDI, GS1, and SCOR fix the format of what they exchange without fixing what it means. Three firms can agree on the word shipment and still mean a trip, a set of goods, and a document.
+
+BFO closes that gap by giving each term a place among general categories. In our fuel records, a shipment is the fuel itself, bearing a shipment role for one movement, the movement is a transport process, and the shipment document is a record about the fuel. The same categories carried us through the hard case of bulk fuel. Starting from synthetic records modeled on DoD fuel procedures, a graph built on BFO, IOF Core, and SCRO followed a unit's fuel back through two mixes, an additive injection, and a batch renumbering to refineries in Texas and South Korea, and worked out how much came from each.
+
+BFO did not make every choice for us, though. Whether a mix is the same fuel or new fuel, and which way fuel moved, were questions we had to settle ourselves, in the mid-level and domain ontologies built on BFO. That is where the work of applying it lies. BFO gave each decision a clear place to go, but the decisions have to follow from the questions the model needs to answer.
+
+A standard gives supply chain partners a common word. A BFO-based ontology, modeled with care, gives them a common answer to what that word refers to, and that is what tracing contaminated fuel, or securing a supply chain, depends on. We look forward to continuing ontological work on traceability and welcome feedback on our work.
 
 ## References
 
