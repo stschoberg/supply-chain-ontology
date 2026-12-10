@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following the Fuel</title>
+<meta name="description" content="Tracing bulk fuel through a BFO-based supply chain ontology. PHI 598, Fall 2026.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a single typeset column, like the first page of a paper. Nothing but type and rules. */
+:root {
+  --paper: #fbfbf9;
+  --ink: #1b1d1f;
+  --muted: #6b6f73;
+  --rule: #dcdcd7;
+  --link: #1b1d1f;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #161718; --ink: #e4e4e1; --muted: #9a9d9f; --rule: #2e3032; --link: #e4e4e1; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #161718; --ink: #e4e4e1; --muted: #9a9d9f; --rule: #2e3032; --link: #e4e4e1; color-scheme: dark }
+
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--serif);
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+main { max-width: 36rem; margin: 0 auto; padding-block: 12vh 96px; }
+.byline { font-size: 0.9rem; color: var(--muted); margin: 0 0 2.5rem; }
+h1 { font-weight: 600; font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 0.4rem; text-wrap: balance; }
+.sub { font-style: italic; color: var(--muted); margin: 0 0 2.5rem; }
+p { margin: 0 0 1.2rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+ol.contents { list-style: none; margin: 2.5rem 0; padding: 0; border-top: 1px solid var(--rule); }
+ol.contents li { border-bottom: 1px solid var(--rule); padding: 0.9rem 0; }
+ol.contents a { font-weight: 600; }
+ol.contents span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+hr { border: 0; text-align: center; margin: 3rem 0; }
+hr::after { content: "⁂"; color: var(--muted); }
+.note { font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<main>
+  <p class="byline">PHI 598, BFO Intro, Fall 2026 · Sam Eskew and Sam Schoberg</p>
+
+  <h1>Following the Fuel</h1>
+  <p class="sub">Testing a BFO supply chain ontology on bulk goods</p>
+
+  <p>We traced the fuel sold from one tank at a Defense Fuel Support Point back to refinery lots in Texas and South Korea: <a href="explorer/#/question/CQ-009">8,573 of its 20,000 gallons were Korean</a>. We used invented records shaped on DoD fuel procedures, mapped into a BFO-based supply chain ontology.</p>
+  <p>What the ontology could not say is when. BFO 2020's OWL release relates a portion to its whole only "at some time", so a tank's fuel is one thing for two months, and only processes carry dates.</p>
+
+  <ol class="contents">
+    <li><a href="#article">The article</a><span>A short explainer: what BFO's categories add to supply chain standards, and where tracing bulk fuel needed decisions BFO leaves open.</span></li>
+    <li><a href="https://github.com/stschoberg/supply-chain-ontology/releases/tag/bulk-fuel-2026-12-09">The study release</a><span>A fixed snapshot of the invented records, as CSV and RDF, and both knowledge graphs, with and without inferences.</span></li>
+    <li><a href="explorer/">The data explorer</a><span>The trace, run in your browser. Query the records and both graphs with SPARQL.</span></li>
+    <li><a href="https://github.com/stschoberg/supply-chain-ontology">The repository</a><span>Mapping rules, competency questions, design decisions, and how BFO shapes SCRO. Start with studies/bulk-fuel.</span></li>
+  </ol>
+
+  <hr>
+
+  <section id="article">
+    <p class="note">The article, converted from Word, continues here.</p>
+  </section>
+</main>
+</body>
+</html>
