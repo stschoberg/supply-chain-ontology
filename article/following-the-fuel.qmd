@@ -117,11 +117,3 @@ We have shown that a BFO-based ontology and graph can handle traceability of goo
 
 ::: {#refs}
 :::
-
-<!--
-About the authors: two versions of Sam Eskew's bio were pasted, and none for Sam Schoberg. Pick one and add the other before publishing.
-
-Version 1: Sam Eskew, LTC, U.S. Army (Ret.), is a Senior Ontologist at BasisPath, Inc., where he builds ontologies and knowledge graphs that make data interoperable across the intelligence community and DoD. He spent 21 years in Army logistics, supply chain policy, and strategy. At the State Department, he worked on foreign military financing policy, execution, and effectiveness. At CBP, he served as a Senior Logistician, balancing enterprise readiness and cost across the full acquisition lifecycle. He is pursuing a PhD in Applied Ontology at the University at Buffalo and is a leading advocate for ontologies as the key to getting different systems to share and understand the same data.
-
-Version 2: Sam Eskew is a Senior Ontologist at BasisPath, Inc., where he builds BFO- and CCO-based ontologies and knowledge graphs that make data interoperable for government and commercial organizations. He brings 21 years of experience in logistics, supply chain policy, and strategy. At the U.S. Department of State, he worked on foreign military financing policy, execution, and effectiveness. At U.S. Customs and Border Protection, he served as a Senior Logistician, balancing enterprise readiness and cost across the full acquisition lifecycle for multiple program offices. He is pursuing a PhD in Applied Ontology at the University at Buffalo and is a leading advocate for ontologies as the foundation of data interoperability. He is a retired U.S. Army Lieutenant Colonel.
--->
