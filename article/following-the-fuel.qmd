@@ -15,6 +15,9 @@ abstract: >
   military unit's fuel back to refineries in Texas and South Korea, along with how much came from each. BFO's
   categories were enough to represent the case, but they leave key decisions, such as whether mixed fuel is new
   fuel, to the ontologies built on them.
+language:
+  code-links-title: Code
+  other-links-title: Data
 bibliography:
   - ../literature/library.bib
   - references.bib
