@@ -26,8 +26,6 @@ citation:
 format:
   html:
     theme: [cosmo, standard.scss]
-    toc: true
-    toc-title: Contents
     citation-location: document
     citations-hover: true
     reference-location: margin
