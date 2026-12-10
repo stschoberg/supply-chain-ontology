@@ -1,7 +1,7 @@
 name: Publish the site
 
 # Publishes the site on GitHub Pages:
-#   https://stschoberg.github.io/supply-chain-ontology/           the front page and article (home/)
+#   https://stschoberg.github.io/supply-chain-ontology/           the article, as a page and a PDF (article/)
 #   https://stschoberg.github.io/supply-chain-ontology/explorer/  SPARQL over the fuel study, in the browser
 #   https://stschoberg.github.io/supply-chain-ontology/notebook/  the research notebook, run and exported
 # Pull requests build it, to check it still builds, but don't deploy it.
@@ -13,7 +13,8 @@ on:
       - studies/bfo-in-scro/**
       - ontologies/external/**
       - explorer/**
-      - home/**
+      - article/**
+      - literature/library.bib
       - studies/bulk-fuel/**
       - data/sources/fuel_records/**
       - src/sco/**
@@ -27,7 +28,8 @@ on:
       - studies/bfo-in-scro/**
       - ontologies/external/**
       - explorer/**
-      - home/**
+      - article/**
+      - literature/library.bib
       - studies/bulk-fuel/**
       - data/sources/fuel_records/**
       - src/sco/**
@@ -59,8 +61,8 @@ jobs:
           uv run marimo export html studies/bfo-in-scro/notebook.py --output site/notebook/index.html
       - name: Build the query page over the fuel study
         run: make explorer
-      - name: Add the front page
-        run: cp -R home/. site/
+      - name: Render the article
+        run: make article
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: site

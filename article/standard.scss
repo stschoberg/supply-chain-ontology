@@ -1,0 +1,19 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-size-root: 18px;
+$line-height-base: 1.65;
+$body-bg: #fbfbf9;
+$body-color: #1b1d1f;
+$link-color: #1b1d1f;
+$headings-font-weight: 600;
+$toc-color: #6b6f73;
+
+/*-- scss:rules --*/
+a { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #9a9d9f; }
+a:hover { text-decoration-color: #1b1d1f; }
+h1.title { letter-spacing: -0.015em; }
+.subtitle { font-style: italic; color: #6b6f73; }
+nav.back { font-size: 0.9rem; margin-bottom: 1rem; }
+.todo, .todo-block { background: #fdf1c7; border-radius: 2px; padding: 0 3px; font-size: 0.9em; }
+figure img { background: #fff; }
+.abstract { font-size: 1.02rem; }

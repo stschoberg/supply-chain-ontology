@@ -2,11 +2,11 @@
 
 **What can BFO do for supply chains?** We asked it through a few studies of a published BFO-based supply chain
 ontology (the Industrial Ontologies Foundry's SCRO), an ontology of our own, and real and invented DoD records.
-The article, *Following the Fuel: Testing a BFO Supply Chain Ontology on Bulk Goods* (link TBD), tells the story;
+The article, [*Following the Fuel: Testing a BFO-Based Supply Chain Ontology on Bulk Fuel*](https://stschoberg.github.io/supply-chain-ontology/), tells the story;
 this repository holds the evidence.
 
 [PHI 598, BFO Intro, Fall 2026](https://aowiki.nsm.buffalo.edu/index.php/BFO-Intro-Fall-2026) · Sam Eskew &
-Sam Schoberg · **[Start here](https://stschoberg.github.io/supply-chain-ontology/)** · [Explore the data in your browser](https://stschoberg.github.io/supply-chain-ontology/explorer/)
+Sam Schoberg · **[Read the article](https://stschoberg.github.io/supply-chain-ontology/)** · [Explore the data in your browser](https://stschoberg.github.io/supply-chain-ontology/explorer/)
 
 ## The studies
 
