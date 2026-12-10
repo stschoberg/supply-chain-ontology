@@ -11,7 +11,7 @@ is built on BFO through IOF Core, in two ways. This is the case study of the art
 | [scro-baseline/](scro-baseline/README.md) | **Baseline:** each record mapped to the nearest SCRO term, as SCRO is published, and where that runs out (the findings). Its `rules/`, the `graph.ttl` they make, and its `queries/` |
 | [scro-extended/](scro-extended/README.md) | **Extended:** BFO's patterns applied more fully, with terms of our own for what SCRO lacks. Laid out the same way |
 | [questions/](questions/README.md) | The competency questions the study asks, CQ-003 to CQ-009, and what each mapping answers |
-| [The explorer](https://stschoberg.github.io/supply-chain-ontology/) | Query the records and both mappings with SPARQL in your browser |
+| [The explorer](https://stschoberg.github.io/supply-chain-ontology/explorer/) | Query the records and both mappings with SPARQL in your browser |
 
 The records follow DoD Manual 4140.25 (Vols. 1, 9, 12) and MIL-STD-3004D, and every row cites the section it
 follows in its `follows` column. The values and events are made up: the DoD's fuel systems are not public. They are

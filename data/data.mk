@@ -29,7 +29,7 @@ graphs: ## Regenerate every mapping's graph.ttl (each study's, and each released
 lift-schemas: ## Regenerate data/schemas/ after a model's ontology changes (takes about a minute)
 	uv run python -m sco.lift --schemas
 
-explorer: ## Assemble the data explorer (SPARQL over the fuel study, in the browser) in site/
+explorer: ## Assemble the data explorer (SPARQL over the fuel study, in the browser) in site/explorer/
 	uv run python -m sco.explorer
 
 data-docs: ## Regenerate data/DICTIONARY.md from the published models' YAML

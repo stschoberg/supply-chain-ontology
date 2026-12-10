@@ -6,7 +6,7 @@ The article, *Following the Fuel: Testing a BFO Supply Chain Ontology on Bulk Go
 this repository holds the evidence.
 
 [PHI 598, BFO Intro, Fall 2026](https://aowiki.nsm.buffalo.edu/index.php/BFO-Intro-Fall-2026) · Sam Eskew &
-Sam Schoberg · **[Explore the data in your browser](https://stschoberg.github.io/supply-chain-ontology/)**
+Sam Schoberg · **[Start here](https://stschoberg.github.io/supply-chain-ontology/)** · [Explore the data in your browser](https://stschoberg.github.io/supply-chain-ontology/explorer/)
 
 ## The studies
 
@@ -41,7 +41,7 @@ a BFO 2020–aligned baseline with its own competency questions, scenario, and s
 |---|---|
 | [studies/](studies/) | The [bulk fuel](studies/bulk-fuel/README.md), [BFO in SCRO](studies/bfo-in-scro/README.md), and [DoD procurement](studies/dod-procurement/README.md) studies: what ontologies make of the data |
 | [ontologies/](ontologies/) | [SCO](ontologies/sco/README.md), our ontology and its test bench, and the [pinned external ontologies](ontologies/external/) (BFO, IOF Core, SCRO) |
-| [explorer/](explorer/) | The page that runs SPARQL over the fuel study in the browser, [published here](https://stschoberg.github.io/supply-chain-ontology/) |
+| [explorer/](explorer/) | The page that runs SPARQL over the fuel study in the browser, [published here](https://stschoberg.github.io/supply-chain-ontology/explorer/) |
 | [data/](data/README.md) | What was recorded: [each source](data/sources/README.md) in its own terms (USAspending, synthetic DLMS, the fuel records), the dbt pipeline, and the public data releases |
 | [literature/](literature/README.md) | Notes on the papers we read, and the Zotero bibliography |
 | [decisions/](decisions/) | The modeling decisions we made, and why |
@@ -53,7 +53,7 @@ a BFO 2020–aligned baseline with its own competency questions, scenario, and s
 uv sync           # Python dependencies
 make test         # every test, including each study's findings
 make reason       # OWL 2 DL consistency check with HermiT (runs in Docker if Java isn't installed)
-make explorer   # build the explorer in site/; serve it with python -m http.server -d site
+make explorer     # build the explorer in site/explorer/; serve it with python -m http.server -d site
 make help         # every target
 ```
 
