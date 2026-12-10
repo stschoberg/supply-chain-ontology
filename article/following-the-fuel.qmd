@@ -14,10 +14,6 @@ abstract: >
   and handed from one owner to another. Using synthetic records that follow DoD fuel procedures, we trace
   a military unit's fuel back to refineries in Texas and South Korea, and calculate how much came from each.
 bibliography: ../literature/library.bib
-citation:
-  type: article
-  container-title: "PHI 598, BFO Intro, Fall 2026, University at Buffalo"
-  url: https://stschoberg.github.io/supply-chain-ontology/article/
 format:
   html:
     theme: [cosmo, standard.scss]
@@ -77,24 +73,9 @@ SCRO is a supply chain ontology built within the Industrial Ontologies Foundry (
 
 In designing SCRO, the authors also evaluated whether BFO was a good fit for supply chains [@ameriModelingSupplyChain2019]. They found BFO's coverage "adequate to represent commonly used entities in the supply chain domain," while acknowledging that its commitment to realism makes abstract notions, like supply chain models built for simulation, hard to represent.
 
-BFO’s top-level categories, continuant and occurrent, are meant to represent reality between things that persist and things that happen to those things. As SCRO has adopted BFO as a top level ontology, it inherits BFOs realist view through the class structure, axioms and available relationships, modeled to accurately represent the supply chain to represent reality. As a result, every supply chain concept in it must fall under one of BFO's categories, and placing it there commits SCRO to a view of what kind of thing that concept is: whether a shipment, for instance, is an object, a process, or a role something bears. Table 1 shows how SCRO's 114 classes fall across these categories.
+BFO’s top-level categories, continuant and occurrent, are meant to represent reality between things that persist and things that happen to those things. As SCRO has adopted BFO as a top level ontology, it inherits BFOs realist view through the class structure, axioms and available relationships, modeled to accurately represent the supply chain to represent reality. As a result, every supply chain concept in it must fall under one of BFO's categories, and placing it there commits SCRO to a view of what kind of thing that concept is: whether a shipment, for instance, is an object, a process, or a role something bears. Figure 1 shows how SCRO's 114 classes fall across these categories.
 
-| BFO category | SCRO classes |
-|---|--:|
-| role | 27 |
-| process | 26 |
-| material entity | 17 |
-| generically dependent continuant | 13 |
-| object aggregate | 10 |
-| disposition | 6 |
-| site | 5 |
-| object | 4 |
-| three-dimensional spatial region | 3 |
-| function | 2 |
-| specifically dependent continuant | 1 |
-| **Total** | **114** |
-
-: SCRO's classes by their nearest BFO category, in IOF release 202603. {#tbl-scro}
+![SCRO's 114 classes by their nearest BFO category, in IOF release 202603. Roles are the largest category, and 23 more classes are defined as something that bears a role, among them every one of SCRO's 17 material entities. Together they make 50 of the 114, or 44%.](scro-by-bfo.svg){#fig-scro fig-alt="Horizontal bar chart of SCRO classes per BFO category: role 27, process 26, material entity 17 (all defined as bearing a role), generically dependent continuant 13, object aggregate 10, disposition 6, site 5, object 4, three-dimensional spatial region 3, function 2, specifically dependent continuant 1."}
 
 The clearest example of these commitments is the class Role. In BFO, a role is something a thing bears because of circumstances it happens to be in, and it is realized in what the thing does. Role is the largest category, with 27 of the 114 classes, and if we also count classes defined by bearing a role, such as supplier (an organization or person that has a supplier role), roles account for 44% of SCRO. So in SCRO, a supplier is not a kind of company. It is an organization that bears a supplier role, which it can take on and later lose while remaining the same organization.
 
