@@ -15,7 +15,8 @@ is built on BFO through IOF Core, in two ways. This is the case study of the art
 
 The records follow DoD Manual 4140.25 (Vols. 1, 9, 12) and MIL-STD-3004D, and every row cites the section it
 follows in its `follows` column. The values and events are made up: the DoD's fuel systems are not public. They are
-never in a data release ([ADR-0006](../../decisions/0006-readings-of-the-study-records.md)).
+never in a data release ([ADR-0006](../../decisions/0006-readings-of-the-study-records.md)); the study has releases of
+its own, tagged `bulk-fuel-YYYY-MM-DD`.
 
 ## The story
 
