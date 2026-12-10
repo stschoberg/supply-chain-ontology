@@ -1,7 +1,7 @@
 """Build the explorer: a static site that catalogs the repository and answers SPARQL in the browser.
 
 Usage:
-  uv run python -m sco.explorer [--out site]                       # make explorer
+  uv run python -m sco.explorer [--out site/explorer]              # make explorer
 
 The site browses the bulk fuel study as a catalog (sco.catalog): the ontologies, the records, the
 graphs we made from the records in SCRO's terms, and the competency questions. Queries run in the
@@ -18,8 +18,8 @@ what a reasoner infers from them, and SCO's terms, which some queries use for un
 Example queries (explorer/examples/*.rq) run over everything. In either, a file's comment opens
 with the question and ends it at the first line ending in "?"; the rest says what it shows.
 
-Serve it with `python -m http.server -d site`. Add `?check` to the address to run every question
-and example in the browser and report how many rows each returned.
+Serve it with `python -m http.server -d site` and open /explorer/. Add `?check` to the address to
+run every question and example in the browser and report how many rows each returned.
 """
 
 import argparse
@@ -131,10 +131,9 @@ def vendor(out: Path) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", default=str(graph.ROOT / "site"))
+    parser.add_argument("--out", default=str(graph.ROOT / "site" / "explorer"))
     args = parser.parse_args(argv)
     out = Path(args.out).resolve()
-    # The site also holds the research notebook, in notebook/, so clear only the explorer's files.
     out.mkdir(parents=True, exist_ok=True)
     for stale in (*PAGE_FILES, "catalog.json", "manifest.json"):
         (out / stale).unlink(missing_ok=True)
