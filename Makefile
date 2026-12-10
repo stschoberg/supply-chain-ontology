@@ -38,8 +38,8 @@ all: test reason report ## Everything CI runs
 
 QUARTO := uvx --from quarto-cli==1.11.9 quarto
 
-article: ## Render the article to HTML and PDF in site/article/
-	cd article && $(QUARTO) render following-the-fuel.qmd --output-dir ../site/article
+article: ## Render the article to HTML and PDF at the root of site/
+	cd article && $(QUARTO) render following-the-fuel.qmd --output-dir ../site
 
 # ---------------------------------------------------------------- Python
 

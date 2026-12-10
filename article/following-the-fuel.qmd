@@ -30,8 +30,19 @@ format:
     citations-hover: true
     reference-location: margin
     include-in-header: fonts.html
-    include-before-body: nav.html
     output-file: index.html
+    format-links: false
+    code-links:
+      - text: Repository
+        icon: github
+        href: https://github.com/stschoberg/supply-chain-ontology
+    other-links:
+      - text: Data explorer
+        icon: search
+        href: explorer/
+      - text: Study data (release)
+        icon: download
+        href: https://github.com/stschoberg/supply-chain-ontology/releases/tag/bulk-fuel-2026-12-09
   typst:
     output-file: following-the-fuel.pdf
     citeproc: true
