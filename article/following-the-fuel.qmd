@@ -54,7 +54,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="simple"}
-Every result in this article can be run in your browser in our [data explorer](explorer/), with nothing to install.
+Every result in this article can be run in your browser in our [data explorer](explorer/).
 :::
 
 Since 2020, supply chains have increasingly become a public concern. The COVID-19 pandemic disrupted transport, labor, and borders all at once, affecting the price and availability of goods worldwide. In response, the US government has made securing supply chains a policy priority [@eo14017].
@@ -137,7 +137,7 @@ A standard gives supply chain partners a common word. A BFO-based ontology, mode
 
 Everything behind this article is public. Our [GitHub repository](https://github.com/stschoberg/supply-chain-ontology) holds the records, the rules for both mappings, the competency questions and their queries, SCO, and the design decisions behind each mapping. The study release [@bulkFuelRelease2026] fixes the version used here, with the fourteen record tables, both graphs, and what a reasoner infers from each.
 
-We also built a [data explorer](explorer/) that runs in the browser with nothing to install. It loads the records, both graphs, and the ontologies they use, and runs SPARQL over them in the reader's own browser, so every competency question in this article, and any query a reader writes, can be run and inspected.
+We also built a [data explorer](explorer/) that runs in the browser. It loads the records, both graphs, and the ontologies they use, and runs SPARQL over them in the reader's own browser, so every competency question in this article, and any query a reader writes, can be run and inspected.
 
 ## References
 
