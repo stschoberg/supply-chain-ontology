@@ -106,7 +106,7 @@ The same question returns when an anti-icing additive is injected, turning the c
 
 Part of the tank's fuel then ships to the second site, where a certificate gives it a new batch number. SCRO's term for a batch is lot. It defines a lot as material designated by a lot identifier, and a lot identifier as an identifier that designates a lot, so a reasoner never infers either from the records. The first mapping leaves the batches as material bearing a lot role, and the second asserts lots directly.
 
-At the second site, the shipment is mixed with jet fuel that arrived by ocean tanker from a refinery in South Korea, and a military unit then buys 20,000 gallons from that tank. This is the question traceability has to answer. Where did the unit's fuel come from, and how much came from each source? We asked it of both graphs.
+Finally, the shipment is mixed at the second site with jet fuel that arrived by ocean tanker from a refinery in South Korea, and a military unit buys 20,000 gallons from that tank. If that fuel turns out to be contaminated, the unit needs to know where it came from and how much came from each source, so we asked both graphs.
 
 The first mapping answers part of it. Following the certificate that renumbered the batch, [it reaches the two Texas batches, but not the Korean fuel](https://stschoberg.github.io/supply-chain-ontology/explorer/#/question/CQ-003). Its fuel is joined only by continuant part of, which holds both of a portion and the fuel it was drawn from and of a portion and the fuel it joined, so nothing says which way the fuel moved. In BFO's OWL release [@bfo2020], continuant part of also holds only "at some time," so it cannot say when either.
 
