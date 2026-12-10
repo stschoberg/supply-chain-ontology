@@ -53,6 +53,10 @@ format:
       y: 1in
 ---
 
+::: {.callout-tip appearance="simple"}
+Every result in this article can be run in your browser in our [data explorer](explorer/), with nothing to install.
+:::
+
 Since 2020, supply chains have increasingly become a public concern. The COVID-19 pandemic disrupted transport, labor, and borders all at once, affecting the price and availability of goods worldwide. In response, the US government has made securing supply chains a policy priority [@eo14017].
 
 Securing supply chains depends on being able to describe them, and supply chain management offers many views and frameworks to do so. A supply chain or logistics professional sees routes and loads, a buyer sees suppliers and contracts, an accountant sees inventory and cost, and a regulator sees origin and compliance. Even researchers who study supply chain management offer differing views about what a supply chain actually is. For example, a supply chain can be seen concretely, as a set of firms linked by flows of goods, money, and information that exists whether or not anyone manages it [@mentzerDefiningSupplyChain2001]. It can also be seen more abstractly, as a network of nodes and links defined relative to a single firm [@carterTheorySupplyChain2015]. Ontologies provide a clear solution to disambiguating and sorting out these perspectives providing links to identify what is a supply chain, what moves through it, and how can multiple parties describe it in the same way?
@@ -128,6 +132,12 @@ BFO closes that gap by giving each term a place among general categories. In our
 BFO did not make every choice for us, though. Whether a mix is the same fuel or new fuel, and which way fuel moved, were questions we had to settle ourselves, in the mid-level and domain ontologies built on BFO. That is where the work of applying it lies. BFO gave each decision a clear place to go, but the decisions have to follow from the questions the model needs to answer.
 
 A standard gives supply chain partners a common word. A BFO-based ontology, modeled with care, gives them a common answer to what that word refers to, and that is what tracing contaminated fuel, or securing a supply chain, depends on. We look forward to continuing ontological work on traceability and welcome feedback on our work.
+
+## Study materials
+
+Everything behind this article is public. Our [GitHub repository](https://github.com/stschoberg/supply-chain-ontology) holds the records, the rules for both mappings, the competency questions and their queries, SCO, and the design decisions behind each mapping. The study release [@bulkFuelRelease2026] fixes the version used here, with the fourteen record tables, both graphs, and what a reasoner infers from each.
+
+We also built a [data explorer](explorer/) that runs in the browser with nothing to install. It loads the records, both graphs, and the ontologies they use, and runs SPARQL over them in the reader's own browser, so every competency question in this article, and any query a reader writes, can be run and inspected.
 
 ## References
 
