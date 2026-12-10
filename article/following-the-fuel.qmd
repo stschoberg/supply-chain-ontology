@@ -7,12 +7,15 @@ author:
 date: 2026-12-10
 date-format: long
 abstract: >
-  This paper examines Basic Formal Ontology (BFO), a realist, top-level ontology that supplies general
-  categories for other ontologies to share, and shows how its commitments shape supply chain modeling
-  decisions. We trace those commitments first in the Supply Chain Reference Ontology (SCRO), which uses
-  BFO as the foundation, and then in a hard case: tracing bulk fuel as it is mixed, re-batched, regraded,
-  and handed from one owner to another. Using synthetic records that follow DoD fuel procedures, we trace
-  a military unit's fuel back to refineries in Texas and South Korea, and calculate how much came from each.
+  Supply chain standards give partners shared words, but not shared meaning. This article examines Basic Formal
+  Ontology (BFO), a realist top-level ontology, as a source of that meaning, first through the Industrial
+  Ontologies Foundry's Supply Chain Reference Ontology (SCRO), which is built on BFO, and then through a hard
+  case, bulk fuel that is mixed, re-batched, regraded, and sold. We mapped synthetic records modeled on DoD fuel
+  procedures into SCRO twice, once as published and once with a small extension of our own, and traced a
+  military unit's fuel back to refineries in Texas and South Korea, along with how much came from each. BFO's
+  categories were enough to represent the case, but they leave key decisions, such as whether mixed fuel is new
+  fuel, to the ontologies built on them, and those decisions have to follow from the questions the model needs
+  to answer.
 bibliography:
   - ../literature/library.bib
   - references.bib
