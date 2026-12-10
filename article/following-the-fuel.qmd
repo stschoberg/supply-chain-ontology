@@ -14,8 +14,7 @@ abstract: >
   procedures into SCRO twice, once as published and once with a small extension of our own, and traced a
   military unit's fuel back to refineries in Texas and South Korea, along with how much came from each. BFO's
   categories were enough to represent the case, but they leave key decisions, such as whether mixed fuel is new
-  fuel, to the ontologies built on them, and those decisions have to follow from the questions the model needs
-  to answer.
+  fuel, to the ontologies built on them.
 bibliography:
   - ../literature/library.bib
   - references.bib
