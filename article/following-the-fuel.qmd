@@ -2,13 +2,8 @@
 title: "Following the Fuel"
 subtitle: "Testing a BFO-Based Supply Chain Ontology on Bulk Fuel"
 author:
-  - name: Sam Eskew
-    affiliations:
-      - BasisPath, Inc.
-      - University at Buffalo
-  - name: Sam Schoberg
-    affiliations:
-      - University at Buffalo
+  - Sam Eskew
+  - Sam Schoberg
 date: 2026-12-10
 date-format: long
 abstract: >
