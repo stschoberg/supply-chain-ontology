@@ -45,7 +45,7 @@ format:
       y: 1in
 ---
 
-Since 2020, supply chains have increasingly become a public concern. The COVID-19 pandemic disrupted transport, labor, and borders all at once, causing what NIST called an "unprecedented disruption to the global supply chain," which affected the price and availability of goods worldwide. In response, the US government has made securing supply chains a policy priority [@eo14017].
+Since 2020, supply chains have increasingly become a public concern. The COVID-19 pandemic disrupted transport, labor, and borders all at once, affecting the price and availability of goods worldwide. In response, the US government has made securing supply chains a policy priority [@eo14017].
 
 Securing supply chains, though, depends on being able to describe them, and supply chain management offers many ways to do so. A logistician sees routes and loads, a buyer sees suppliers and contracts, an accountant sees inventory and cost, and a regulator sees origin and compliance. Beyond practitioners, even researchers who study supply chain management disagree about what a supply chain actually is. For Mentzer et al., it is concrete: a set of firms linked by flows of goods, money, and information, which exists whether or not anyone manages it [@mentzerDefiningSupplyChain2001]. Carter et al. take a more abstract view: a network of nodes and links, always relative to one firm and one product, and extending only as far as that firm can see [@carterTheorySupplyChain2015]. Sorting out these perspectives is in part an ontological problem. What is a supply chain, what moves through it, and how can multiple parties describe it in the same way?
 
