@@ -8,7 +8,7 @@ is built on BFO through IOF Core, in two ways. This is the case study of the art
 | | |
 |---|---|
 | [The records](../../data/sources/fuel_records/) | The invented records, kept with the other data in `data/sources/fuel_records/`: 14 tables, their mappings into RDF, and [source.nt](../../data/sources/fuel_records/source.nt) |
-| [scro-baseline/](scro-baseline/README.md) | **Baseline:** each record mapped to the nearest SCRO term, as SCRO is published, and where that runs out (the findings). Its `rules/`, the `graph.ttl` they make, and its `queries/` |
+| [scro-baseline/](scro-baseline/README.md) | **Baseline:** each record mapped to the SCRO term that fits it best, using SCRO as published, and where that runs out (the findings). Its `rules/`, the `graph.ttl` they make, and its `queries/` |
 | [scro-extended/](scro-extended/README.md) | **Extended:** BFO's patterns applied more fully, with terms of our own for what SCRO lacks. Laid out the same way |
 | [questions/](questions/README.md) | The competency questions the study asks, CQ-003 to CQ-009, and what each mapping answers |
 | [The explorer](https://stschoberg.github.io/supply-chain-ontology/explorer/) | Query the records and both mappings with SPARQL in your browser |

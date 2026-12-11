@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 365" width="680" height="365" font-family="Source Serif 4, Georgia, serif" font-size="13" role="img">
+<rect width="680" height="365" fill="#fbfbf9"/>
+<rect x="244" y="14" width="11" height="11" fill="#2f4a63"/>
+<text x="260" y="24" fill="#6b6f73">role</text>
+<rect x="310" y="14" width="11" height="11" fill="#8fa7bd"/>
+<text x="326" y="24" fill="#6b6f73">defined as bearing a role</text>
+<rect x="480" y="14" width="11" height="11" fill="#d9dbd6"/>
+<text x="496" y="24" fill="#6b6f73">other</text>
+<text x="232" y="70" text-anchor="end" fill="#1b1d1f">role</text>
+<rect x="244.0" y="58" width="364.5" height="15" fill="#2f4a63"/>
+<text x="614.5" y="70" fill="#1b1d1f" font-variant-numeric="tabular-nums">27</text>
+<text x="232" y="97" text-anchor="end" fill="#1b1d1f">process</text>
+<rect x="244.0" y="85" width="351.0" height="15" fill="#d9dbd6"/>
+<text x="601.0" y="97" fill="#1b1d1f" font-variant-numeric="tabular-nums">26</text>
+<text x="232" y="124" text-anchor="end" fill="#1b1d1f">material entity</text>
+<rect x="244.0" y="112" width="229.5" height="15" fill="#8fa7bd"/>
+<text x="479.5" y="124" fill="#1b1d1f" font-variant-numeric="tabular-nums">17</text>
+<text x="232" y="151" text-anchor="end" fill="#1b1d1f">generically dependent continuant</text>
+<rect x="244.0" y="139" width="13.5" height="15" fill="#8fa7bd"/>
+<rect x="257.5" y="139" width="162.0" height="15" fill="#d9dbd6"/>
+<text x="425.5" y="151" fill="#1b1d1f" font-variant-numeric="tabular-nums">13</text>
+<text x="232" y="178" text-anchor="end" fill="#1b1d1f">object aggregate</text>
+<rect x="244.0" y="166" width="135.0" height="15" fill="#d9dbd6"/>
+<text x="385.0" y="178" fill="#1b1d1f" font-variant-numeric="tabular-nums">10</text>
+<text x="232" y="205" text-anchor="end" fill="#1b1d1f">disposition</text>
+<rect x="244.0" y="193" width="81.0" height="15" fill="#d9dbd6"/>
+<text x="331.0" y="205" fill="#1b1d1f" font-variant-numeric="tabular-nums">6</text>
+<text x="232" y="232" text-anchor="end" fill="#1b1d1f">site</text>
+<rect x="244.0" y="220" width="54.0" height="15" fill="#8fa7bd"/>
+<rect x="298.0" y="220" width="13.5" height="15" fill="#d9dbd6"/>
+<text x="317.5" y="232" fill="#1b1d1f" font-variant-numeric="tabular-nums">5</text>
+<text x="232" y="259" text-anchor="end" fill="#1b1d1f">object</text>
+<rect x="244.0" y="247" width="13.5" height="15" fill="#8fa7bd"/>
+<rect x="257.5" y="247" width="40.5" height="15" fill="#d9dbd6"/>
+<text x="304.0" y="259" fill="#1b1d1f" font-variant-numeric="tabular-nums">4</text>
+<text x="232" y="286" text-anchor="end" fill="#1b1d1f">three-dimensional spatial region</text>
+<rect x="244.0" y="274" width="40.5" height="15" fill="#d9dbd6"/>
+<text x="290.5" y="286" fill="#1b1d1f" font-variant-numeric="tabular-nums">3</text>
+<text x="232" y="313" text-anchor="end" fill="#1b1d1f">function</text>
+<rect x="244.0" y="301" width="27.0" height="15" fill="#d9dbd6"/>
+<text x="277.0" y="313" fill="#1b1d1f" font-variant-numeric="tabular-nums">2</text>
+<text x="232" y="340" text-anchor="end" fill="#1b1d1f">specifically dependent continuant</text>
+<rect x="244.0" y="328" width="13.5" height="15" fill="#d9dbd6"/>
+<text x="263.5" y="340" fill="#1b1d1f" font-variant-numeric="tabular-nums">1</text>
+</svg>

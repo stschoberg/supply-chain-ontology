@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 594" width="680" height="594" font-family="Source Serif 4, Georgia, serif" role="img">
+<rect width="680" height="594" fill="#fbfbf9"/>
+<text x="10" y="22" font-size="13" fill="#1b1d1f" font-weight="600" text-anchor="start">What the second mapping adds</text>
+<rect x="10" y="34" width="212" height="62" rx="3" fill="#ffffff" stroke="#d4d6d1"/>
+<text x="20" y="54" font-size="12.5" fill="#2f4a63" font-weight="600" text-anchor="start">P1  Mixing makes new fuel</text>
+<text x="20" y="72" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">A receipt or injection takes</text>
+<text x="20" y="87" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">the fuel in, puts new fuel out</text>
+<rect x="234" y="34" width="212" height="62" rx="3" fill="#ffffff" stroke="#d4d6d1"/>
+<text x="244" y="54" font-size="12.5" fill="#2f4a63" font-weight="600" text-anchor="start">P2  Direction of flow</text>
+<text x="244" y="72" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">Drawn from, and contains</text>
+<text x="244" y="87" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">material from, chained by process</text>
+<rect x="458" y="34" width="212" height="62" rx="3" fill="#ffffff" stroke="#d4d6d1"/>
+<text x="468" y="54" font-size="12.5" fill="#2f4a63" font-weight="600" text-anchor="start">P3  Roles define classes</text>
+<text x="468" y="72" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">Shipment, inventory, sample,</text>
+<text x="468" y="87" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">inferred from the roles borne</text>
+<rect x="10" y="106" width="212" height="62" rx="3" fill="#ffffff" stroke="#d4d6d1"/>
+<text x="20" y="126" font-size="12.5" fill="#2f4a63" font-weight="600" text-anchor="start">P4  Material states</text>
+<text x="20" y="144" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">A regrade keeps the same fuel;</text>
+<text x="20" y="159" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">grades classify its states</text>
+<rect x="234" y="106" width="212" height="62" rx="3" fill="#ffffff" stroke="#d4d6d1"/>
+<text x="244" y="126" font-size="12.5" fill="#2f4a63" font-weight="600" text-anchor="start">P5  Custody as roles</text>
+<text x="244" y="144" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">Storage service, sale as supply</text>
+<text x="244" y="159" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">and buy, dated officer roles</text>
+<rect x="458" y="106" width="212" height="62" rx="3" fill="#ffffff" stroke="#d4d6d1"/>
+<text x="468" y="126" font-size="12.5" fill="#2f4a63" font-weight="600" text-anchor="start">P6  Volume and units</text>
+<text x="468" y="144" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">Volume in gallons, net or gross;</text>
+<text x="468" y="159" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">barrels derived</text>
+<text x="10" y="198" font-size="13" fill="#1b1d1f" font-weight="600" text-anchor="start">What each mapping answers</text>
+<circle cx="236" cy="194" r="6" fill="#2f4a63"/>
+<text x="246" y="198" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">answered</text>
+<circle cx="316.4" cy="194" r="5.25" fill="#fbfbf9" stroke="#2f4a63" stroke-width="1.5"/>
+<path d="M 316.4 188.75 A 5.25 5.25 0 0 0 316.4 199.25 Z" fill="#2f4a63"/>
+<text x="326.4" y="198" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">partly</text>
+<circle cx="385.2" cy="194" r="5.25" fill="#fbfbf9" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="395.2" y="198" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">not answered</text>
+<text x="10" y="224" font-size="11" fill="#6b6f73" font-weight="600" text-anchor="start">Competency question</text>
+<text x="318" y="224" font-size="11" fill="#6b6f73" font-weight="600" text-anchor="start">SCRO as published</text>
+<text x="500" y="224" font-size="11" fill="#6b6f73" font-weight="600" text-anchor="start">SCRO with our extension</text>
+<line x1="10" y1="232" x2="670" y2="232" stroke="#d4d6d1"/>
+<text x="10" y="256" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-003</text>
+<text x="64" y="256" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">Which refinery batches are in T3?</text>
+<circle cx="324" cy="252" r="5.25" fill="#fbfbf9" stroke="#2f4a63" stroke-width="1.5"/>
+<path d="M 324 246.75 A 5.25 5.25 0 0 0 324 257.25 Z" fill="#2f4a63"/>
+<text x="336" y="256" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">RB-101, RB-102 only</text>
+<circle cx="506" cy="252" r="6" fill="#2f4a63"/>
+<text x="518" y="256" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">Adds RB-201 (P1, P2)</text>
+<line x1="10" y1="275" x2="670" y2="275" stroke="#d4d6d1"/>
+<text x="10" y="299" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-004</text>
+<text x="64" y="299" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">Same fuel after a regrade or downgrade?</text>
+<circle cx="324" cy="295" r="5.25" fill="#fbfbf9" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="336" y="299" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">The two look the same</text>
+<circle cx="506" cy="295" r="6" fill="#2f4a63"/>
+<text x="518" y="299" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">One fuel, two states (P4)</text>
+<line x1="10" y1="318" x2="670" y2="318" stroke="#d4d6d1"/>
+<text x="10" y="342" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-005</text>
+<text x="64" y="342" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">What does a sample represent?</text>
+<circle cx="324" cy="338" r="5.25" fill="#fbfbf9" stroke="#2f4a63" stroke-width="1.5"/>
+<path d="M 324 332.75 A 5.25 5.25 0 0 0 324 343.25 Z" fill="#2f4a63"/>
+<text x="336" y="342" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">The whole tank, no gallons</text>
+<circle cx="506" cy="338" r="6" fill="#2f4a63"/>
+<text x="518" y="342" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">T1&#x27;s fuel after the injection,</text>
+<text x="518" y="357" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">479,603 gal (P1, P6)</text>
+<line x1="10" y1="376" x2="670" y2="376" stroke="#d4d6d1"/>
+<text x="10" y="400" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-006</text>
+<text x="64" y="400" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">Who owned it, held it, was accountable?</text>
+<circle cx="324" cy="396" r="5.25" fill="#fbfbf9" stroke="#2f4a63" stroke-width="1.5"/>
+<path d="M 324 390.75 A 5.25 5.25 0 0 0 324 401.25 Z" fill="#2f4a63"/>
+<text x="336" y="400" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">Custody and officer, no owner</text>
+<circle cx="506" cy="396" r="5.25" fill="#fbfbf9" stroke="#2f4a63" stroke-width="1.5"/>
+<path d="M 506 390.75 A 5.25 5.25 0 0 0 506 401.25 Z" fill="#2f4a63"/>
+<text x="518" y="400" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">All three, owner undated (P5)</text>
+<line x1="10" y1="419" x2="670" y2="419" stroke="#d4d6d1"/>
+<text x="10" y="443" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-007</text>
+<text x="64" y="443" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">Which countries did the fuel come from?</text>
+<circle cx="324" cy="439" r="5.25" fill="#fbfbf9" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="336" y="443" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">Cannot be asked</text>
+<circle cx="506" cy="439" r="6" fill="#2f4a63"/>
+<text x="518" y="443" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">US and South Korea (P2)</text>
+<line x1="10" y1="462" x2="670" y2="462" stroke="#d4d6d1"/>
+<text x="10" y="486" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-008</text>
+<text x="64" y="486" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">Where did each batch go, and when?</text>
+<circle cx="324" cy="482" r="5.25" fill="#fbfbf9" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="336" y="486" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">Cannot be asked</text>
+<circle cx="506" cy="482" r="6" fill="#2f4a63"/>
+<text x="518" y="486" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">Every step, in date order (P2)</text>
+<line x1="10" y1="505" x2="670" y2="505" stroke="#d4d6d1"/>
+<text x="10" y="529" font-size="11" fill="#6b6f73" font-weight="400" text-anchor="start">CQ-009</text>
+<text x="64" y="529" font-size="12" fill="#1b1d1f" font-weight="400" text-anchor="start">How much of the sold fuel is Korean?</text>
+<circle cx="324" cy="525" r="5.25" fill="#fbfbf9" stroke="#9aa6b2" stroke-width="1.5"/>
+<text x="336" y="529" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">No gallons</text>
+<circle cx="506" cy="525" r="6" fill="#2f4a63"/>
+<text x="518" y="529" font-size="11.5" fill="#1b1d1f" font-weight="400" text-anchor="start">42.86%, 8,573 gal (P6)</text>
+<line x1="10" y1="548" x2="670" y2="548" stroke="#d4d6d1"/>
+<rect x="10" y="554" width="660" height="30" rx="3" fill="#eeefeb"/>
+<text x="20" y="574" font-size="12" fill="#1b1d1f" font-weight="600" text-anchor="start">Fully answered</text>
+<text x="336" y="574" font-size="12" fill="#1b1d1f" font-weight="600" text-anchor="start">0 of 7</text>
+<text x="518" y="574" font-size="12" fill="#1b1d1f" font-weight="600" text-anchor="start">6 of 7</text>
+</svg>
