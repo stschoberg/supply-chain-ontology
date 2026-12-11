@@ -1,9 +1,9 @@
 # Baseline: the fuel records in SCRO, as published
 
-Each of the [fuel records](../README.md) mapped to the nearest term in IOF Core and its Supply Chain Reference
-Ontology (SCRO), as SCRO is published. Twenty
+Each of the [fuel records](../README.md) mapped to the term in IOF Core and its Supply Chain Reference
+Ontology (SCRO) that fits it best, using SCRO as published. Twenty
 SPARQL rules map the records into IOF terms; [graph.ttl](graph.ttl) is the result. Each rule says whether SCRO
-decided the mapping or we had to, because SCRO leaves the choice open.
+decided the mapping or we made the choice.
 
 ## The story in SCRO
 

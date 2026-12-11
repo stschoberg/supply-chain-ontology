@@ -1,10 +1,8 @@
 # Extended: the fuel records in SCRO, with BFO's patterns applied more fully
 
 The [baseline](../scro-baseline/README.md), with BFO's and SCRO's design patterns applied more fully. It maps the
-same [fuel records](../README.md) with IOF Core and SCRO's terms, and with terms of our own from SCO where SCRO has
-none: sample roles, volumes and their units, and which fuel was drawn from which. Where the baseline takes what SCRO
-gives and records what is missing, this one fixes what can be fixed. [graph.ttl](graph.ttl) is the
-result. The baseline, its findings, and its tests are unchanged; compare the two.
+same [fuel records](../README.md) with IOF Core and SCRO's terms, and with terms of our own from SCO for sample
+roles, volumes and their units, and which fuel was drawn from which. [graph.ttl](graph.ttl) is the result. The baseline, its findings, and its tests are unchanged; compare the two.
 
 ## What changes
 
