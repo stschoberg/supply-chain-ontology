@@ -54,7 +54,7 @@ format:
 ---
 
 ::: {.callout-tip appearance="simple"}
-Every result in this article can be run in your browser in our [data explorer](explorer/).
+Every result in this article can be run in your browser in our [data explorer](https://stschoberg.github.io/supply-chain-ontology/explorer/).
 :::
 
 Since 2020, supply chains have increasingly become a public concern. The COVID-19 pandemic disrupted transport, labor, and borders all at once, affecting the price and availability of goods worldwide. In response, the US government has made securing supply chains a policy priority [@eo14017].
@@ -73,7 +73,7 @@ To make this concrete, consider three firms that have adopted a SCOR-based model
 
 The usual fix would be yet another standard, with the usual result.
 
-![“Standards,” xkcd #927, Randall Munroe, <https://xkcd.com/927/> (CC BY-NC 2.5).](xkcd-927-standards.png){fig-alt="xkcd comic: there are 14 competing standards; someone proposes one universal standard; now there are 15 competing standards."}
+![“Standards,” xkcd #927, Randall Munroe, <https://xkcd.com/927/> (CC BY-NC 2.5).](xkcd-927-standards.png){#fig-xkcd fig-alt="xkcd comic: there are 14 competing standards; someone proposes one universal standard; now there are 15 competing standards."}
 
 A top-level ontology does a different job. It doesn't replace SCOR or EDI; it supplies general categories under which their terms, and each firm's own, can be classified. BFO is one such ontology. It is the common foundation of the OBO Foundry's biomedical ontologies [@smithOBOFoundry2007] and is now an international standard, ISO/IEC 21838-2 [@iso21838-2].
 
@@ -87,7 +87,7 @@ SCRO is a supply chain ontology built within the Industrial Ontologies Foundry (
 
 In designing SCRO, the authors also evaluated whether BFO was a good fit for supply chains [@ameriModelingSupplyChain2019]. They found BFO's coverage "adequate to represent commonly used entities in the supply chain domain," while acknowledging that its commitment to realism makes abstract notions, like supply chain models built for simulation, hard to represent.
 
-BFO’s top-level categories, continuant and occurrent, are meant to represent reality between things that persist and things that happen to those things. As SCRO has adopted BFO as a top level ontology, it inherits BFOs realist view through the class structure, axioms and available relationships, modeled to accurately represent the supply chain to represent reality. As a result, every supply chain concept in it must fall under one of BFO's categories, and placing it there commits SCRO to a view of what kind of thing that concept is: whether a shipment, for instance, is an object, a process, or a role something bears. Figure 1 shows how SCRO's 114 classes fall across these categories.
+BFO’s top-level categories, continuant and occurrent, are meant to represent reality between things that persist and things that happen to those things. As SCRO has adopted BFO as a top level ontology, it inherits BFOs realist view through the class structure, axioms and available relationships, modeled to accurately represent the supply chain to represent reality. As a result, every supply chain concept in it must fall under one of BFO's categories, and placing it there commits SCRO to a view of what kind of thing that concept is: whether a shipment, for instance, is an object, a process, or a role something bears. @fig-scro shows how SCRO's 114 classes fall across these categories.
 
 ![SCRO's 114 classes by their nearest BFO category, in IOF release 202603. Roles are the largest category, and 23 more classes are defined as something that bears a role, among them every one of SCRO's 17 material entities. Together they make 50 of the 114, or 44%.](scro-by-bfo.svg){#fig-scro fig-alt="Horizontal bar chart of SCRO classes per BFO category: role 27, process 26, material entity 17 (all defined as bearing a role), generically dependent continuant 13, object aggregate 10, disposition 6, site 5, object 4, three-dimensional spatial region 3, function 2, specifically dependent continuant 1."}
 
@@ -137,7 +137,7 @@ A standard gives supply chain partners a common word. A BFO-based ontology, mode
 
 Everything behind this article is public. Our [GitHub repository](https://github.com/stschoberg/supply-chain-ontology) holds the records, the rules for both mappings, the competency questions and their queries, our extension, and the design decisions behind each mapping. Our data release [@bulkFuelRelease2026] fixes the version used here, with the fourteen record tables, both graphs, and what a reasoner infers from each.
 
-We also built a [data explorer](explorer/) that runs in the browser. It loads the records, both graphs, and the ontologies they use, and runs SPARQL over them in the reader's own browser, so every competency question in this article, and any query a reader writes, can be run and inspected.
+We also built a [data explorer](https://stschoberg.github.io/supply-chain-ontology/explorer/) that runs in the browser. It loads the records, both graphs, and the ontologies they use, and runs SPARQL over them in the reader's own browser, so every competency question in this article, and any query a reader writes, can be run and inspected.
 
 ## References
 
