@@ -39,8 +39,8 @@ SOURCE = "fuel_records"
 MAPPING_NAMES = {"scro-baseline": "Baseline", "scro-extended": "Extended"}
 # How the two graphs differ, one line each, as their READMEs put it.
 CONTRASTS = {
-    "scro-baseline": "Each record mapped to the nearest SCRO term, as SCRO is published.",
-    "scro-extended": "BFO's patterns applied more fully, with our own terms for what SCRO lacks.",
+    "scro-baseline": "Each record mapped to the SCRO term that fits it best, using SCRO as published.",
+    "scro-extended": "SCRO extended with SCO, our own ontology, and BFO's patterns applied more fully.",
 }
 
 
