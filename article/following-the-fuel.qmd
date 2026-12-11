@@ -18,6 +18,7 @@ abstract: >
 language:
   code-links-title: Code
   other-links-title: Data
+  related-formats-title: Download
 bibliography:
   - ../literature/library.bib
   - references.bib
@@ -29,7 +30,10 @@ format:
     reference-location: margin
     include-in-header: fonts.html
     output-file: index.html
-    format-links: false
+    format-links:
+      - text: PDF
+        href: following-the-fuel.pdf
+        icon: file-pdf
     code-links:
       - text: Repository
         icon: github
