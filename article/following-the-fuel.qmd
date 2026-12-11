@@ -46,6 +46,7 @@ format:
         href: https://github.com/stschoberg/supply-chain-ontology/releases/tag/bulk-fuel-2026-12-09
   typst:
     output-file: following-the-fuel.pdf
+    include-in-header: links.typ
     citeproc: true
     papersize: us-letter
     margin:
