@@ -19,3 +19,5 @@ figure img { background: #fff; }
 .abstract { font-size: 1.02rem; }
 
 
+/* Quarto lists its own automatic "Typst" link after our "PDF" link to the same file; show only ours. */
+.quarto-alternate-formats li + li { display: none; }
